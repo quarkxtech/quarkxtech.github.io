@@ -26,3 +26,6 @@ playwright-report/
 
 # Local design-tool context, not site content
 .impeccable.md
+
+# Scratch comparison page for design review. Never ships.
+lab/

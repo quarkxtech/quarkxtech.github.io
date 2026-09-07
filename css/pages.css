@@ -1566,3 +1566,72 @@ tbody th {
 .band h2 {
   font-variation-settings: "opsz" 72;
 }
+
+/* ---------- Event notice ---------- */
+/*
+ * A dated engagement sitting inside a talk's own section. It borrows the
+ * agenda tile's shape so the two read as siblings, and takes a copper edge
+ * because this is the one block on the page that goes stale: the rule is a
+ * standing reminder that it has a date on it.
+ */
+.event {
+  margin: var(--space-lg) 0 0;
+  background: var(--paper-bright);
+  border: 1px solid var(--ink-line-strong);
+  border-left: 2px solid var(--copper-500);
+  border-radius: var(--radius-tile);
+  padding: calc(var(--space-lg) * 0.9) var(--space-lg);
+}
+
+.event-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--copper-600);
+  margin: 0 0 var(--space-sm);
+}
+
+/* The date carries the section's display face, because on a page about
+   speaking the when is the headline. */
+.event-when {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-sm);
+  max-width: none;
+}
+
+.event-where {
+  margin-bottom: var(--space-md);
+}
+
+.event-note {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-sec);
+  margin: var(--space-sm) 0 0;
+}
+
+.event .cta-actions {
+  margin-bottom: 0;
+}
+
+/*
+ * The next outing is the one perishable thing on the talks page, so it sits
+ * directly under the hero rather than inside a talk. It takes the hero's
+ * bottom space as its own and adds none of its own on top, so the two read
+ * as one opening block.
+ */
+.section-first {
+  padding-top: 0;
+}
+
+/* The engineers' section is linked to from that block, so it needs to clear
+   the header when jumped to. */
+#engineers {
+  scroll-margin-top: var(--header-h);
+}
