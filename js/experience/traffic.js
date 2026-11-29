@@ -9,16 +9,16 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "./world.js";
-import { clayMat, shadowed } from "./materials.js";
-import { box } from "./primitives.js";
+import { PALETTE } from "./world.js?v=6";
+import { clayMat, shadowed } from "./materials.js?v=6";
+import { box } from "./primitives.js?v=6";
 
 /**
  * Builds the traffic on the signal road and adds it to the scene.
  *
  * @param {THREE.Scene} scene Scene to populate.
  * @param {THREE.Curve<THREE.Vector3>} curve Road the trucks follow.
- * @param {ReturnType<import("./registry.js").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("./registry.js?v=6").createRegistry>} registry Swap registry
  *   the model kit later reads to replace the primitive bodies.
  * @returns {{update: (elapsed: number) => void}} Per-frame updater.
  */
@@ -51,6 +51,10 @@ export function buildTrucks(scene, curve, registry) {
     { offset: 0.0, lat: 1.5, speed: 0.0045, color: PALETTE.coral },
     { offset: 0.45, lat: -1.6, speed: 0.0038, color: PALETTE.slate },
     { offset: 0.75, lat: 1.6, speed: 0.005, color: PALETTE.ivory },
+    // A few more on the road so every zone has something moving through it.
+    { offset: 0.3, lat: -1.6, speed: 0.0042, color: PALETTE.ivory },
+    { offset: 0.58, lat: 1.5, speed: 0.0047, color: PALETTE.clay },
+    { offset: 0.9, lat: -1.5, speed: 0.004, color: PALETTE.coral },
   ].forEach((cfg) => {
     const entry = { ...cfg, mesh: makeTruck(cfg.color), u: cfg.offset };
     trucks.push(entry);

@@ -7,7 +7,7 @@
  * finished scene.
  *
  * Responsibilities:
- *   - the pass order: render, ambient occlusion, tilt-shift, output
+ *   - the pass order: render, ambient occlusion, tilt-shift, output, grade
  *   - adaptive quality: shedding the AO pass on machines that cannot keep up
  *   - keeping pass render targets in step with the viewport
  */
@@ -17,7 +17,8 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
-import { TiltShiftShader } from "./tilt-shift.js";
+import { TiltShiftShader } from "./tilt-shift.js?v=6";
+import { GradeShader } from "./grade.js?v=7";
 
 /** Frames sampled before deciding whether this machine can afford the AO pass. */
 const ADAPTIVE_WINDOW = 240;
@@ -28,7 +29,7 @@ const SLOW_FRAME_MS = 26;
 /**
  * Builds the post chain for a stage and returns its frame and resize hooks.
  *
- * @param {ReturnType<import("./stage.js").createStage>} stage Stage to render.
+ * @param {ReturnType<import("./stage.js?v=7").createStage>} stage Stage to render.
  * @returns {{render: () => void, resize: () => void}} Post chain handle.
  */
 export function createPostChain(stage) {
@@ -50,12 +51,27 @@ export function createPostChain(stage) {
       Math.floor(window.innerHeight / 2)
     );
     gtao.updateGtaoMaterial({
-      radius: 0.55,
+      radius: 0.8,
       distanceExponent: 1.6,
-      thickness: 1.2,
-      scale: 1.5,
+      thickness: 1.6,
+      scale: 2.3,
       samples: 8,
     });
+    // Glows are light, not matter: anything flagged userData.noAO is hidden
+    // while the AO pass draws its depth and normals, so a transparent halo or
+    // the signal ribbon never leaves a grey smudge on the ground. Same recipe
+    // as the sector pages' mini stage.
+    const aoRender = gtao.render.bind(gtao);
+    gtao.render = (...args) => {
+      const shown = [];
+      scene.traverse((n) => n.userData.noAO && n.visible && shown.push(n));
+      shown.forEach((n) => (n.visible = false));
+      try {
+        aoRender(...args);
+      } finally {
+        shown.forEach((n) => (n.visible = true));
+      }
+    };
     composer.addPass(gtao);
   }
 
@@ -64,8 +80,14 @@ export function createPostChain(stage) {
     window.innerWidth * dpr,
     window.innerHeight * dpr
   );
+  // On a portrait phone the diorama sits below the copy, so the sharp band
+  // moves down with it.
+  if (isMobile && window.innerHeight > window.innerWidth) tilt.uniforms.uFocusY.value = 0.34;
+  // Depth of field only at the frame edges: the subject is always crisp.
+  tilt.uniforms.uAmount.value = 0.45;
   if (!flags.has("notilt")) composer.addPass(tilt);
   composer.addPass(new OutputPass());
+  if (!flags.has("nograde")) composer.addPass(new ShaderPass(GradeShader));
   if (gtao) gtao.setSize(Math.floor(window.innerWidth / 2), Math.floor(window.innerHeight / 2));
 
   let frameCount = 0;

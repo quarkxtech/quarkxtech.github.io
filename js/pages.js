@@ -1,46 +1,10 @@
 /* Copyright (c) 2026 QuarkX Sdn. Bhd. (202501056786 / 1658192-K). All rights reserved. */
 
-/**
- * Scroll reveals for the static sub-pages.
- *
- * The homepage animates content in as it enters the viewport; these pages do
- * the same without importing its animation stack. Elements are hidden only
- * after this script runs and only when motion is allowed, so a visitor with
- * JavaScript disabled, an unreachable CDN, or reduced motion set simply sees
- * the page.
+/*
+ * Sub-pages have no scroll reveals: content is simply there when it scrolls
+ * into view. The homepage diorama is the site's one piece of signature
+ * motion. (Any stale [data-reveal] attribute in the markup is inert.)
  */
-(function () {
-  "use strict";
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (!("IntersectionObserver" in window)) return;
-
-  var elements = Array.prototype.slice.call(
-    document.querySelectorAll("[data-reveal]"),
-  );
-  if (!elements.length) return;
-
-  elements.forEach(function (el) {
-    el.classList.add("reveal-pending");
-  });
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("reveal-in");
-        observer.unobserve(entry.target);
-      });
-    },
-    // Fire slightly before the element clears the fold, matching the
-    // homepage's "top 88%" trigger.
-    { rootMargin: "0px 0px -12% 0px" },
-  );
-
-  elements.forEach(function (el) {
-    observer.observe(el);
-  });
-})();
 
 /**
  * Brochure request form.
@@ -125,19 +89,19 @@
 
   var LABELS = {
     brochure: "Request the brochure",
-    proposal: "Request the proposal",
+    proposal: "Book a free 15-minute call",
     talk: "Request a session",
     coaching: "Request coaching",
   };
   var HINTS = {
-    brochure: "Proposals need your volumes or plant size in the message below.",
-    proposal: "Proposals need your volumes or plant size in the message below.",
+    brochure: "Proposals need your volumes, site size or outlet count in the message below.",
+    proposal: "Your volumes, site size or outlet count in the message below help us prepare.",
     talk: "Tell us the audience, the date and the room in the message below.",
     coaching: "Tell us the decision or system you want to work through, in the message below.",
   };
 
   function apply() {
-    submit.textContent = LABELS[select.value] || LABELS.brochure;
+    submit.textContent = LABELS[select.value] || LABELS.proposal;
     if (hint) hint.textContent = HINTS[select.value] || HINTS.brochure;
   }
 
@@ -290,4 +254,35 @@
     { passive: true },
   );
   window.addEventListener("resize", update);
+})();
+
+/**
+ * Video facade. The page ships only a poster and a link to YouTube; the
+ * player (and YouTube's scripts) load only when the visitor asks for it.
+ * Without JavaScript the link simply opens the video on YouTube.
+ */
+(function () {
+  "use strict";
+
+  var facades = document.querySelectorAll("[data-video-id]");
+  Array.prototype.forEach.call(facades, function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      var id = link.getAttribute("data-video-id");
+      var frame = document.createElement("iframe");
+      frame.src =
+        "https://www.youtube-nocookie.com/embed/" +
+        encodeURIComponent(id) +
+        "?autoplay=1&rel=0";
+      frame.title = link.getAttribute("data-video-title") || "Video";
+      frame.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      frame.className = "video-frame";
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
 })();

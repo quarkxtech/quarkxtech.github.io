@@ -27,9 +27,18 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/tokens.css?v=11" />
-    <link rel="stylesheet" href="../css/pages.css?v=52" />
-    <script defer src="../js/pages.js?v=11"></script>
+    <link rel="stylesheet" href="../css/tokens.css?v=16" />
+    <link rel="stylesheet" href="../css/pages.css?v=82" />
+    <script defer src="../js/pages.js?v=17"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="../js/scenes/hero-scene.js?v=7"></script>
     <!-- Privacy-first analytics: cookieless, so no consent banner is needed.
          Counts the visit and nothing else; fails silently if blocked. -->
     <script
@@ -45,11 +54,7 @@
         "serviceType": "Agricultural estate monitoring and automation",
         "url": "https://www.quarkx.tech/field/",
         "description": "The estate seen whole. Ground sensors and imagery feeding one picture, with irrigation, fertiliser and treatment responding to the field instead of the calendar.",
-        "provider": {
-          "@type": "Organization",
-          "name": "QuarkX",
-          "url": "https://www.quarkx.tech/"
-        },
+        "provider": { "@id": "https://www.quarkx.tech/#organization" },
         "areaServed": [
           "Malaysia",
           "Southeast Asia"
@@ -90,12 +95,12 @@
           <img src="../assets/quarkx-lockup-light.svg" alt="QuarkX" width="132" height="33" />
         </a>
         <nav class="page-nav" aria-label="Primary">
-          <a href="/#products">Products</a>
-          <a href="/#expertise">Expertise</a>
+          <a href="/#products">Systems</a>
+          <a href="/#expertise">How it works</a>
           <a href="/#about">About</a>
           <a href="/talks/">Talks</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/contact/">Contact</a>
+          <a href="/pricing/">Pricing</a>
+          <a class="nav-cta" href="/contact/">Contact</a>
         </nav>
         <button
           class="menu-toggle"
@@ -117,11 +122,11 @@
       aria-hidden="true"
     >
       <nav class="mobile-menu-nav">
-        <a href="/#products" class="mobile-link">Products</a>
-        <a href="/#expertise" class="mobile-link">Expertise</a>
+        <a href="/#products" class="mobile-link">Systems</a>
+        <a href="/#expertise" class="mobile-link">How it works</a>
         <a href="/#about" class="mobile-link">About</a>
         <a href="/talks/" class="mobile-link">Talks</a>
-        <a href="/#faq" class="mobile-link">FAQ</a>
+        <a href="/pricing/" class="mobile-link">Pricing</a>
         <a href="/contact/" class="mobile-link">Contact</a>
       </nav>
       <div class="mobile-menu-systems">
@@ -157,207 +162,122 @@
     </nav>
 
     <main id="main">
-      <section class="page-hero">
+      <section class="page-hero hero-split">
         <div class="container">
-          <p class="kicker" data-reveal>Field and estate</p>
-          <h1 data-reveal>The field, seen whole.</h1>
-          <p class="lede" data-reveal>
-            An estate's yield is decided by daily settings nobody can watch everywhere: water, soil, weather, plant health. This design watches everywhere at once, and answers to your agronomist.
-          </p>
-          <div class="hero-meta" data-reveal>
-            <span><strong>Origin.</strong> Published tree-crown mapping research</span>
-            <span><strong>Inputs.</strong> Ground sensors, imagery and the estate's books</span>
+          <div class="hero-text">
+          <p class="kicker">Agriculture and estate monitoring</p>
+          <h1>Find the block that needs a <em>visit</em>.</h1>
+          <p class="lede">Soil, water and plant-health problems cut yields before anyone notices. Our system watches every block and shows your agronomist where to look.</p>
+          <p class="hero-note">Built on published tree-crown mapping research and your estate&rsquo;s data.</p>
+          </div>
+          <figure class="hero-scene" data-scene="field" data-scene-start="4.2">
+            <img src="../assets/scenes/field-still.png?v=1" alt="" width="1200" height="900" decoding="async" />
+            <figcaption class="sr-only">A clay model of four blocks of an oil-palm estate, with a water channel and a track. A copper ring pulses round three palms in one block, and a tractor drives down the harvest path to them.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-heading">From the soil sensor to the agronomist.</h2>
+        </div>
+        <figure class="signature">
+          <div class="hero-scene signature-scene" data-scene-turn="0.95" data-scene-elevation="0.72" data-scene-distance="0.7" data-scene="field" data-scene-start="7.2" data-scene-zoom="0.92" data-scene-shift="-0.16" data-scene-zoom-narrow="1.22" aria-hidden="true">
+            <img src="../assets/scenes/field-still.png?v=1" alt="" width="1200" height="900" loading="lazy" decoding="async" />
+          </div>
+          <ol class="signature-steps">
+            <li class="signature-step">
+              <span class="sequence-n">01</span>
+              <h3 class="sequence-title">Reads the estate</h3>
+              <p>Ground sensors, drone and phone photos and the estate&rsquo;s own yield books are brought into one current picture.</p>
+            </li>
+            <li class="signature-step">
+              <span class="sequence-n">02</span>
+              <h3 class="sequence-title">Checks it against past seasons</h3>
+              <p>Each block is compared with earlier seasons and sound agronomy, so real stress stands out from ordinary variation.</p>
+            </li>
+            <li class="signature-step">
+              <span class="sequence-n">03</span>
+              <h3 class="sequence-title">The agronomist decides</h3>
+              <p>Flagged blocks go to your agronomist, who chooses whether to send a scout, change the watering or leave it be.</p>
+            </li>
+          </ol>
+        </figure>
+        <div class="container">
+          <div class="gate-pair">
+            <div class="gate-pair-text">
+            <p class="note">Our approach builds on the founder&rsquo;s published research, which mapped more than 100,000 tropical tree crowns using aerial imagery.</p>
+            </div>
+            <div class="gate-artefact">
+              <figure class="artefact artefact-map">
+                <svg viewBox="0 0 420 260" role="img" aria-labelledby="art-t">
+                  <title id="art-t">An estate map tile divided into blocks, with tree crowns drawn in each. One block is flagged for canopy stress and sent for a scout's visit. Another is flagged for low soil moisture with an irrigation change proposed for the agronomist.</title>
+                  <path class="mp-block" d="M10 10 H150 L140 120 H10 Z" />
+                  <path class="mp-block is-flag" d="M150 10 H290 L285 110 L140 120 Z" />
+                  <path class="mp-block" d="M290 10 H410 V118 L285 110 Z" />
+                  <path class="mp-block is-water" d="M10 120 H140 L132 250 H10 Z" />
+                  <path class="mp-block" d="M140 120 L285 110 L290 250 H132 Z" />
+                  <path class="mp-block" d="M285 110 L410 118 V250 H290 Z" />
+                  <path class="mp-road" d="M0 122 C120 118 250 108 420 116" />
+                  <g class="mp-crowns"><circle cx="30" cy="30" r="9" /><circle cx="60" cy="40" r="10" /><circle cx="95" cy="28" r="8" /><circle cx="120" cy="60" r="9" /><circle cx="40" cy="75" r="10" /><circle cx="85" cy="90" r="9" /><circle cx="175" cy="30" r="9" /><circle cx="210" cy="45" r="10" /><circle cx="250" cy="30" r="8" /><circle cx="190" cy="80" r="9" /><circle cx="240" cy="85" r="10" /><circle cx="320" cy="35" r="9" /><circle cx="360" cy="40" r="10" /><circle cx="390" cy="80" r="8" /><circle cx="330" cy="85" r="9" /><circle cx="35" cy="150" r="9" /><circle cx="80" cy="170" r="10" /><circle cx="50" cy="215" r="9" /><circle cx="100" cy="225" r="8" /><circle cx="170" cy="150" r="9" /><circle cx="220" cy="170" r="10" /><circle cx="260" cy="140" r="8" /><circle cx="200" cy="220" r="9" /><circle cx="250" cy="225" r="10" /><circle cx="320" cy="150" r="9" /><circle cx="370" cy="170" r="10" /><circle cx="330" cy="215" r="8" /><circle cx="385" cy="225" r="9" /></g>
+                  <g class="mp-tag"><rect x="168" y="96" width="118" height="22" rx="2" /><text x="227" y="111">Canopy stress: scout</text></g>
+                  <g class="mp-tag mp-tag-water"><rect x="16" y="190" width="112" height="22" rx="2" /><text x="72" y="205">Soil dry: irrigate?</text></g>
+                </svg>
+                <p class="artefact-gate">Your agronomist remains in control. They decide whether to send a field worker, adjust water management or leave a block unchanged.</p>
+                <figcaption>What the agronomist sees across the estate. The tree-level view builds on the founder&rsquo;s published research in tropical tree-crown mapping.</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <p class="kicker" data-reveal>The problem</p>
-          <h2 data-reveal class="section-heading">Where the yield leaks.</h2>
+          <h2 class="section-heading">Where an estate loses yield.</h2>
           <div class="cards cards-4">
-            <div class="card" data-reveal>
-              <h3>Disease outruns the scout</h3>
-              <p>A leaf turns on Monday, and by the time anyone who can name the blight has walked that row, it has crossed the field.</p>
+            <p class="log-head"><span>The problem</span><span>What happens in the field</span></p>
+            <div class="card">
+              <h3>Disease spreads before field teams can find it</h3>
+              <p>A plant may show the first signs of disease on Monday. By the time an expert reaches the affected area and identifies the problem, it may have spread to neighbouring plants.</p>
             </div>
-            <div class="card" data-reveal>
-              <h3>Yield arrives as a surprise</h3>
-              <p>The real tonnage is learned at the weighbridge, weeks too late to sell forward, so the crop goes at whatever the day pays.</p>
+            <div class="card">
+              <h3>Harvest volumes come as a surprise</h3>
+              <p>Actual harvest volumes may only become clear when produce reaches the weighbridge. By then, it may be too late to arrange advance sales, leaving the business to accept the market price on the day.</p>
             </div>
-            <div class="card" data-reveal>
-              <h3>Water runs on a timer</h3>
-              <p>The pumps come on by the clock, whether the ground is dry or rain is an hour away, and the water and diesel are paid for either way.</p>
+            <div class="card">
+              <h3>Watering follows a fixed schedule</h3>
+              <p>Pumps often operate according to a fixed timetable, regardless of soil conditions or approaching rain. The result can be unnecessary water and diesel costs.</p>
             </div>
-            <div class="card" data-reveal>
-              <h3>Grading drifts by the hour</h3>
-              <p>Two graders give two answers, the afternoon disagrees with the morning, and the dispute is settled at the weighbridge in the buyer's favour.</p>
+            <div class="card">
+              <h3>Grading results vary between workers</h3>
+              <p>Different graders may give different results for the same produce. Standards can also change between shifts. When disagreements reach the weighbridge, the buyer&rsquo;s assessment may determine the final price.</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <p class="kicker" data-reveal>The design</p>
-          <h2 data-reveal class="section-heading">One picture, then a plan.</h2>
-          <div class="loop" data-reveal role="img" aria-label="The field system architecture">
-            <svg class="loop-desktop" viewBox="0 0 760 470" aria-hidden="true">
-              <defs>
-                <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(34,26,19,0.45)" />
-                </marker>
-                <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b8512e" />
-                </marker>
-              </defs>
-              <rect class="loop-node" x="40" y="14" width="140" height="44" />
-              <text class="loop-label" x="110" y="32" text-anchor="middle">Ground sensors</text>
-              <text class="loop-sub" x="110" y="46" text-anchor="middle">soil, water, weather</text>
-              <rect class="loop-node" x="40" y="70" width="140" height="44" />
-              <text class="loop-label" x="110" y="88" text-anchor="middle">Imagery</text>
-              <text class="loop-sub" x="110" y="102" text-anchor="middle">drone and phone photos</text>
-              <rect class="loop-node" x="40" y="126" width="140" height="44" />
-              <text class="loop-label" x="110" y="144" text-anchor="middle">The books</text>
-              <text class="loop-sub" x="110" y="158" text-anchor="middle">yields, inputs, sales</text>
-              <rect class="loop-node" x="220" y="70" width="140" height="44" />
-              <text class="loop-label" x="290" y="88" text-anchor="middle">One picture</text>
-              <text class="loop-sub" x="290" y="102" text-anchor="middle">the whole estate, current</text>
-              <rect class="loop-node" x="400" y="70" width="140" height="44" />
-              <text class="loop-label" x="470" y="88" text-anchor="middle">Validation</text>
-              <text class="loop-sub" x="470" y="102" text-anchor="middle">against seasons and agronomy</text>
-              <rect class="loop-node loop-node-review" x="580" y="70" width="170" height="44" />
-              <text class="loop-label" x="665" y="88" text-anchor="middle">The agronomist decides</text>
-              <text class="loop-sub" x="665" y="102" text-anchor="middle">whenever it is unsure</text>
-              <path class="loop-edge" d="M 180 36 H 200 V 84 H 216" marker-end="url(#ar)" />
-              <path class="loop-edge" d="M 180 92 H 216" marker-end="url(#ar)" />
-              <path class="loop-edge" d="M 180 148 H 200 V 100 H 216" marker-end="url(#ar)" />
-              <path class="loop-edge" d="M 360 92 H 396" marker-end="url(#ar)" />
-              <path class="loop-return" d="M 540 92 H 576" marker-end="url(#arc)" />
-              <rect class="loop-hub" x="40" y="186" width="710" height="60" />
-              <text class="loop-label" x="395" y="212" text-anchor="middle">The estate record</text>
-              <text class="loop-sub" x="395" y="228" text-anchor="middle">every block, season and outcome, on the estate</text>
-              <path class="loop-edge" d="M 470 114 V 182" marker-end="url(#ar)" />
-              <path class="loop-return" d="M 665 114 V 182" marker-end="url(#arc)" />
-              <rect class="loop-node" x="40" y="300" width="130" height="54" />
-              <text class="loop-label" x="105" y="322" text-anchor="middle">Irrigation</text>
-              <text class="loop-sub" x="105" y="338" text-anchor="middle">by soil and sky</text>
-              <path class="loop-edge" d="M 105 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="185" y="300" width="130" height="54" />
-              <text class="loop-label" x="250" y="322" text-anchor="middle">Treatment</text>
-              <text class="loop-sub" x="250" y="338" text-anchor="middle">where it is needed</text>
-              <path class="loop-edge" d="M 250 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="330" y="300" width="130" height="54" />
-              <text class="loop-label" x="395" y="322" text-anchor="middle">Disease response</text>
-              <text class="loop-sub" x="395" y="338" text-anchor="middle">from a leaf photo</text>
-              <path class="loop-edge" d="M 395 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="475" y="300" width="130" height="54" />
-              <text class="loop-label" x="540" y="322" text-anchor="middle">Grading</text>
-              <text class="loop-sub" x="540" y="338" text-anchor="middle">consistent, by camera</text>
-              <path class="loop-edge" d="M 540 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="620" y="300" width="130" height="54" />
-              <text class="loop-label" x="685" y="322" text-anchor="middle">Yield forecast</text>
-              <text class="loop-sub" x="685" y="338" text-anchor="middle">early enough to sell</text>
-              <path class="loop-edge" d="M 685 246 V 296" marker-end="url(#ar)" />
-              <path class="loop-return" d="M 685 354 V 402 H 14 V 216 H 34" marker-end="url(#arc)" />
-              <text class="loop-return-label" x="395" y="432" text-anchor="middle">
-                EVERY SEASON TEACHES THE NEXT
-              </text>
-            </svg>
-            <svg class="loop-mobile" viewBox="0 0 340 824" aria-hidden="true">
-              <defs>
-                <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(34,26,19,0.45)" />
-                </marker>
-                <marker id="arcm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b8512e" />
-                </marker>
-              </defs>
-              <rect class="loop-node" x="16" y="10" width="280" height="48" />
-              <text class="loop-label" x="156" y="30" text-anchor="middle">Ground sensors</text>
-              <text class="loop-sub" x="156" y="45" text-anchor="middle">soil, water, weather</text>
-              <rect class="loop-node" x="16" y="74" width="280" height="48" />
-              <text class="loop-label" x="156" y="94" text-anchor="middle">Imagery</text>
-              <text class="loop-sub" x="156" y="109" text-anchor="middle">drone and phone photos</text>
-              <rect class="loop-node" x="16" y="138" width="280" height="48" />
-              <text class="loop-label" x="156" y="158" text-anchor="middle">The books</text>
-              <text class="loop-sub" x="156" y="173" text-anchor="middle">yields, inputs, sales</text>
-              <rect class="loop-node" x="16" y="202" width="280" height="48" />
-              <text class="loop-label" x="156" y="222" text-anchor="middle">One picture</text>
-              <text class="loop-sub" x="156" y="237" text-anchor="middle">the whole estate, current</text>
-              <rect class="loop-node" x="16" y="266" width="280" height="48" />
-              <text class="loop-label" x="156" y="286" text-anchor="middle">Validation</text>
-              <text class="loop-sub" x="156" y="301" text-anchor="middle">against seasons and agronomy</text>
-              <rect class="loop-node loop-node-review" x="16" y="330" width="280" height="48" />
-              <text class="loop-label" x="156" y="350" text-anchor="middle">The agronomist decides</text>
-              <text class="loop-sub" x="156" y="365" text-anchor="middle">whenever it is unsure</text>
-              <rect class="loop-hub" x="16" y="394" width="280" height="60" />
-              <text class="loop-label" x="156" y="420" text-anchor="middle">The estate record</text>
-              <text class="loop-sub" x="156" y="436" text-anchor="middle">every block, season and outcome</text>
-              <rect class="loop-node" x="16" y="470" width="280" height="48" />
-              <text class="loop-label" x="156" y="490" text-anchor="middle">Irrigation</text>
-              <text class="loop-sub" x="156" y="505" text-anchor="middle">by soil and sky</text>
-              <rect class="loop-node" x="16" y="534" width="280" height="48" />
-              <text class="loop-label" x="156" y="554" text-anchor="middle">Treatment</text>
-              <text class="loop-sub" x="156" y="569" text-anchor="middle">where it is needed</text>
-              <rect class="loop-node" x="16" y="598" width="280" height="48" />
-              <text class="loop-label" x="156" y="618" text-anchor="middle">Disease response</text>
-              <text class="loop-sub" x="156" y="633" text-anchor="middle">from a leaf photo</text>
-              <rect class="loop-node" x="16" y="662" width="280" height="48" />
-              <text class="loop-label" x="156" y="682" text-anchor="middle">Grading</text>
-              <text class="loop-sub" x="156" y="697" text-anchor="middle">consistent, by camera</text>
-              <rect class="loop-node" x="16" y="726" width="280" height="48" />
-              <text class="loop-label" x="156" y="746" text-anchor="middle">Yield forecast</text>
-              <text class="loop-sub" x="156" y="761" text-anchor="middle">early enough to sell</text>
-              <path class="loop-edge" d="M 156 60 V 71" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 124 V 135" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 188 V 199" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 252 V 263" marker-end="url(#arm)" />
-              <path class="loop-return" d="M 156 316 V 327" marker-end="url(#arcm)" />
-              <path class="loop-return" d="M 156 380 V 391" marker-end="url(#arcm)" />
-              <path class="loop-edge" d="M 156 456 V 467" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 520 V 531" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 584 V 595" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 648 V 659" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 712 V 723" marker-end="url(#arm)" />
-              <path class="loop-return" d="M 296 750 H 322 V 424 H 300" marker-end="url(#arcm)" />
-              <text class="loop-return-label" x="170" y="796" text-anchor="middle">EVERY SEASON</text>
-              <text class="loop-return-label" x="170" y="812" text-anchor="middle">TEACHES THE NEXT</text>
-            </svg>
-          </div>
-          <p class="note" data-reveal>
-            It began in the founder’s published research, mapping 100,000 tropical tree crowns from the air.
-          </p>
         </div>
       </section>
 
       <section class="band">
         <div class="container">
-          <p class="kicker" data-reveal>Next step</p>
-          <h2 data-reveal>Bring us the estate.</h2>
-          <p data-reveal>
-            Palm, dairy, produce or mixed: if the daily settings decide your year, this design was drawn for your land.
-          </p>
-          <p class="cta-actions" data-reveal>
-            <a class="button" href="/contact/?request=proposal&amp;interest=agriculture">Bring us the problem</a>
-          </p>
-          <p class="cta-fallback" data-reveal>
-            Or email
-            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
-            directly.
-          </p>
+          <h2>Start with one block of your estate.</h2>
+          <p>Whether you manage a palm oil estate, dairy farm, produce operation or mixed agricultural business, we can start with one block. Test whether the data provides useful information before expanding the system across the rest of the estate.</p>
+          <p class="cta-actions"><a class="button" href="/contact/?request=proposal&amp;interest=agriculture">Book a free 15-minute call</a></p>
+          <p class="cta-fallback">Or email <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a> directly.</p>
         </div>
       </section>
     </main>
 
-    <footer class="page-footer">
-      <div class="container">
-        <div class="footer-legal">
-          <span
-            >&copy; 2026 QuarkX Sdn. Bhd. &middot; 202501056786 (1658192-K)
-            &middot; Kuala Lumpur</span
-          >
-          <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+    <footer class="page-footer" role="contentinfo">
+      <div class="container qx-footer">
+        <div class="qx-footer-top">
+          <a class="qx-footer-md" href="/assets/credentials/malaysia-digital-status-certificate.pdf" target="_blank" rel="noopener"><img class="md-white" src="/assets/credentials/malaysia-digital-white.png" alt="" width="110" height="56" decoding="async"><span class="qx-footer-md-text">Malaysia Digital (MD) status company<span class="sr-only"> (certificate, PDF, opens in new tab)</span></span></a>
+          <nav class="qx-footer-links" aria-label="Footer">
+            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://www.linkedin.com/company/112726381/" target="_blank" rel="noopener">LinkedIn <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+          </nav>
         </div>
+        <p class="qx-footer-legal">&copy; 2026 QuarkX Sdn. Bhd. (202501056786 / 1658192-K), Kuala Lumpur, Malaysia</p>
       </div>
     </footer>
   </body>

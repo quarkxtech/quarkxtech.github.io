@@ -11,7 +11,7 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "./world.js";
+import { PALETTE } from "./world.js?v=6";
 
 /**
  * Builds a flat ribbon strip that follows a curve on the ground plane.
@@ -69,7 +69,7 @@ function createRibbonGeometry(curve, width, segs, y) {
  *
  * @param {THREE.Scene} scene Scene to add the signal to.
  * @param {THREE.Curve<THREE.Vector3>} curve Path the signal travels.
- * @returns {{uniforms: object, bead: THREE.Mesh, glow: THREE.Mesh}} Handles driven per frame.
+ * @returns {{uniforms: object, bead: THREE.Mesh, glow: THREE.Mesh, update: Function}} Handles driven per frame.
  */
 export function buildSignal(scene, curve) {
   const uniforms = {
@@ -128,6 +128,7 @@ export function buildSignal(scene, curve) {
   );
   halo.renderOrder = 2;
   halo.frustumCulled = false;
+  halo.userData.noAO = true;
   scene.add(halo);
 
   const core = new THREE.Mesh(
@@ -143,33 +144,25 @@ export function buildSignal(scene, curve) {
   );
   core.renderOrder = 3;
   core.frustumCulled = false;
+  core.userData.noAO = true;
   scene.add(core);
 
   const bead = new THREE.Mesh(
-    new THREE.SphereGeometry(0.3, 18, 18),
+    new THREE.SphereGeometry(0.34, 20, 16),
     new THREE.MeshStandardMaterial({
       color: PALETTE.coralHot,
       emissive: PALETTE.coralHot,
-      emissiveIntensity: 0.9,
+      emissiveIntensity: 1.1,
       roughness: 0.4,
     })
   );
   bead.castShadow = true;
   scene.add(bead);
 
-  const glowCanvas = document.createElement("canvas");
-  glowCanvas.width = glowCanvas.height = 128;
-  const gctx = glowCanvas.getContext("2d");
-  const grad = gctx.createRadialGradient(64, 64, 2, 64, 64, 64);
-  grad.addColorStop(0, "rgba(255,138,92,0.85)");
-  grad.addColorStop(0.4, "rgba(217,119,87,0.32)");
-  grad.addColorStop(1, "rgba(217,119,87,0)");
-  gctx.fillStyle = grad;
-  gctx.fillRect(0, 0, 128, 128);
   const glow = new THREE.Mesh(
     new THREE.CircleGeometry(2.6, 40),
     new THREE.MeshBasicMaterial({
-      map: new THREE.CanvasTexture(glowCanvas),
+      map: glowTexture(),
       transparent: true,
       depthWrite: false,
     })
@@ -177,9 +170,97 @@ export function buildSignal(scene, curve) {
   glow.rotation.x = -Math.PI / 2;
   glow.position.y = 0.09;
   glow.renderOrder = 4;
+  glow.userData.noAO = true;
   scene.add(glow);
 
-  return { uniforms, bead, glow };
+  // The packet: a soft light around the bead, so it reads as something
+  // carried along the road rather than a ball, and a short trail of smaller
+  // beads behind it that thins out within a few metres.
+  const aura = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: glowTexture(),
+      transparent: true,
+      opacity: 0.8,
+      depthWrite: false,
+    })
+  );
+  aura.renderOrder = 8;
+  aura.userData.noAO = true;
+  scene.add(aura);
+
+  const TRAIL = 7;
+  const STEP = 0.0022;
+  const trailGeo = new THREE.SphereGeometry(0.2, 12, 10);
+  const trail = [];
+  for (let i = 0; i < TRAIL; i++) {
+    const k = 1 - (i + 1) / (TRAIL + 1);
+    const m = new THREE.Mesh(
+      trailGeo,
+      new THREE.MeshBasicMaterial({
+        color: PALETTE.coralHot,
+        transparent: true,
+        opacity: 0.75 * k,
+        depthWrite: false,
+      })
+    );
+    m.scale.setScalar(0.35 + 0.65 * k);
+    m.renderOrder = 8;
+    m.userData.noAO = true;
+    scene.add(m);
+    trail.push(m);
+  }
+  const p = new THREE.Vector3();
+
+  /**
+   * Places the packet for one frame.
+   *
+   * @param {number} head Signal head along the path, 0 to 1.
+   * @param {THREE.Vector3} headPos The head's world position.
+   * @param {number} t Seconds since start.
+   * @param {number} arrive 0 on the road, 1 once docked at the station.
+   * @returns {void}
+   */
+  function update(head, headPos, t, arrive) {
+    uniforms.uHead.value = head;
+    uniforms.uTime.value = t;
+    bead.position.set(headPos.x, 0.4 + Math.sin(t * 4.4) * 0.05, headPos.z);
+    aura.position.copy(bead.position);
+    aura.scale.setScalar(2.4 + Math.sin(t * 3.6) * 0.18);
+    aura.material.opacity = 0.8 - arrive * 0.3;
+    glow.position.set(headPos.x, 0.09, headPos.z);
+    glow.scale.setScalar(1 + Math.sin(t * 3.6) * 0.12);
+    // At the end the bead settles onto the docking pad like a beacon, so the
+    // ground glow fades back rather than washing out the arrival.
+    glow.material.opacity = 1 - arrive * 0.6;
+    // The trail hugs the road just behind the head and folds away on arrival.
+    trail.forEach((m, i) => {
+      const u = head - (i + 1) * STEP;
+      m.visible = u > 0 && arrive < 0.98;
+      if (!m.visible) return;
+      curve.getPointAt(u, p);
+      m.position.set(p.x, 0.36 - i * 0.025, p.z);
+    });
+  }
+
+  return { uniforms, bead, glow, update };
+}
+
+/**
+ * Soft copper radial gradient used for every glow in the diorama.
+ *
+ * @returns {THREE.CanvasTexture} A fresh texture; callers own it.
+ */
+export function glowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+  grad.addColorStop(0, "rgba(255,138,92,0.85)");
+  grad.addColorStop(0.4, "rgba(217,119,87,0.32)");
+  grad.addColorStop(1, "rgba(217,119,87,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
 }
 
 /**
@@ -267,6 +348,7 @@ export function buildDots(scene, curve) {
   });
   const dots = new THREE.Points(geo, mat);
   dots.renderOrder = 5;
+  dots.userData.noAO = true;
   dots.frustumCulled = false;
   scene.add(dots);
   return { mat };

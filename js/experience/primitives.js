@@ -16,8 +16,8 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { PALETTE } from "./world.js";
-import { clayMat, shadowed } from "./materials.js";
+import { PALETTE } from "./world.js?v=6";
+import { clayMat, shadowed } from "./materials.js?v=6";
 
 /**
  * Creates a rounded box that sits on the ground plane.

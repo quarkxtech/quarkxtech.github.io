@@ -15,7 +15,7 @@
 
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { PALETTE, MOBILE_BREAKPOINT } from "./world.js";
+import { PALETTE, MOBILE_BREAKPOINT } from "./world.js?v=6";
 
 /**
  * Creates the render stage: renderer, scene, camera and lights.
@@ -57,7 +57,7 @@ export function createStage(canvas) {
   scene.background = new THREE.Color(PALETTE.paper);
   // Fog starts well beyond the near zone so only the far end of the path fades,
   // which keeps the diorama feeling like a table rather than a landscape.
-  scene.fog = new THREE.Fog(PALETTE.paper, 95, 235);
+  scene.fog = new THREE.Fog(PALETTE.paper, 190, 460);
 
   const camera = new THREE.PerspectiveCamera(
     28,
@@ -70,24 +70,28 @@ export function createStage(canvas) {
   if (!flags.has("noenv")) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.55;
+    scene.environmentIntensity = 0.34;
   }
 
-  // High-key clay lighting.
-  scene.add(new THREE.HemisphereLight(0xfff8ec, 0xddccb4, 0.55));
-  const sun = new THREE.DirectionalLight(0xfff3e0, 1.45);
+  // High-key clay lighting, with the key doing more of the work than the fill
+  // so every form has a lit face, a shade face and a shadow to stand on.
+  scene.add(new THREE.HemisphereLight(0xfff6e8, 0xc9b292, 0.36));
+  const sun = new THREE.DirectionalLight(0xffeedb, 2.55);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  // Mobile keeps the lighter map; desktop gets crisp contact shadows.
+  const shadowRes = isMobile ? 2048 : 2048;
+  sun.shadow.mapSize.set(shadowRes, shadowRes);
   // The shadow frustum travels with the camera focus, so it only has to cover
   // the neighbourhood in view rather than the whole 300 unit path.
-  sun.shadow.camera.left = -70;
-  sun.shadow.camera.right = 70;
-  sun.shadow.camera.top = 70;
-  sun.shadow.camera.bottom = -70;
+  sun.shadow.camera.left = -48;
+  sun.shadow.camera.right = 48;
+  sun.shadow.camera.top = 48;
+  sun.shadow.camera.bottom = -48;
   sun.shadow.camera.near = 5;
   sun.shadow.camera.far = 180;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;
+  sun.shadow.radius = 2;
   scene.add(sun);
   scene.add(sun.target);
 

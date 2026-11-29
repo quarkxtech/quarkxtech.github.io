@@ -18,19 +18,19 @@
  */
 
 import * as THREE from "three";
-import { createStage } from "./experience/stage.js";
-import { createPostChain } from "./experience/post.js";
-import { createCameraRig } from "./experience/camera-rig.js";
-import { createRegistry } from "./experience/registry.js";
-import { createPathCurve } from "./experience/world.js";
-import { buildGround } from "./experience/scenery.js";
-import { buildSignal, buildDots } from "./experience/signal.js";
-import { buildTrucks } from "./experience/traffic.js";
-import { enhanceWithModels } from "./experience/model-kit.js";
-import { buildDistrict } from "./experience/zones/district.js";
-import { buildPlant } from "./experience/zones/plant.js";
-import { buildEvalGrid } from "./experience/zones/eval-grid.js";
-import { buildStation } from "./experience/zones/station.js";
+import { createStage } from "./experience/stage.js?v=7";
+import { createPostChain } from "./experience/post.js?v=7";
+import { createCameraRig } from "./experience/camera-rig.js?v=7";
+import { createRegistry } from "./experience/registry.js?v=6";
+import { createPathCurve } from "./experience/world.js?v=6";
+import { buildGround } from "./experience/scenery.js?v=6";
+import { buildSignal, buildDots } from "./experience/signal.js?v=6";
+import { buildTrucks } from "./experience/traffic.js?v=6";
+import { enhanceWithModels } from "./experience/model-kit.js?v=6";
+import { buildDistrict } from "./experience/zones/district.js?v=6";
+import { buildPlant } from "./experience/zones/plant.js?v=6";
+import { buildEvalGrid } from "./experience/zones/eval-grid.js?v=6";
+import { buildStation } from "./experience/zones/station.js?v=6";
 
 /** How much of the gap to scroll target each frame closes; lower is heavier. */
 const PROGRESS_LERP = 0.055;
@@ -120,23 +120,18 @@ export function createExperience(canvas) {
     const progress = THREE.MathUtils.clamp(state.progress, 0, 1);
     const head = rig.update(elapsed, progress, state.mouse);
 
-    signal.uniforms.uHead.value = head;
-    signal.uniforms.uTime.value = elapsed;
-    signal.bead.position.copy(rig.headPos);
-    signal.bead.position.y = 0.32 + Math.sin(elapsed * 4.4) * 0.05;
-    signal.glow.position.set(rig.headPos.x, 0.09, rig.headPos.z);
-    signal.glow.scale.setScalar(1 + Math.sin(elapsed * 3.6) * 0.12);
-    // At the end the bead settles onto the docking pad like a beacon, so the
-    // ground glow fades back rather than washing out the arrival.
+    // At the end the bead settles onto the docking pad like a beacon.
     const arrive = THREE.MathUtils.smoothstep(progress, 0.97, 1);
-    signal.glow.material.opacity = 1 - arrive * 0.6;
-
+    signal.update(head, rig.headPos, elapsed, arrive);
     dots.mat.uniforms.uHead.value = head;
 
-    district.update(elapsed);
-    plant.update(elapsed);
-    evalGrid.update(elapsed, head);
-    station.update(elapsed);
+    // Reduced motion holds the decorative loops on a fixed frame; anything
+    // tied to scroll still follows the scroll.
+    const loopT = state.reduced ? 2.0 : elapsed;
+    district.update(elapsed, progress, rig.headPos, loopT);
+    plant.update(elapsed, progress);
+    evalGrid.update(elapsed, head, progress);
+    station.update(elapsed, progress);
     trucks.update(elapsed);
 
     post.render();

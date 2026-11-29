@@ -26,7 +26,7 @@
      09  Shared type
      10  Hero
      11  Journey
-     12  Statement
+     12  Lead sheet
      13  Paper (light world)
            13a  Deployments
            13b  About
@@ -62,7 +62,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  scrollbar-color: rgba(184, 81, 46, 0.55) #f0e7da;
+  scrollbar-color: rgba(176, 77, 42, 0.45) var(--paper);
 }
 
 body {
@@ -72,12 +72,13 @@ body {
   font-size: var(--text-base);
   line-height: 1.7;
   color: var(--ink);
-  background: var(--paper);
+  /* The table the diorama model stands on; the canvas paints the same tone. */
+  background: var(--model);
 }
 
 ::selection {
   background: var(--coral);
-  color: #fff6ec;
+  color: var(--ink);
 }
 
 img {
@@ -109,7 +110,7 @@ a {
   z-index: 200;
   padding: 0.6rem 1.1rem;
   background: var(--coral);
-  color: #17110c;
+  color: var(--ink);
   font-weight: 600;
   border-radius: 4px;
   text-decoration: none;
@@ -128,78 +129,7 @@ a {
 }
 
 /* ============ 04  Loader ============ */
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  display: grid;
-  place-items: center;
-  background: var(--paper);
-  transition: opacity 700ms var(--ease), visibility 700ms;
-}
-
-.loader.is-done {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader-mark {
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-}
-
-.loader-logo {
-  width: clamp(160px, 24vw, 240px);
-  height: auto;
-}
-
-.loader-bar {
-  width: clamp(180px, 30vw, 280px);
-  height: 1px;
-  background: var(--ink-line);
-  overflow: hidden;
-}
-
-.loader-fill {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--copper), var(--coral-bright));
-  transition: width 300ms ease-out;
-}
-
-.loader-status {
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-/* Failsafe dismissal.
-
-   The loader is normally removed by js/app.js, which adds the "js" class on the
-   document element as its first statement. That module imports Three.js, GSAP
-   and Lenis from a CDN, so if the CDN is unreachable the module never executes
-   and no script of ours ever runs: a JavaScript timeout cannot help here. This
-   rule is the only thing that can, and it also covers scripting being disabled
-   outright. Without it the overlay would sit over readable content forever.
-
-   The delay is deliberately generous so it can never race a slow but working
-   load; as soon as app.js runs, the "js" class stops this selector matching and
-   the animation is dropped. */
-html:not(.js) .loader {
-  animation: loader-failsafe 700ms var(--ease) 6s forwards;
-}
-
-@keyframes loader-failsafe {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
+/* There is no loader: the hero is HTML and paints first. */
 
 /* ============ 05  WebGL stage ============ */
 .gl-stage {
@@ -207,6 +137,14 @@ html:not(.js) .loader {
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* The diorama is fetched after first paint; it fades in once over the
+     already readable hero instead of popping in. */
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+
+.gl-stage.is-ready {
+  opacity: 1;
 }
 
 #gl {
@@ -276,11 +214,12 @@ html:not(.js) .loader {
 .site-header.is-scrolled {
   /* A floating material, not an opaque bar: content slides underneath, and a
      soft scroll-edge shadow replaces a hard divider. */
+  /* Opaque enough that the ink holds AA contrast over any ground below. */
   background: rgba(240, 231, 218, 0.55);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
   border-bottom-color: transparent;
-  box-shadow: 0 1px 0 rgba(34, 26, 19, 0.06), 0 8px 24px rgba(34, 26, 19, 0.05);
+  box-shadow: 0 1px 0 rgba(20, 24, 27, 0.06), 0 8px 24px rgba(20, 24, 27, 0.05);
 }
 
 .site-header.is-hidden {
@@ -343,6 +282,7 @@ html:not(.js) .loader {
 
 .header-nav {
   display: flex;
+  align-items: center;
   gap: clamp(1.1rem, 2.4vw, 2.4rem);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -380,6 +320,48 @@ html:not(.js) .loader {
 .header-nav a.is-active::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* Contact is the one action in the bar: a small ink pill. */
+/* Outlined, not filled: the page's one filled button is the primary action
+   in the content, so the header never competes with it. */
+.header-nav a.nav-cta {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.header-nav a.nav-cta::after {
+  display: none;
+}
+
+.header-nav a.nav-cta:hover {
+  background: var(--maroon);
+  color: var(--paper-bright);
+}
+
+.header-nav a.nav-cta:focus-visible {
+  outline: 2px solid var(--copper-600);
+  outline-offset: 3px;
+}
+
+.site-header.on-dark .header-nav a.nav-cta {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--cream);
+  color: var(--cream);
+}
+
+.site-header.on-dark .header-nav a.nav-cta:hover {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.site-header.on-dark .header-nav a.nav-cta:focus-visible {
+  outline-color: var(--coral);
 }
 
 .header-actions {
@@ -489,7 +471,7 @@ html:not(.js) .loader {
   justify-content: flex-start;
   gap: var(--space-lg);
   padding: calc(var(--header-h) + 1.25rem) var(--gutter) var(--space-lg);
-  background: rgba(240, 231, 218, 0.94);
+  background: rgba(243, 244, 242, 0.96);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   opacity: 0;
@@ -515,9 +497,8 @@ html:not(.js) .loader {
 
 .mobile-menu-systems .mobile-menu-label {
   display: block;
-  font-size: var(--text-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  letter-spacing: 0;
   color: var(--ink-faint);
   margin-bottom: 0.6rem;
 }
@@ -580,10 +561,9 @@ body.menu-open {
   align-items: center;
   gap: 0.7rem;
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--coral-deep);
   margin-bottom: var(--space-lg);
 }
@@ -637,15 +617,6 @@ body.menu-open {
   display: inline-block;
 }
 
-html.js:not(.reduced-motion) .split-word > span {
-  transform: translateY(110%);
-}
-
-/* generic reveal */
-html.js:not(.reduced-motion) [data-reveal] {
-  opacity: 0;
-  transform: translateY(36px);
-}
 
 /* ============ 10  Hero ============ */
 .hero {
@@ -678,13 +649,10 @@ html.js:not(.reduced-motion) [data-reveal] {
   font-size: var(--text-4xl);
   line-height: 1.02;
   letter-spacing: -0.015em;
-  max-width: 14ch;
+  max-width: 19ch;
+  text-wrap: balance;
 }
 
-.hero-headline em {
-  font-style: italic;
-  color: var(--coral-deep);
-}
 
 .hl-line {
   display: block;
@@ -697,14 +665,11 @@ html.js:not(.reduced-motion) [data-reveal] {
   display: block;
 }
 
-html.js:not(.reduced-motion) .hl-line > span {
-  transform: translateY(112%);
-}
 
 .hero-sub {
   font-size: var(--text-lg);
   color: var(--ink-sec);
-  max-width: 43ch;
+  max-width: 44ch;
   line-height: 1.58;
 }
 
@@ -726,10 +691,108 @@ html.js:not(.reduced-motion) .hl-line > span {
   gap: var(--space-lg);
 }
 
-.hero-reassurance {
+.hero-kicker {
+  font-family: var(--font-ui);
   font-size: var(--text-sm);
-  color: var(--ink-faint);
-  max-width: 34ch;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--copper-700);
+}
+
+/* Three checkable credentials, set as one hairline-ruled line. */
+.hero-proof {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+}
+
+.hero-proof li {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-md);
+  border-left: 1px solid var(--ink-line-strong);
+}
+
+.hero-proof li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.hero-proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero-proof a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--coral-bdr);
+  text-underline-offset: 3px;
+}
+
+.hero-proof .md-plate img {
+  height: 60px;
+}
+
+@media (max-width: 720px) {
+  .hero-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .hero-proof {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero-proof li {
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .hero-proof li + li {
+    border-top: 1px solid var(--ink-line);
+  }
+
+  .hero-proof .md-plate img {
+    height: 60px;
+  }
+}
+
+/* ---------- Malaysia Digital mark ---------- */
+/* The mark is used unaltered (the artwork printed on the MD status
+   certificate), always on its own white plate, sized by height only so its
+   717:447 ratio is never touched. The status-company lockup is cropped tight,
+   so 60px (64px large) keeps it above the owner's 55px minimum. */
+.md-plate {
+  display: inline-grid;
+  place-items: center;
+  background: var(--plate, #ffffff);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 4px 7px;
+  line-height: 0;
+  flex: none;
+}
+
+.md-plate img {
+  display: block;
+  height: 60px;
+  width: auto;
+}
+
+.md-plate-lg img {
+  height: 64px;
 }
 
 
@@ -737,7 +800,8 @@ html.js:not(.reduced-motion) .hl-line > span {
 .journey {
   position: relative;
   z-index: 2;
-  /* tall scroll runway; the stage pins inside */
+  /* The original, owner-approved length: the camera has room to cross the
+     whole town before the paper rises. */
   height: 520svh;
 }
 
@@ -781,7 +845,7 @@ html.js:not(.reduced-motion) .hl-line > span {
 }
 
 .journey-step.is-active {
-  border-top-color: rgba(184, 81, 46, 0.45);
+  border-top-color: var(--coral-bdr);
 }
 
 .step-head {
@@ -800,17 +864,20 @@ html.js:not(.reduced-motion) .hl-line > span {
 
 .step-index {
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  letter-spacing: 0.14em;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
   color: inherit;
   transition: color 400ms ease;
 }
 
+/* One family in both states: only the colour and the size change. The
+   inactive colour is --ink-sec because --ink-faint misses AA on paper. */
 .step-title {
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
   font-size: var(--text-base);
   font-weight: 600;
-  letter-spacing: 0.01em;
+  color: var(--ink-sec);
   transition: font-size 450ms var(--ease), color 400ms ease;
 }
 
@@ -824,8 +891,7 @@ html.js:not(.reduced-motion) .hl-line > span {
 
 .journey-step.is-active .step-title {
   font-size: var(--text-xl);
-  font-family: var(--font-display);
-  font-weight: 600;
+  color: var(--ink);
 }
 
 .step-body {
@@ -857,96 +923,23 @@ html.js:not(.reduced-motion) .hl-line > span {
   padding-bottom: 0.55rem;
 }
 
-/* ============ 12  Statement ============ */
-.statement {
-  position: relative;
-  z-index: 2;
-  padding: var(--space-3xl) 0 calc(var(--space-3xl) * 1.2);
-  /* The paper wash below is inset by a negative percentage so it bleeds past
-     the container on both sides. On wide viewports the right-hand bleed lands
-     outside the viewport and widens the document, which lets the page scroll
-     sideways. Clip at the section edge: the bleed is off-screen and already
-     fully transparent there, so nothing visible is lost. "clip" rather than
-     "hidden" because "hidden" would make this a scroll container and break the
-     sticky journey stage's relationship with the page scroll. */
-  overflow-x: clip;
-}
-
-/* soft paper wash so the statement stays legible over the diorama */
-.statement .container {
-  position: relative;
-}
-
-.statement .container::before {
-  content: "";
-  position: absolute;
-  inset: -8% -12%;
-  z-index: -1;
-  background: radial-gradient(
-    75% 70% at 38% 45%,
-    rgba(240, 231, 218, 0.88) 35%,
-    rgba(240, 231, 218, 0) 75%
-  );
-  pointer-events: none;
-}
-
-.statement-text {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-2xl);
-  line-height: 1.22;
-  max-width: 30ch;
-  color: var(--ink);
+/* ============ 12  Lead sheet ============ */
+/* What QuarkX sells comes straight after the hero, on its own paper sheet
+   that slides over the diorama. Its lower edge is rounded too, so the town
+   shows again behind the journey that follows. Styles come from .paper. */
+.paper.paper-lead {
+  border-radius: 6px;
   margin-bottom: var(--space-2xl);
-}
-
-.statement-proof {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
-}
-
-.proof-item {
-  display: grid;
-  align-content: start;
-  gap: 0.6rem;
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--ink-line);
-}
-
-.proof-value {
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--coral-deep);
-}
-
-.proof-label {
-  font-size: var(--text-sm);
-  color: var(--ink-sec);
-  max-width: 34ch;
 }
 
 /* ============ 13  Paper (light world) ============ */
 .paper {
   position: relative;
   z-index: 3;
-  background:
-    radial-gradient(
-      circle at 12% 0%,
-      rgba(178, 108, 61, 0.08),
-      transparent 32%
-    ),
-    radial-gradient(
-      circle at 88% 12%,
-      rgba(122, 47, 45, 0.05),
-      transparent 30%
-    ),
-    var(--paper-raised);
+  background: var(--paper-raised);
   color: var(--ink);
-  border-radius: 28px 28px 0 0;
-  box-shadow: 0 -24px 60px rgba(122, 88, 60, 0.18);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 -1px 0 var(--ink-line-strong);
 }
 
 .paper .kicker {
@@ -966,112 +959,357 @@ html.js:not(.reduced-motion) .hl-line > span {
   color: var(--paper);
 }
 
-/* ------------ 13a  Deployments ------------ */
-.deployments {
+/* ------------ 13a  Products ------------ */
+/*
+ * Two ruled lists, not a grid of tiles: what runs today is set large, what is
+ * designed and ready to pilot is set compact beneath it. Each row is one link.
+ */
+.products {
   padding: var(--space-3xl) 0 var(--space-2xl);
 }
 
-.deploy-grid {
+.product-tier + .product-tier {
+  margin-top: var(--space-xl);
+}
+
+.tier-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--copper-700);
+  margin-bottom: var(--space-sm);
+}
+
+.product-list {
+  list-style: none;
+  border-top: 1px solid var(--ink-line-strong);
+}
+
+.product-list > li {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.product-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-md);
-  counter-reset: deploy;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-lg);
+  align-items: baseline;
+  padding-block: var(--space-md);
+  text-decoration: none;
+  color: var(--ink);
 }
 
-.deploy-card::before {
-  counter-increment: deploy;
-  content: "0" counter(deploy);
-  display: block;
+.product-name {
+  grid-column: 1;
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  line-height: 1;
-  color: var(--maroon);
-  opacity: 0.45;
-  margin-bottom: var(--space-md);
+  font-weight: 600;
+  font-size: var(--text-xl);
+  line-height: 1.15;
+  transition: color var(--dur-fast) ease;
 }
 
-/* Cards are lighter tiles on the cream, with no outline: separation is done
-   by the surface shift, not by drawn rules. */
-.deploy-card {
-  position: relative;
-  padding: var(--space-lg) var(--space-lg) var(--space-xl);
-  background: rgba(255, 255, 255, 0.45);
+.product-line {
+  grid-column: 1;
+  margin-top: 0.2rem;
+  max-width: 62ch;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-sec);
+}
+
+/* The eight systems beside the one path they all share. */
+.products-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.products-grid .product-row {
+  padding-block: 0.8rem;
+}
+
+.products-diagram {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-lg));
+  margin: 0;
+}
+
+/* Drawn on the same drafting grid as the system diagrams on every page. */
+.products-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-ui);
+  padding: 1rem;
+  background-color: var(--plate);
+  background-image:
+    linear-gradient(var(--ink-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--ink-line-strong);
   border-radius: var(--radius-tile);
-  transition: background 400ms ease;
 }
 
-.deploy-card:hover {
-  background: rgba(255, 255, 255, 0.62);
+.products-diagram rect {
+  fill: var(--plate);
+  stroke: var(--ink-line-strong);
+  stroke-width: 1;
 }
 
-/* Cards that end in a link pin it to the tile's bottom edge, so the buttons
-   across a row share one line no matter how the copy above them wraps. */
-#products .deploy-card {
-  display: flex;
-  flex-direction: column;
+.products-diagram .pd-core,
+.products-diagram .pd-rec {
+  fill: var(--ink);
+  stroke: none;
 }
 
-#products .deploy-card > p:last-child {
-  margin-bottom: 0;
+.products-diagram .pd-ask {
+  fill: var(--gate-soft);
+  stroke: var(--gate);
 }
 
-.deploy-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: var(--space-lg);
-  border: 1px solid var(--ink-line);
-  border-radius: 50%;
+.products-diagram text {
+  font-size: 12.5px;
+  font-weight: 500;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.products-diagram .pd-core-t,
+.products-diagram .pd-rec + text {
+  fill: var(--paper-bright);
+  font-weight: 600;
+}
+
+.products-diagram .pd-edge {
+  fill: none;
+  stroke: var(--ink-faint);
+  stroke-width: 1.2;
+}
+
+.products-diagram figcaption {
+  margin-top: var(--space-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+}
+
+@media (max-width: 880px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .products-diagram {
+    position: static;
+    max-width: 30rem;
+  }
+}
+
+/* A quiet secondary action: underlined text, not a second button. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--copper-400);
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--ink);
+}
+
+.product-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-lg);
+  color: var(--copper-700);
+  transition: transform 300ms var(--ease);
+}
+
+.product-row:hover .product-name {
   color: var(--maroon);
-  transition: transform 500ms var(--ease), background 400ms ease,
-    color 400ms ease;
 }
 
-.deploy-card:hover .deploy-icon {
-  transform: translateY(-4px) rotate(-6deg);
-  background: var(--maroon);
-  color: var(--paper);
+.product-row:hover .product-arrow {
+  transform: translateX(4px);
 }
 
-/* Inline links inside card copy stay quiet: same ink, a thin underline. The
-   :not() guard keeps this off the pill links, whose own styles it was
-   accidentally overriding by specificity. */
-.deploy-card p a:not(.paper-link) {
-  color: inherit;
+.product-list-live .product-row {
+  padding-block: var(--space-lg);
+}
+
+/* The pilot designs are a compact two-column register. */
+.product-list-pilot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-xl);
+}
+
+.product-list-pilot .product-name {
+  font-size: var(--text-lg);
+}
+
+.product-list-pilot .product-line {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 760px) {
+  .product-list-pilot {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------ 13b  On record ------------ */
+.record {
+  padding: var(--space-2xl) 0;
+}
+
+.products .section-intro,
+.record .section-intro {
+  margin-bottom: var(--space-xl);
+}
+
+.record-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.record-list {
+  list-style: none;
+  border-top: 1px solid var(--ink-line-strong);
+}
+
+.record-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.record-item .md-plate {
+  margin-top: 0.15rem;
+}
+
+/* The certificate itself, small, as a sheet on the desk: a thumbnail is
+   stronger proof to a skimming reader than a text link alone. */
+.record-cert {
+  margin-left: auto;
+  flex: none;
+  display: block;
+  padding: 4px;
+  background: var(--plate, #ffffff);
+  border: 1px solid var(--ink-line);
+  border-radius: 2px;
+  box-shadow: 0 12px 28px -18px rgba(20, 24, 27, 0.3);
+}
+
+.record-cert img {
+  display: block;
+  width: 72px;
+  height: auto;
+}
+
+.record-cert:focus-visible {
+  outline: 2px solid var(--copper-600);
+  outline-offset: 3px;
+}
+
+/* On a phone three columns crowd the row; the PDF link carries it there. */
+@media (max-width: 520px) {
+  .record-cert {
+    display: none;
+  }
+}
+
+.record-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.record-detail {
+  margin-top: 0.2rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-sec);
+}
+
+.record-detail em {
+  font-family: var(--font-display);
+}
+
+.record-link,
+.record-more a {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--maroon);
   text-decoration: underline;
   text-decoration-color: var(--coral-bdr);
   text-underline-offset: 3px;
 }
 
-.deploy-card p a:not(.paper-link):hover {
-  text-decoration-color: var(--coral-deep);
+.record-link:hover,
+.record-more a:hover {
+  text-decoration-color: var(--maroon);
 }
 
-.deploy-card h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-xl);
-  line-height: 1.15;
-  margin-bottom: var(--space-sm);
-  max-width: 16ch;
+.record-more {
+  margin-top: var(--space-md);
 }
 
-/* Reserve two display lines beside neighbours, so one-line headings do not
-   let their body copy float higher than the row-mates'. */
-@media (min-width: 901px) {
-  .deploy-card h3 {
-    min-height: 2.3em;
-  }
+.record-photo {
+  margin: 0;
 }
 
-.deploy-card p {
+.record-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 810 / 1080;
+  object-fit: cover;
+  border-radius: var(--radius-photo, 4px);
+}
+
+.record-photo figcaption {
+  margin-top: var(--space-xs);
+  font-family: var(--font-ui);
   font-size: var(--text-sm);
-  line-height: 1.7;
+  letter-spacing: 0;
   color: var(--ink-sec);
 }
 
-/* ------------ 13b  About ------------ */
+@media (max-width: 900px) {
+  .record-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .record-photo img {
+    max-height: 60vh;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+/* ------------ 13c  About ------------ */
 .about {
   padding: var(--space-3xl) 0 var(--space-2xl);
 }
@@ -1084,8 +1322,6 @@ html.js:not(.reduced-motion) .hl-line > span {
   margin-top: var(--space-xl);
 }
 
-/* The story is shorter than the career beside it; centred, the difference
-   reads as composition instead of a hole. */
 .about-text {
   align-self: start;
 }
@@ -1120,9 +1356,8 @@ html.js:not(.reduced-motion) .hl-line > span {
 .about-portrait {
   width: 100%;
   height: auto;
-  border-radius: 6px;
+  border-radius: var(--radius-photo, 4px);
   filter: saturate(0.92);
-  box-shadow: 0 24px 60px rgba(83, 54, 37, 0.25);
 }
 
 .portrait-meta {
@@ -1138,225 +1373,8 @@ html.js:not(.reduced-motion) .hl-line > span {
 
 .portrait-role {
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--maroon);
-}
-
-/*
- * The career runs along the page, not down a column. A vertical list of five
- * beside a fixed block of prose can only ever leave a hole; as a horizontal
- * rail it spans the full measure and the reading order matches the years.
- */
-.career-timeline {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: auto auto;
-  gap: var(--space-lg);
-  position: relative;
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-md);
-  border-top: 1px solid var(--ink-line);
-}
-
-/* Each item hands its two lines to the parent's tracks, so the roles sit on
-   one baseline however long the organisation's name runs. */
-.timeline-item {
-  position: relative;
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 2;
-  align-content: start;
-  gap: 0.15rem;
-  padding-top: var(--space-md);
-}
-
-.timeline-content {
-  display: contents;
-}
-
-.timeline-dot {
-  position: absolute;
-  left: 0;
-  top: calc(-1 * var(--space-md) - 3.5px);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink-sec);
-}
-
-.timeline-current .timeline-dot {
-  background: var(--maroon);
-  box-shadow: 0 0 0 4px rgba(122, 47, 45, 0.18);
-}
-
-.timeline-org {
-  font-weight: 600;
   font-size: var(--text-sm);
-  color: var(--ink);
-}
-
-.timeline-current .timeline-org {
-  color: var(--maroon);
-}
-
-.timeline-role {
-  font-size: var(--text-xs);
-  font-family: var(--font-ui);
-  letter-spacing: 0.06em;
-  color: var(--ink-sec);
-}
-
-@media (max-width: 900px) {
-  /* Five across will not fit a phone; two rows of the same rail will. */
-  .career-timeline {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-lg) var(--space-md);
-  }
-}
-
-@media (max-width: 620px) {
-  /*
-   * Below two columns the rail has nothing to run along, so the career
-   * returns to the form it takes when it is read downwards: one spine on
-   * the left, the dots sitting on it, each entry hanging off it.
-   */
-  .career-timeline {
-    display: block;
-    margin-top: var(--space-xl);
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .timeline-item {
-    display: block;
-    padding: 0 0 var(--space-lg) var(--space-lg);
-    border-left: 1px solid var(--ink-line);
-  }
-
-  .timeline-item:last-child {
-    padding-bottom: 0;
-  }
-
-  .timeline-dot {
-    left: -3.5px;
-    top: 0.45rem;
-  }
-
-  .timeline-role {
-    display: block;
-    margin-top: 0.15rem;
-  }
-}
-
-/* ------------ 13c  Research ------------ */
-.research {
-  padding: var(--space-3xl) 0 var(--space-2xl);
-}
-
-.paper-card {
-  margin-top: var(--space-xl);
-  padding: clamp(1.6rem, 4vw, 3rem);
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid var(--ink-line);
-  border-radius: var(--radius-tile);
-  transition: box-shadow 450ms ease, transform 450ms var(--ease);
-}
-
-.paper-card:hover {
-  box-shadow: 0 30px 70px rgba(83, 54, 37, 0.16);
-  transform: translateY(-4px);
-}
-
-.paper-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  margin-bottom: var(--space-md);
-}
-
-.paper-badge {
-  display: inline-block;
-  padding: 0.32rem 0.85rem;
-  border-radius: 999px;
-  background: var(--maroon);
-  color: var(--paper);
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.paper-year {
-  font-family: var(--font-ui);
-  font-size: var(--text-sm);
-  color: var(--ink-sec);
-}
-
-.paper-title {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-xl);
-  line-height: 1.2;
-  max-width: 30ch;
-  margin-bottom: var(--space-md);
-}
-
-.paper-authors {
-  font-size: var(--text-sm);
-  color: var(--ink-sec);
-  max-width: 70ch;
-  margin-bottom: 0.3rem;
-}
-
-.paper-authors strong {
-  color: var(--maroon);
-}
-
-.paper-journal {
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  color: var(--ink-sec);
-  margin-bottom: var(--space-lg);
-}
-
-.paper-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-}
-
-.paper-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.7rem 1.4rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
-  will-change: transform;
-}
-
-.paper-link:hover {
-  background: var(--maroon);
-}
-
-.paper-link-secondary {
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--ink-line);
-}
-
-.paper-link-secondary:hover {
-  background: transparent;
-  border-color: var(--maroon);
+  letter-spacing: 0;
   color: var(--maroon);
 }
 
@@ -1438,7 +1456,7 @@ html.js:not(.reduced-motion) .hl-line > span {
 
 .faq-item[open] .faq-icon::before,
 .faq-item[open] .faq-icon::after {
-  background: #1a0f08;
+  background: var(--bg-deep);
 }
 
 .faq-answer {
@@ -1455,15 +1473,9 @@ html.js:not(.reduced-motion) .hl-line > span {
 .contact {
   position: relative;
   z-index: 3;
-  background:
-    radial-gradient(
-      90% 70% at 50% 110%,
-      rgba(217, 119, 87, 0.16),
-      transparent 60%
-    ),
-    var(--bg-deep);
+  background: var(--bg-deep);
   color: var(--cream);
-  padding: var(--space-3xl) 0 var(--space-2xl);
+  padding-block: var(--space-2xl) var(--space-xl);
   text-align: center;
 }
 
@@ -1522,7 +1534,12 @@ html.js:not(.reduced-motion) .hl-line > span {
 
 .contact-social {
   display: flex;
-  gap: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.contact-social a {
+  white-space: nowrap;
 }
 
 /* ============ 16  Footer ============ */
@@ -1532,7 +1549,6 @@ html.js:not(.reduced-motion) .hl-line > span {
   background: var(--bg-deep);
   color: var(--cream);
   overflow: hidden;
-  border-top: 1px solid var(--line);
 }
 
 .footer-inner {
@@ -1542,13 +1558,15 @@ html.js:not(.reduced-motion) .hl-line > span {
   flex-wrap: wrap;
   gap: var(--space-md);
   padding-block: var(--space-lg);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-family: var(--font-ui);
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
 .footer-inner a {
+  display: inline-block;
+  padding-block: 0.8rem;
   color: var(--cream-dim);
   text-decoration: none;
   border-bottom: 1px solid var(--line-strong);
@@ -1558,6 +1576,24 @@ html.js:not(.reduced-motion) .hl-line > span {
 .footer-inner a:hover {
   color: var(--coral-bright);
   border-color: var(--coral);
+}
+
+.footer-inner a.footer-md {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cream-dim);
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.footer-inner a.footer-md:hover {
+  color: var(--cream);
+}
+
+.footer-md:hover span:not(.md-plate) {
+  text-decoration: underline;
 }
 
 /* ============ 17  Responsive ============ */
@@ -1584,14 +1620,6 @@ html.js:not(.reduced-motion) .hl-line > span {
 
   .menu-toggle {
     display: flex;
-  }
-
-  .deploy-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .statement-proof {
-    grid-template-columns: 1fr;
   }
 
   .journey-stage {
@@ -1694,18 +1722,6 @@ html.js:not(.reduced-motion) .hl-line > span {
   }
 }
 
-/* Mobile cards: full-width tiles drop the desktop heading measure and the
-   deep bottom padding, both of which only make sense beside neighbours. */
-@media (max-width: 900px) {
-  .deploy-card {
-    padding: 1.35rem 1.25rem 1.5rem;
-  }
-
-  .deploy-card h3 {
-    max-width: none;
-  }
-}
-
 /* Quiet email fallback beside the contact button: mailto cannot be the only
    door, but it should not be the loudest either. */
 .contact-mail {
@@ -1719,20 +1735,6 @@ html.js:not(.reduced-motion) .hl-line > span {
 
 .contact-mail:hover {
   color: var(--cream);
-}
-
-/* A card is one target: the cover link makes the whole tile navigate, while
-   the pill keeps its own destination by sitting above the cover. */
-.deploy-card .card-cover {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: var(--radius-tile);
-}
-
-.deploy-card .paper-link {
-  position: relative;
-  z-index: 2;
 }
 
 /* Anchored cards land clear of the fixed header. */
@@ -1750,7 +1752,6 @@ html.js:not(.reduced-motion) .hl-line > span {
 }
 
 /* Press feedback lives on the press itself: instant, and released with ease. */
-.paper-link:active,
 .btn:active,
 .to-top:active {
   transform: scale(0.97);
@@ -1775,119 +1776,8 @@ html.js:not(.reduced-motion) .hl-line > span {
   }
 }
 
-/* Eight industry cards read as two rows of four; below the wide breakpoint,
-   two by four; stacked on phones with the existing rule. */
-#products .deploy-grid {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-@media (max-width: 1100px) {
-  #products .deploy-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* The seven flows, set as the datasheet list the deck drew. */
-/*
- * Seven flows, as cards that drift. A table read as an inventory; the cards
- * read as things a business does. Each sits a little off its neighbour's
- * baseline and breathes on its own clock, so the block feels alive without
- * anything moving far enough to distract.
- */
-.flows {
-  list-style: none;
-  margin: var(--space-xl) 0 0;
-  padding: 0;
-  counter-reset: flow;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-md);
-}
-
-.flows li {
-  position: relative;
-  padding: var(--space-lg) var(--space-md) var(--space-lg);
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: var(--radius-tile);
-  box-shadow: 0 1px 0 rgba(34, 26, 19, 0.05), 0 10px 30px rgba(83, 54, 37, 0.06);
-  display: grid;
-  gap: 0.3rem;
-  align-content: start;
-  animation: flow-drift var(--dur) ease-in-out infinite;
-  animation-delay: var(--delay);
-}
-
-/*
- * Seven clocks, none of them shared. Each card gets its own rise, tilt,
- * period and phase, chosen so the cycles never come back into step: the
- * block keeps rearranging itself, cards closing on a neighbour and easing
- * apart again, without any of them travelling far enough to be read as a
- * moving object.
- */
-.flows li:nth-child(1) { --dur: 7.5s;  --delay: -0.4s; --lift: 13px; --tilt: 0.5deg; }
-.flows li:nth-child(2) { --dur: 9.2s;  --delay: -2.1s; --lift: 17px; --tilt: -0.45deg; }
-.flows li:nth-child(3) { --dur: 8.1s;  --delay: -3.4s; --lift: 11px; --tilt: 0.4deg; }
-.flows li:nth-child(4) { --dur: 10.4s; --delay: -1.2s; --lift: 15px; --tilt: -0.55deg; }
-.flows li:nth-child(5) { --dur: 8.8s;  --delay: -4.3s; --lift: 12px; --tilt: 0.45deg; }
-.flows li:nth-child(6) { --dur: 9.9s;  --delay: -2.8s; --lift: 16px; --tilt: -0.4deg; }
-.flows li:nth-child(7) { --dur: 7.9s;  --delay: -0.9s; --lift: 14px; --tilt: 0.5deg; }
-
-.flows li:nth-child(2n) {
-  transform: translateY(var(--space-md));
-}
-
-@keyframes flow-drift {
-  0%, 100% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  50% {
-    translate: 0 calc(var(--lift) * -1);
-    rotate: var(--tilt);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flows li {
-    animation: none;
-  }
-}
-
-.flows li::before {
-  counter-increment: flow;
-  content: counter(flow);
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1;
-  color: var(--maroon);
-  opacity: 0.4;
-}
-
-.flow-name {
-  font-weight: 600;
-  font-size: var(--text-base);
-  color: var(--ink);
-}
-
-.flow-sub {
-  font-size: var(--text-sm);
-  color: var(--ink-sec);
-}
-
-@media (max-width: 1080px) {
-  .flows {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .flows {
-    grid-template-columns: 1fr;
-  }
-
-  .flows li:nth-child(2n) {
-    transform: none;
-  }
+.faq .section-note {
+  color: var(--muted);
 }
 
 .section-note a {
@@ -1895,65 +1785,6 @@ html.js:not(.reduced-motion) .hl-line > span {
   text-decoration: underline;
   text-decoration-color: var(--coral-bdr);
   text-underline-offset: 3px;
-}
-
-@media (max-width: 640px) {
-  .flows li {
-    grid-template-columns: 2rem 1fr;
-  }
-
-  .flow-sub {
-    grid-column: 2;
-    text-align: left;
-  }
-}
-
-/* Cards with a destination depress like any pressable thing. */
-.deploy-card:has(.card-cover):active {
-  transform: scale(0.99);
-  transition: transform 100ms ease-out;
-}
-
-/* On phones the products grid is a single column: the id-scoped two-column
-   override outranked the generic stacking rule. */
-@media (max-width: 900px) {
-  #products .deploy-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Talks promo ---------- */
-/*
- * The one service the industry cards cannot carry: the founder teaches. A
- * real photograph does the arguing; the section stays one glance long.
- */
-
-.talks-promo {
-  padding: var(--space-2xl) 0;
-}
-
-/* The other door is an aside, not a headline act. */
-.talks-promo .section-heading {
-  font-size: var(--text-2xl);
-  max-width: 24ch;
-}
-
-.talks-promo .cta-actions {
-  margin-top: var(--space-lg);
-}
-
-
-
-
-
-
-
-@media (max-width: 720px) {
-  .hero-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-sm);
-  }
 }
 
 /* ---------- Text protection over the 3D stage ---------- */
@@ -1988,6 +1819,7 @@ html.js:not(.reduced-motion) .hl-line > span {
   }
 }
 
+
 /* Mobile text protection: shield the steps column from below, so no single
    row ever needs to become a card of its own. */
 @media (max-width: 900px) {
@@ -1999,18 +1831,19 @@ html.js:not(.reduced-motion) .hl-line > span {
     width: 100vw;
     z-index: -1;
     pointer-events: none;
+    /* Text in the top third, the diorama clear in the lower two thirds: the
+       paper only shields the copy, then lets the town through. */
     background: linear-gradient(
-      0deg,
-      rgba(240, 231, 218, 0.94) 0%,
-      rgba(240, 231, 218, 0.85) 45%,
-      rgba(240, 231, 218, 0) 75%
+      180deg,
+      rgba(240, 231, 218, 0.9) 0%,
+      rgba(240, 231, 218, 0.78) 30%,
+      rgba(240, 231, 218, 0) 46%
     );
   }
 }
 
-/* One ask for eight industries: the cards link to their designs, and a single
-   button below the grid carries the invitation they all shared. It sits on
-   the page's left column like every other element, not adrift in the middle. */
+/* One ask for every system: a single button below the lists, on the page's
+   left column like every other element. */
 .deploy-cta {
   display: flex;
   margin-top: var(--space-xl);
@@ -2028,162 +1861,6 @@ html.js:not(.reduced-motion) .hl-line > span {
   text-decoration-color: var(--copper-400);
 }
 
-/* A note that reads as one thought should not break across a narrow measure. */
-.section-note-wide {
-  max-width: 62ch;
-}
-
-/*
- * The bill.
- *
- * Two talks are not two links: they are the two items on a programme, and a
- * programme is set, not boxed. So the tiles come off. What is left is the
- * furniture of a printed bill: one stage edge ruled across the page, cut open
- * where each talk stands, an oversized copper numeral standing in the cut, and
- * the room the talk is pitched at printed at the foot as the closing datum,
- * the way a bill prints a running time.
- *
- * Subgrid holds numeral, title, note and room on shared baselines across both
- * columns, so the pair reads as one ruled object rather than two.
- */
-.talk-teasers {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: auto auto auto auto;
-  column-gap: var(--space-2xl);
-  row-gap: 0;
-  margin-top: var(--space-2xl);
-}
-
-.talk-teaser {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: subgrid;
-  grid-row: span 4;
-  column-gap: var(--space-md);
-  align-content: start;
-}
-
-/*
- * The stage edge. It starts where the numeral ends and runs out to the margin,
- * so the two segments read as one line the numerals have opened.
- */
-.talk-teaser::before {
-  content: "";
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  border-top: 1px solid var(--ink-line-strong);
-}
-
-.talk-teaser-index {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  font-family: var(--font-display);
-  font-size: clamp(3.2rem, 2rem + 5vw, 6rem);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--copper-500);
-}
-
-.talk-teaser-title {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin: var(--space-md) 0 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  /* Between --text-lg and --text-xl: large enough to be a statement, small
-     enough that a half-column never runs the title into the page margin. */
-  font-size: clamp(1.22rem, 1.02rem + 0.78vw, 1.7rem);
-  line-height: 1.16;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-}
-
-.talk-teaser-note {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  margin: var(--space-sm) 0 0;
-  max-width: 52ch;
-  font-size: var(--text-sm);
-  line-height: 1.65;
-  color: var(--ink-sec);
-}
-
-/* The room, set at the foot, tied back to the copper by its own short rule. */
-.talk-teaser-audience {
-  grid-column: 1 / -1;
-  grid-row: 4;
-  align-self: end;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin: var(--space-lg) 0 0;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--coral-deep);
-}
-
-.talk-teaser-audience::before {
-  content: "";
-  flex: none;
-  width: 1.75rem;
-  height: 1px;
-  background: var(--copper-400);
-}
-
-/*
- * The lights come up: each stage edge draws out from its numeral as the bill
- * enters the viewport, the second a beat behind the first. Scroll-driven, so
- * no script owns it, and the keyframes carry the collapsed state rather than
- * the base rule, so a browser without view timelines simply shows the rule
- * already drawn.
- */
-@keyframes talk-rule-draw {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .talk-teaser::before {
-      transform-origin: left center;
-      animation: talk-rule-draw linear both;
-      animation-timeline: view();
-      animation-range: cover 12% cover 34%;
-    }
-
-    .talk-teaser:nth-child(2)::before {
-      animation-range: cover 18% cover 44%;
-    }
-  }
-}
-
-/* Two columns need room for a serif title; below that the bill stacks. */
-@media (max-width: 1000px) {
-  .talk-teasers {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-  }
-
-  .talk-teaser {
-    grid-row: auto;
-    grid-template-rows: none;
-  }
-
-  .talk-teaser + .talk-teaser {
-    margin-top: var(--space-xl);
-  }
-}
-
 /* ---------- Furniture ---------- */
 /*
  * Prose reads in the serif; everything that is not prose, the navigation,
@@ -2194,11 +1871,9 @@ html.js:not(.reduced-motion) .hl-line > span {
 .btn,
 .mobile-menu-label,
 .mobile-menu-grid a,
-.hero-guardrails,
-.hero-reassurance,
+.hero-kicker,
+.hero-proof,
 .faq-question,
-.flow-sub,
-.deploy-card .paper-link,
 .footer-copy,
 .contact-social,
 .to-top {
@@ -2210,7 +1885,6 @@ html.js:not(.reduced-motion) .hl-line > span {
    a variable text face. */
 .hero-headline,
 .journey-title,
-.statement-text,
 .section-heading,
 .contact-headline {
   font-variation-settings: "opsz" 72;
@@ -2223,4 +1897,486 @@ svg.ext {
   display: inline-block;
   vertical-align: baseline;
   margin-left: 0.28em;
+}
+
+/* One line under the closing call: the price of starting, and where the
+   rest of the pricing lives. */
+.contact-price {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--cream-dim);
+  max-width: 52ch;
+  margin: calc(var(--space-lg) * -0.5) auto var(--space-lg);
+}
+
+.contact-price a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--coral-bdr);
+  text-underline-offset: 3px;
+  margin-left: 0.25em;
+}
+
+.contact-price a:hover {
+  text-decoration-color: var(--coral);
+}
+
+/* Reading measure in rem: the grotesque body sets more characters per em
+   than the serif, so ch-based limits ran past 80 characters. */
+.record-detail,
+.about-text p,
+.hero-sub,
+.section-intro,
+.faq-answer p,
+.contact-sub {
+  max-width: 36rem;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--coral-deep);
+}
+
+/* ---------- Footer (shared markup on every page) ----------
+   Two rows: the credential and the links on one line, the legal line beneath
+   a hairline. Everything aligns to the container edges. */
+.qx-footer {
+  display: grid;
+  gap: var(--space-md);
+}
+.qx-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+}
+.qx-footer-md {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.qx-footer-md:hover .qx-footer-md-text { text-decoration: underline; text-underline-offset: 0.2em; }
+.qx-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.qx-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  color: var(--cream-dim);
+  text-decoration: none;
+}
+.qx-footer-links a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 0.2em; }
+.qx-footer-legal {
+  margin: 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  max-width: none;
+}
+.qx-footer a:focus-visible { outline: 2px solid var(--coral-bright); outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 620px) {
+  .qx-footer-top { flex-direction: column; align-items: flex-start; }
+}
+
+.site-footer .qx-footer {
+  padding-block: var(--space-xl);
+}
+
+/* ---------- Premium pass ---------- */
+
+/* No floating gadgets. */
+.to-top { display: none !important; }
+
+/* On warm paper the MD mark sits directly on the page, as MDEC's guidelines
+   show it on light backgrounds; the white plate is kept only on the dark footer. */
+.hero-proof .md-plate,
+.record .md-plate {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+/* The operations list now spans the page in two columns, set in the serif,
+   with room to breathe, instead of a narrow directory beside a wireframe. */
+.products-grid {
+  display: block;
+}
+.products-grid .product-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-2xl);
+}
+.products-grid .product-row {
+  padding-block: 1.1rem;
+}
+.product-line {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--ink-sec);
+}
+.services-list .product-row {
+  padding-block: 1.3rem;
+}
+.services-list .product-name {
+  font-size: var(--text-xl);
+}
+@media (max-width: 760px) {
+  .products-grid .product-list { grid-template-columns: 1fr; }
+}
+
+/* The founder: a larger portrait beside the words, both starting together. */
+.about-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  align-items: start;
+}
+.about-sidebar { position: static; }
+
+/* ---------- Journey: one step at a time ----------
+   Instead of a ruled list, the steps share one place and cross-fade as the
+   camera moves, Apple-style: one idea on screen, set large. */
+html.js .journey-steps {
+  display: grid;
+  gap: 0;
+  width: min(520px, 88vw);
+}
+html.js .journey-step {
+  grid-area: 1 / 1;
+  border: 0;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 600ms ease, transform 700ms var(--ease), visibility 0s linear 600ms;
+}
+html.js .journey-step.is-active,
+html.js .journey-steps:not(:has(.is-active)) .journey-step:first-child {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 600ms ease, transform 700ms var(--ease), visibility 0s;
+}
+html.js .step-head {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  cursor: default;
+  color: var(--ink);
+}
+html.js .step-index {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--coral-deep);
+}
+.step-of { color: var(--ink-faint); font-weight: 500; }
+html.js .step-title,
+html.js .journey-step.is-active .step-title {
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+html.js .step-body { grid-template-rows: 1fr; }
+html.js .step-body > p {
+  opacity: 1;
+  transform: none;
+  padding-top: 0.9rem;
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  max-width: 34ch;
+}
+.step-of { white-space: nowrap; }
+
+/* ---------- Tile grids: what we do, what we build ----------
+   No rules, no arrows, no table: large serif names in open space. */
+.tile-grid {
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-xl) var(--space-lg);
+}
+.tile-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tile {
+  display: grid;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: inherit;
+}
+.tile-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 250ms ease, color 250ms ease;
+}
+.tile-line {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink-sec);
+  max-width: 26ch;
+}
+.tile:hover .tile-name,
+.tile:focus-visible .tile-name {
+  color: var(--coral-deep);
+  text-decoration-color: currentColor;
+}
+.tile:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 6px; border-radius: 2px; }
+.tile-grid-ops .tile-name { font-size: var(--text-lg); }
+@media (max-width: 1000px) { .tile-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tile-grid-4 { grid-template-columns: 1fr; gap: var(--space-lg); } }
+
+/* ---------- Image cards (What we do) ----------
+   Anthropic-style: the picture carries the card, a short bold title in the
+   sans, one quiet line. No rules, no arrows, no numbers. */
+.card-grid {
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.card {
+  display: grid;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: inherit;
+}
+.card-media {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--paper-raised);
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.4rem;
+}
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease);
+}
+.card:hover .card-media img { transform: scale(1.035); }
+.card-name {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.card-line {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-sec);
+  max-width: 30ch;
+}
+.card:focus-visible { outline: 2px solid var(--coral-deep); outline-offset: 6px; border-radius: 12px; }
+/* Photographs sit with the clay renders: warmed and quietened. */
+.card-media img[src*="teach"] { filter: sepia(0.18) saturate(0.75) contrast(0.96); }
+@media (max-width: 1000px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .card-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card-media img, .card:hover .card-media img { transition: none; transform: none; } }
+
+/* A calmer headline: lighter weight, a touch smaller, the way confident
+   brands speak. */
+.hero-headline { font-weight: 500; }
+.card-media img:not([src*="teach"]) { filter: contrast(1.08) saturate(1.12); }
+.card-media img[src*="teach"] { filter: sepia(0.28) saturate(0.6) contrast(0.95) brightness(1.03); }
+
+/* ---------- Founder ----------
+   Portrait and words side by side, starting together, nothing left empty. */
+.about-v2-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(var(--space-xl), 6vw, 6rem);
+  align-items: center;
+}
+.about-v2-photo { margin: 0; }
+.about-v2-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 10px;
+}
+.about-v2-text .section-heading { font-size: var(--text-3xl); max-width: 14ch; margin-bottom: var(--space-lg); }
+.about-v2-text p { max-width: 52ch; color: var(--ink-sec); }
+.about-v2-text .lead { color: var(--ink); font-size: var(--text-lg); line-height: 1.55; margin-bottom: var(--space-md); }
+.about-v2-meta { margin-top: var(--space-lg); font-family: var(--font-ui); font-size: var(--text-sm); }
+.about-v2-meta a { color: var(--ink); text-underline-offset: 0.25em; }
+@media (max-width: 860px) {
+  .about-v2-grid { grid-template-columns: 1fr; }
+  .about-v2-photo { max-width: 420px; }
+}
+
+/* The operations cards show each sector's own 3D scene on warm paper. */
+.card-media-scene { background: #f2ece3; }
+.card-grid-ops { row-gap: var(--space-xl); }
+@media (max-width: 560px) {
+  .card-grid-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }
+  .card-grid-ops .card-name { font-size: var(--text-base); }
+  .card-grid-ops .card-line { font-size: 0.85rem; }
+}
+.card-media-scene img, .card-media-scene img[src*="teach"] { filter: none; }
+
+/* All twelve scene cards get the same treatment (the old photo exception is gone). */
+.card .card-media.card-media-scene img { filter: contrast(1.08) saturate(1.12); }
+
+/* Footer: MDEC's official reverse-white mark on the dark ground, no plate. */
+.qx-footer .md-white { display: block; height: 56px; width: auto; }
+
+/* Card titles in the serif, like the section heads above them; the sans is
+   kept for small UI only. */
+.card-name { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); letter-spacing: -0.005em; }
+.card-line { font-family: var(--font-body); font-size: var(--text-base); }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* The menu ends on the content edge, like the sub-pages. */
+@media (min-width: 881px) {
+  .header-actions { display: none; }
+  .header-nav { margin-left: auto; }
+}
+
+/* A section label, not a headline: the cards beneath carry the weight. */
+.section-label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  color: var(--copper-600);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--ink-line-strong);
+  margin-bottom: var(--space-lg);
+}
+
+/* Phones: the copy sits compact in the top third so the diorama can be seen
+   below it. Desktop keeps its own layout. */
+@media (max-width: 880px) {
+  .journey-stage {
+    gap: var(--space-md);
+    padding-top: calc(var(--header-h) + 1.5vh);
+  }
+  .journey-title {
+    font-size: var(--text-xl);
+    max-width: 22ch;
+  }
+  html.js .journey-steps { width: 100%; }
+  html.js .step-head { gap: 0.35rem; }
+  html.js .step-title,
+  html.js .journey-step.is-active .step-title {
+    font-size: var(--text-xl);
+  }
+  html.js .step-body > p {
+    padding-top: 0.45rem;
+    font-size: var(--text-base);
+    line-height: 1.45;
+  }
+}
+
+/* ---------- Round 1 refinements ---------- */
+
+/* The journey hands over to the paper without a seam: no lip, no rule, the
+   diorama simply fades into the paper over the last stretch of scroll. */
+.paper {
+  border-radius: 0;
+  box-shadow: none;
+}
+.paper:not(.paper-lead)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 220px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(244, 236, 227, 0) 0%, rgba(244, 236, 227, 0.75) 55%, var(--paper-raised) 100%);
+}
+.paper > .services {
+  padding-top: clamp(2.5rem, 6vw, 6rem);
+}
+
+/* Scenes sit straight on the paper: no tile, no second white. */
+.card-media,
+.card-media-scene {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+.card .card-media.card-media-scene img {
+  filter: none;
+}
+.card:hover .card-media img { transform: scale(1.025); }
+
+/* What we do: four large scenes in a two by two, so it does not repeat the
+   rhythm of the eight operations scenes below. */
+.services .card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) clamp(2rem, 5vw, 5rem);
+}
+.services .card-name { font-size: var(--text-2xl); }
+.services .card-line { max-width: 40ch; }
+@media (max-width: 560px) {
+  .services .card-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .services .card-name { font-size: var(--text-xl); }
+}
+
+/* The header changes ground in one step, never a light band over the dark. */
+.site-header {
+  transition: transform 500ms var(--ease);
+}
+
+/* FAQ: the heading and the note on the left, the questions on the right. */
+@media (min-width: 900px) {
+  .faq .container {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+  .faq .section-heading,
+  .faq .section-note {
+    grid-column: 1;
+  }
+  .faq .section-heading { max-width: 12ch; }
+  .faq .faq-list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0.6rem;
+  }
+}
+/* Over the dark finale the bar is near opaque espresso, so the moment it
+   switches it is already a dark bar, with no muddy paper showing through. */
+.site-header.on-dark.is-scrolled { background: rgba(18, 13, 9, 0.94); }
+@media (min-width: 900px) {
+  .faq .container { grid-template-rows: auto 1fr; }
+  .faq .section-note { margin-top: 0; align-self: start; }
 }

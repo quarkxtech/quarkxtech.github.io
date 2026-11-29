@@ -18,8 +18,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { PALETTE, PLAZA, CORE_POS } from "./world.js";
-import { clayMat } from "./materials.js";
+import { PALETTE, PLAZA, CORE_POS } from "./world.js?v=6";
+import { clayMat } from "./materials.js?v=6";
 
 /**
  * Rewrites every material on a loaded model into the clay palette.
@@ -32,7 +32,7 @@ import { clayMat } from "./materials.js";
  * @param {THREE.Object3D} root Loaded model root.
  * @returns {THREE.Object3D} The same root, recoloured and shadow-enabled.
  */
-function recolorClay(root) {
+export function recolorClay(root) {
   const cache = new Map();
   const hsl = { h: 0, s: 0, l: 0 };
   root.traverse((node) => {
@@ -76,7 +76,7 @@ function recolorClay(root) {
  * @param {number} [maxFoot=Infinity] Cap on the footprint's width and depth.
  * @returns {THREE.Object3D} The same object, fitted.
  */
-function fitToHeight(obj, targetH, maxFoot = Infinity) {
+export function fitToHeight(obj, targetH, maxFoot = Infinity) {
   const bbox = new THREE.Box3().setFromObject(obj);
   const size = bbox.getSize(new THREE.Vector3());
   const s = Math.min(
@@ -97,7 +97,7 @@ function fitToHeight(obj, targetH, maxFoot = Infinity) {
  * Loads the model kits and swaps them in over the primitive stand-ins.
  *
  * @param {THREE.Scene} scene Scene holding the primitives to replace.
- * @param {ReturnType<import("./registry.js").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("./registry.js?v=6").createRegistry>} registry Swap registry
  *   populated by the zone builders.
  * @returns {Promise<void>} Resolves once every kit is placed; rejects if a kit
  *   fails to load, leaving the primitives in place.
@@ -223,7 +223,12 @@ export async function enhanceWithModels(scene, registry) {
     [-7, -45], [15, -53], [31, -23], [-27, -41], [9, -8], [-33, -18],
     [8, -70], [15, -113], [45, -71], [61, -96], [25, -60],
     [-52, -151], [-3, -211], [9, -197],
-    [-15, -241], [11, -259], [-9, -267], [13, -239],
+    [-15, -241], [11, -259], [-9, -267], [17.5, -243],
+    // Added with the plant and station rework, so the later zones are not
+    // bare ground between set pieces.
+    [22, -126], [28, -136], [16, -142], [8, -152], [-30, -150], [6, -172],
+    [-34, -205], [5, -210], [-2, -226], [8, -226], [18, -228], [-10, -248],
+    [20, -250], [-18, -230], [24, -238], [-7, -236], [52, -76], [58, -84],
   ];
   treeSpots.forEach(([x, z], i) => {
     // Height and facing come from the index rather than the rng so trees can be

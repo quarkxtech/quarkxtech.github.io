@@ -20,8 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/tokens.css?v=11" />
-    <link rel="stylesheet" href="/css/pages.css?v=52" />
+    <link rel="stylesheet" href="/css/tokens.css?v=15" />
+    <link rel="stylesheet" href="/css/pages.css?v=82" />
     <style>
       /* Short page: pin the footer to the viewport bottom, no paper strip. */
       body {
@@ -33,7 +33,7 @@
         flex: 1;
       }
     </style>
-    <script defer src="/js/pages.js?v=11"></script>
+    <script defer src="/js/pages.js?v=17"></script>
     <!-- Privacy-first analytics: cookieless, so no consent banner is needed.
          Counts the visit and nothing else; fails silently if blocked. -->
     <script
@@ -51,12 +51,12 @@
           <img src="/assets/quarkx-lockup-light.svg" alt="QuarkX" width="132" height="33" />
         </a>
         <nav class="page-nav" aria-label="Primary">
-          <a href="/#products">Products</a>
-          <a href="/#expertise">Expertise</a>
+          <a href="/#products">Systems</a>
+          <a href="/#expertise">How it works</a>
           <a href="/#about">About</a>
           <a href="/talks/">Talks</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/#contact">Contact</a>
+          <a href="/pricing/">Pricing</a>
+          <a class="nav-cta" href="/contact/">Contact</a>
         </nav>
         <button
           class="menu-toggle"
@@ -78,11 +78,11 @@
       aria-hidden="true"
     >
       <nav class="mobile-menu-nav">
-        <a href="/#products" class="mobile-link">Products</a>
-        <a href="/#expertise" class="mobile-link">Expertise</a>
+        <a href="/#products" class="mobile-link">Systems</a>
+        <a href="/#expertise" class="mobile-link">How it works</a>
         <a href="/#about" class="mobile-link">About</a>
         <a href="/talks/" class="mobile-link">Talks</a>
-        <a href="/#faq" class="mobile-link">FAQ</a>
+        <a href="/pricing/" class="mobile-link">Pricing</a>
         <a href="/contact/" class="mobile-link">Contact</a>
       </nav>
       <div class="mobile-menu-systems">
@@ -108,34 +108,32 @@
     <main id="main">
       <section class="page-hero">
         <div class="container">
-          <p class="kicker">404</p>
-          <h1>This page does not exist.</h1>
-          <p class="lede">
-            The address may be mistyped, or the page moved. You probably
-            wanted:
-          </p>
-          <div class="hero-meta">
-            <span><a href="/chiller-plant/">Chiller plant optimisation</a></span>
-            <span><a href="/records/">Records automation</a></span>
-            <span><a href="/#about">About QuarkX</a></span>
-            <span><a href="/#contact">Contact us</a></span>
-          </div>
-          <p class="cta-actions">
-            <a class="button button-ink" href="/">Return home</a>
-          </p>
+          <p class="kicker">Page not found</p>
+          <h1>We couldn&rsquo;t find that page.</h1>
+          <p class="lede">The address may be incorrect, or the page may have moved. Here are some places you can visit instead:</p>
+          <ul class="lost-links">
+            <li><a href="/#products">Explore our eight solutions</a></li>
+            <li><a href="/pricing/">View pricing</a></li>
+            <li><a href="/talks/">Talks and training</a></li>
+            <li><a href="/contact/">Contact QuarkX</a></li>
+          </ul>
+          <p class="cta-actions"><a class="button button-ink" href="/">Return to homepage</a></p>
         </div>
       </section>
     </main>
 
-    <footer class="page-footer">
-      <div class="container">
-        <div class="footer-legal">
-          <span
-            >&copy; 2026 QuarkX Sdn. Bhd. &middot; 202501056786 (1658192-K)
-            &middot; Kuala Lumpur</span
-          >
-          <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+    <footer class="page-footer" role="contentinfo">
+      <div class="container qx-footer">
+        <div class="qx-footer-top">
+          <a class="qx-footer-md" href="/assets/credentials/malaysia-digital-status-certificate.pdf" target="_blank" rel="noopener"><img class="md-white" src="/assets/credentials/malaysia-digital-white.png" alt="" width="110" height="56" decoding="async"><span class="qx-footer-md-text">Malaysia Digital (MD) status company<span class="sr-only"> (certificate, PDF, opens in new tab)</span></span></a>
+          <nav class="qx-footer-links" aria-label="Footer">
+            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://www.linkedin.com/company/112726381/" target="_blank" rel="noopener">LinkedIn <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+          </nav>
         </div>
+        <p class="qx-footer-legal">&copy; 2026 QuarkX Sdn. Bhd. (202501056786 / 1658192-K), Kuala Lumpur, Malaysia</p>
       </div>
     </footer>
   </body>

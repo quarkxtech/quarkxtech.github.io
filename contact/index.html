@@ -27,9 +27,9 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/tokens.css?v=11" />
-    <link rel="stylesheet" href="../css/pages.css?v=52" />
-      <script defer src="../js/pages.js?v=11"></script>
+    <link rel="stylesheet" href="../css/tokens.css?v=16" />
+    <link rel="stylesheet" href="../css/pages.css?v=82" />
+      <script defer src="../js/pages.js?v=17"></script>
     <!-- Privacy-first analytics: cookieless, so no consent banner is needed.
          Counts the visit and nothing else; fails silently if blocked. -->
     <script
@@ -67,12 +67,12 @@
           <img src="../assets/quarkx-lockup-light.svg" alt="QuarkX" width="132" height="33" />
         </a>
         <nav class="page-nav" aria-label="Primary">
-          <a href="/#products">Products</a>
-          <a href="/#expertise">Expertise</a>
+          <a href="/#products">Systems</a>
+          <a href="/#expertise">How it works</a>
           <a href="/#about">About</a>
           <a href="/talks/">Talks</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/#contact" aria-current="page">Contact</a>
+          <a href="/pricing/">Pricing</a>
+          <a class="nav-cta" href="/contact/" aria-current="page">Contact</a>
         </nav>
         <button
           class="menu-toggle"
@@ -94,12 +94,12 @@
       aria-hidden="true"
     >
       <nav class="mobile-menu-nav">
-        <a href="/#products" class="mobile-link">Products</a>
-        <a href="/#expertise" class="mobile-link">Expertise</a>
+        <a href="/#products" class="mobile-link">Systems</a>
+        <a href="/#expertise" class="mobile-link">How it works</a>
         <a href="/#about" class="mobile-link">About</a>
         <a href="/talks/" class="mobile-link">Talks</a>
-        <a href="/#faq" class="mobile-link">FAQ</a>
-        <a href="/contact/" class="mobile-link">Contact</a>
+        <a href="/pricing/" class="mobile-link">Pricing</a>
+        <a href="/contact/" class="mobile-link" aria-current="page">Contact</a>
       </nav>
       <div class="mobile-menu-systems">
         <span class="mobile-menu-label">Systems</span>
@@ -124,23 +124,14 @@
     <main id="main">
       <section class="page-hero">
         <div class="container">
-          <p class="kicker" data-reveal>Contact</p>
-          <h1 data-reveal>Ask, and a person answers.</h1>
-          <p class="lede" data-reveal>
-            Tell us what hurts. A person reads it and replies within a day.
-            Ask for the brochure and you get the detail this site leaves out:
-            what each system does, what it should save, and how a pilot
-            starts, in a document made to be forwarded to the person who
-            signs.
-          </p>
+          <p class="kicker">Get in touch</p>
+          <h1>Ask, and a person <em>answers</em>.</h1>
+          <p class="lede">Tell us your biggest operational problem. A real person replies within one business day and offers a free 15-minute call.</p>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section section-first">
         <div class="container">
-          <p class="kicker" data-reveal>Request</p>
-          <h2 class="section-heading">Three required fields.</h2>
-
           <div class="enquiry">
             <div class="enquiry-form">
 
@@ -165,90 +156,70 @@
               autocomplete="off"
               aria-hidden="true"
             />
+            <p class="form-key" aria-hidden="true"><span class="req" aria-hidden="true"></span> Required</p>
             <div class="field">
-              <label for="name">Your name <span class="req">(required)</span></label>
-              <input type="text" id="name" name="name" autocomplete="name" required />
+              <label for="name">Your name<span class="req" aria-hidden="true"></span><span class="sr-only"> (required)</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" />
             </div>
 
             <div class="field">
-              <label for="company">Company <span class="req">(required)</span></label>
+              <label for="company">Company name<span class="req" aria-hidden="true"></span><span class="sr-only"> (required)</span></label>
               <input
                 type="text"
                 id="company"
                 name="company"
                 autocomplete="organization"
                 required
+                aria-required="true"
               />
             </div>
 
             <div class="field">
-              <label for="role">Your role</label>
+              <label for="role">Your position</label>
               <input type="text" id="role" name="role" autocomplete="organization-title" />
-              <p class="field-hint">
-                Owner, facility manager, engineering head, finance, or something else entirely.
-              </p>
+              <p class="field-hint">For example, business owner, facility manager, head of engineering, finance manager or another role.</p>
             </div>
 
             <div class="field">
-              <label for="email">Email <span class="req">(required)</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" required />
-              <p class="field-hint">This is where the reply goes.</p>
+              <label for="email">Email address<span class="req" aria-hidden="true"></span><span class="sr-only"> (required)</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" />
+              <p class="field-hint">We will use this address to reply to your enquiry.</p>
             </div>
 
             <div class="field">
-              <label for="whatsapp">WhatsApp</label>
-              <input
-                type="tel"
-                id="whatsapp"
-                name="whatsapp"
-                autocomplete="tel"
-                inputmode="tel"
-              />
-              <p class="field-hint">
-                Optional. Leave it and we will reply there instead, which is
-                usually faster than email.
-              </p>
-            </div>
-
-            <div class="field">
-              <label for="request">What are you asking for?</label>
+              <label for="request">How can we help?</label>
               <select id="request" name="request">
-                <option value="brochure">The product brochure</option>
-                <option value="proposal">A free first-pass proposal</option>
-                <option value="talk">A talk, training or workshop</option>
-                <option value="coaching">Private coaching for your team</option>
+                <option value="proposal" selected>Book a free 15-minute consultation</option>
+                <option value="brochure">Request our company brochure</option>
+                <option value="talk">Arrange a talk, training session or workshop</option>
+                <option value="coaching">Arrange private coaching for my team</option>
               </select>
-              <p class="field-hint" id="request-hint">
-                Proposals need your volumes or plant size in the message below.
-              </p>
+              <p class="field-hint" id="request-hint">If possible, include your business size, document volumes, site size or number of outlets. This helps us understand your requirements before the conversation.</p>
             </div>
 
             <div class="field">
-              <label for="interest">Which area is this about?</label>
+              <label for="interest">Which industry does your enquiry relate to?</label>
               <select id="interest" name="interest">
-                <option value="" selected disabled>Choose one</option>
-                <option value="cre">Commercial real estate and hotels</option>
+                <option value="" selected disabled>Select an industry</option>
+                <option value="cre">Commercial property and hotels</option>
                 <option value="trading">Trading and distribution</option>
-                <option value="factories">Factories and heavy industry</option>
+                <option value="factories">Manufacturing and heavy industry</option>
                 <option value="clinical">Healthcare and clinics</option>
                 <option value="agriculture">Agriculture and palm oil</option>
                 <option value="fnb">Food and beverage</option>
-                <option value="logistics">Logistics</option>
-                <option value="retail">Retail</option>
-                <option value="other">Others</option>
+                <option value="logistics">Logistics and supply chain</option>
+                <option value="retail">Retail and supermarkets</option>
+                <option value="other">Other industries</option>
               </select>
             </div>
 
             <div class="field">
-              <label for="context">Anything useful to know?</label>
+              <label for="context">Tell us more about your requirements</label>
               <textarea id="context" name="context" rows="4"></textarea>
-              <p class="field-hint">
-                Optional. Plant size, document volumes, how many outlets, your
-                farm, clinic or factory, or the problem that made you look.
-              </p>
+              <p class="field-hint">Optional. Share your site size, document volumes, number of outlets or details about your farm, clinic or factory. You can also describe the problem you are trying to solve.</p>
             </div>
 
-            <button class="button button-ink" type="submit" id="request-submit">Request the brochure</button>
+            <button class="button button-ink" type="submit" id="request-submit">Book a free 15-minute call</button>
           </form>
 
           <div id="form-success" class="form-outcome" hidden>
@@ -269,60 +240,37 @@
             </div>
 
             <aside class="enquiry-aside" aria-label="What to expect">
-              <div class="enquiry-block" data-reveal>
-                <h3>What happens next</h3>
-                <p>
-                  A person reads it and replies within a day. Then a call, if
-                  you want one. Then a look at your data. Nothing is quoted
-                  until we have seen your numbers, and you can stop after any
-                  step.
-                </p>
+              <div class="enquiry-block">
+                <h3>What happens after you contact us?</h3>
+                <p>We reply within one business day and arrange a free 15-minute conversation. If there is a suitable opportunity, we may recommend an assessment lasting 1 to 2 weeks. Its fee is credited towards your pilot project. We agree on the price before each stage begins, and you can stop at any time. <a href="/pricing/">See our pricing</a>.</p>
               </div>
-              <div class="enquiry-block" data-reveal>
-                <h3>Who you are writing to</h3>
-                <p>
-                  QuarkX Sdn. Bhd.<br />
-                  202501056786 (1658192-K)<br />
-                  Kuala Lumpur, Malaysia
-                </p>
+              <div class="enquiry-block">
+                <h3>About QuarkX</h3>
+                <p>QuarkX Sdn. Bhd.<br>Company registration: 202501056786 (1658192-K)<br>Kuala Lumpur, Malaysia</p>
+                <p>Malaysia Digital (MD) status company. Registration: MD/0003029.</p>
               </div>
-              <div class="enquiry-block" data-reveal>
-                <h3>What we do with it</h3>
-                <p>
-                  We answer this enquiry and follow up once. Nothing is sold or
-                  passed on; deletion takes a one-line email.
-                </p>
+              <div class="enquiry-block">
+                <h3>How we handle your information</h3>
+                <p>We use your information to respond to your enquiry and send one follow-up. We do not sell or share your information with third parties. To request deletion, simply email us.</p>
               </div>
             </aside>
           </div>
         </div>
       </section>
-
-      <section class="band">
-        <div class="container">
-          <p class="kicker" data-reveal>Or skip it</p>
-          <h2 data-reveal>If you would rather just talk.</h2>
-          <p>
-            Say so in the message and we will set one up, or write to
-            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
-            directly.
-          </p>
-          <p class="cta-actions" data-reveal>
-            <a class="button" href="#main">Use the form above</a>
-          </p>
-        </div>
-      </section>
     </main>
 
-    <footer class="page-footer">
-      <div class="container">
-        <div class="footer-legal">
-          <span
-            >&copy; 2026 QuarkX Sdn. Bhd. &middot; 202501056786 (1658192-K)
-            &middot; Kuala Lumpur</span
-          >
-          <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+    <footer class="page-footer" role="contentinfo">
+      <div class="container qx-footer">
+        <div class="qx-footer-top">
+          <a class="qx-footer-md" href="/assets/credentials/malaysia-digital-status-certificate.pdf" target="_blank" rel="noopener"><img class="md-white" src="/assets/credentials/malaysia-digital-white.png" alt="" width="110" height="56" decoding="async"><span class="qx-footer-md-text">Malaysia Digital (MD) status company<span class="sr-only"> (certificate, PDF, opens in new tab)</span></span></a>
+          <nav class="qx-footer-links" aria-label="Footer">
+            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://www.linkedin.com/company/112726381/" target="_blank" rel="noopener">LinkedIn <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+          </nav>
         </div>
+        <p class="qx-footer-legal">&copy; 2026 QuarkX Sdn. Bhd. (202501056786 / 1658192-K), Kuala Lumpur, Malaysia</p>
       </div>
     </footer>
   </body>

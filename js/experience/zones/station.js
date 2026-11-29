@@ -7,21 +7,24 @@
  *   - approach chevrons and the docking pad the signal arrives on
  *   - the data centre pad, satellite dish and cooling units
  *   - anchor spots for the server halls, van and perimeter fence
+ *   - the customer's building on the approach, with its server cabinet
+ *     (see edge-room.js): step 04's copper moment
  */
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { PALETTE, CORE_POS } from "../world.js";
-import { clayMat, shadowed } from "../materials.js";
-import { box } from "../primitives.js";
-import { buildFigures } from "../scenery.js";
+import { PALETTE, CORE_POS } from "../world.js?v=6";
+import { clayMat, shadowed } from "../materials.js?v=6";
+import { box } from "../primitives.js?v=6";
+import { buildFigures } from "../scenery.js?v=6";
+import { buildEdgeRoom } from "./edge-room.js?v=6";
 
 /**
  * Builds the edge station and adds it to the scene.
  *
  * @param {THREE.Scene} scene Scene to populate.
  * @param {() => number} rng Deterministic random source.
- * @param {ReturnType<import("../registry.js").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("../registry.js?v=6").createRegistry>} registry Swap registry
  *   the model kit later reads to place the loaded models.
  * @returns {{update: (elapsed: number) => void}} Per-frame updater for the dish.
  */
@@ -139,10 +142,17 @@ export function buildStation(scene, rng, registry) {
     rng
   );
 
+  const room = buildEdgeRoom(scene, rng);
+
   scene.add(group);
   return {
-    update(t) {
+    /**
+     * @param {number} t Seconds since start.
+     * @param {number} progress Journey progress, 0 to 1.
+     */
+    update(t, progress = 0) {
       dish.rotation.y = Math.sin(t * 0.12) * 0.7;
+      room.update(t, progress);
     },
   };
 }

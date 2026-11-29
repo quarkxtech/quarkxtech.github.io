@@ -6,12 +6,12 @@
     <title>QuarkX</title>
     <meta
       name="description"
-      content="Bespoke systems for Malaysian operations: records, machinery, clinics, farms, kitchens, stores, fleets and chiller plants. On your premises, supervised by your team."
+      content="AI consulting and engineering from Kuala Lumpur: we advise, build, test and teach. Operations AI that runs on your own premises, evaluation and end-to-end testing for LLM and agent systems, and training for teams. A Malaysia Digital (MD) status company."
     />
     <meta property="og:title" content="QuarkX" />
     <meta
       property="og:description"
-      content="Systems that run daily operations on your own premises, supervised by your team. Kuala Lumpur."
+      content="AI consulting and engineering from Kuala Lumpur: we advise, build, test and teach. Operations AI that runs on your own premises, evaluation and end-to-end testing for LLM and agent systems, and training for teams. A Malaysia Digital (MD) status company."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.quarkx.tech" />
@@ -24,13 +24,13 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="QuarkX: Autonomous Intelligence for the Physical World"
+      content="QuarkX: on-premise AI that takes over your costliest daily routine"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="QuarkX" />
     <meta
       name="twitter:description"
-      content="Systems that run daily operations on your own premises, supervised by your team. Kuala Lumpur."
+      content="AI consulting and engineering from Kuala Lumpur: we advise, build, test and teach. Operations AI that runs on your own premises, evaluation and end-to-end testing for LLM and agent systems, and training for teams. A Malaysia Digital (MD) status company."
     />
     <meta
       name="twitter:image"
@@ -45,8 +45,8 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/tokens.css?v=11" />
-    <link rel="stylesheet" href="css/style.css?v=47" />
+    <link rel="stylesheet" href="css/tokens.css?v=16" />
+    <link rel="stylesheet" href="css/style.css?v=81" />
     <script type="importmap">
       {
         "imports": {
@@ -58,7 +58,7 @@
         }
       }
     </script>
-    <script type="module" src="js/app.js?v=7"></script>
+    <script type="module" src="js/app.js?v=17"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -68,15 +68,31 @@
             "@id": "https://www.quarkx.tech/#organization",
             "name": "QuarkX",
             "legalName": "QuarkX Sdn. Bhd.",
-            "alternateName": "QuarkX Technologies",
             "url": "https://www.quarkx.tech/",
-            "logo": "https://www.quarkx.tech/assets/og-image.png",
+            "logo": "https://www.quarkx.tech/assets/favicon-512.png",
             "email": "contact@quarkx.tech",
-            "description": "QuarkX is an AI systems engineering and consulting firm in Kuala Lumpur. It designs systems that read what an operation already produces, check it against the operator's own rules, and act inside limits the operator sets, for malls, factories, farms, clinics, kitchens, shops, fleets and trading floors. Deployed on the client's own premises.",
+            "description": "QuarkX is an AI consulting and engineering firm in Kuala Lumpur. It advises on, builds, tests and teaches AI systems: operations AI that acts inside limits the operator sets and runs on the operator's own premises, evaluation and end-to-end test suites for LLM and agent systems on AWS and Azure, and talks, workshops and coaching.",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Kuala Lumpur",
               "addressCountry": "MY"
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "SSM registration number",
+              "value": "202501056786 (1658192-K)"
+            },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Malaysia Digital (MD) status",
+              "identifier": "MD/0003029",
+              "dateCreated": "2026-08-17",
+              "recognizedBy": {
+                "@type": "Organization",
+                "name": "Malaysia Digital Economy Corporation (MDEC)",
+                "url": "https://mdec.my/"
+              },
+              "url": "https://www.quarkx.tech/assets/credentials/malaysia-digital-status-certificate.pdf"
             },
             "founder": { "@id": "https://www.quarkx.tech/#founder" },
             "sameAs": [
@@ -84,7 +100,7 @@
             ],
             "knowsAbout": [
               "Agentic AI systems",
-              "Enterprise workflow automation",
+              "Workflow automation",
               "Industrial automation",
               "Predictive maintenance",
               "On-premise LLM deployment",
@@ -129,20 +145,6 @@
     <!-- Skip link -->
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Loader -->
-    <div class="loader" id="loader" aria-hidden="true">
-      <div class="loader-mark">
-        <img
-          class="loader-logo"
-          src="assets/quarkx-lockup-light.svg"
-          alt=""
-          width="220"
-          height="55"
-        />
-        <span class="loader-bar"><span class="loader-fill" id="loader-fill"></span></span>
-      </div>
-    </div>
-
     <!-- WebGL stage -->
     <div class="gl-stage" id="gl-stage" aria-hidden="true">
       <canvas id="gl"></canvas>
@@ -170,12 +172,12 @@
           />
         </a>
         <nav class="header-nav" aria-label="Primary navigation">
-          <a href="#products">Products</a>
-          <a href="#expertise">Expertise</a>
+          <a href="#products">Systems</a>
+          <a href="#expertise">How it works</a>
           <a href="#about">About</a>
           <a href="/talks/">Talks</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
+          <a href="/pricing/">Pricing</a>
+          <a class="nav-cta" href="/contact/">Contact</a>
         </nav>
         <div class="header-actions">
           <button
@@ -202,12 +204,12 @@
     >
       <h2 id="menu-title" class="sr-only">Site navigation</h2>
       <nav class="mobile-menu-nav">
-        <a href="#products" class="mobile-link" tabindex="-1">Products</a>
-        <a href="#expertise" class="mobile-link" tabindex="-1">Expertise</a>
+        <a href="#products" class="mobile-link" tabindex="-1">Systems</a>
+        <a href="#expertise" class="mobile-link" tabindex="-1">How it works</a>
         <a href="#about" class="mobile-link" tabindex="-1">About</a>
         <a href="/talks/" class="mobile-link" tabindex="-1">Talks</a>
-        <a href="#faq" class="mobile-link" tabindex="-1">FAQ</a>
-        <a href="#contact" class="mobile-link" tabindex="-1">Contact</a>
+        <a href="/pricing/" class="mobile-link" tabindex="-1">Pricing</a>
+        <a href="/contact/" class="mobile-link" tabindex="-1">Contact</a>
       </nav>
       <div class="mobile-menu-systems">
         <span class="mobile-menu-label">Systems</span>
@@ -234,94 +236,71 @@
         <!-- ========== Hero ========== -->
         <section class="hero" id="top">
           <div class="hero-inner">
+            <p class="hero-kicker">AI engineering and consulting, Kuala Lumpur</p>
             <h1 class="hero-headline">
-              <span class="hl-line"><span>Systems that observe,</span></span>
-              <span class="hl-line"><span>reason, and <em>intervene</em>.</span></span>
+              <span class="hl-line"><span>Systems that do</span></span>
+              <span class="hl-line"><span>real work.</span></span>
+              <span class="hl-line"><span>Built and <em>tested</em>.</span></span>
             </h1>
-            <p class="hero-sub" data-reveal>
-              Software that runs daily operations in malls, factories,
-              farms, clinics, kitchens and shops: a machine that asks for
-              repair before it breaks, stock that reorders before the
-              weekend, a consult written up before the patient leaves.
-            </p>
-            <div class="hero-actions" data-reveal>
-              <a href="#contact" class="btn btn-primary" data-magnetic
-                >Start a conversation</a
+            <p class="hero-sub">We find where AI pays off, build it, test it and train your team to run it. On your premises or in your own cloud.</p>
+            <div class="hero-actions">
+              <a href="/contact/?request=proposal" class="btn btn-primary" data-magnetic
+                >Book a free 15-minute call</a
               >
-              <a href="#about" class="btn btn-ghost" data-magnetic>Our story</a>
+              <a href="#services" class="text-link">What we do</a>
             </div>
-
-          </div>
-          <div class="hero-foot">
-            <p class="hero-reassurance" data-reveal>
-              Every conversation is confidential. We typically reply within
-              a day.
-            </p>
           </div>
         </section>
 
         <!-- ========== Journey (pinned 3D fly-through) ========== -->
-        <section class="journey" id="expertise" aria-label="Our expertise">
+        <section class="journey" id="expertise" aria-label="Our expertise" aria-describedby="diorama-desc">
           <div class="journey-stage" id="journey-stage">
             <header class="journey-head">
-              <h2 class="journey-title">
-                One pattern. Every operation.
-              </h2>
+              <h2 class="journey-title">Every system we build follows the same four steps.</h2>
+              <p class="sr-only" id="diorama-desc">
+                Behind these steps, a 3D clay model: a town of office towers,
+                then an industrial works with cooling towers and warehouses,
+                then a grid of tiles, and at the end a small server station.
+                As you scroll, a signal travels along the road through each
+                one, in step with the four stages listed below.
+              </p>
             </header>
 
             <ol class="journey-steps" id="journey-steps">
               <li class="journey-step" data-step="0">
                 <button class="step-head" type="button" aria-expanded="false">
-                  <span class="step-index" aria-hidden="true">01</span>
+                  <span class="step-index" aria-hidden="true">01<span class="step-of"> / 04</span></span>
                   <span class="step-title">It reads what you already produce</span>
                 </button>
                 <div class="step-body">
-                  <p>
-                    Meters, sensors, cameras, documents, logbooks: the
-                    operation is already generating the evidence. The system
-                    takes it in whatever shape it arrives, including the
-                    creased and handwritten.
-                  </p>
+                  <p>Meters, sensors, documents and logbooks, even the handwritten ones.</p>
                 </div>
               </li>
               <li class="journey-step" data-step="1">
                 <button class="step-head" type="button" aria-expanded="false">
-                  <span class="step-index" aria-hidden="true">02</span>
+                  <span class="step-index" aria-hidden="true">02<span class="step-of"> / 04</span></span>
                   <span class="step-title">It checks against what you know</span>
                 </button>
                 <div class="step-body">
-                  <p>
-                    Your engineering rules, your prices, your history,
-                    your thresholds. Drift gets explained rather than merely
-                    flagged, and the explanation is one your own people can
-                    argue with.
-                  </p>
+                  <p>Your rules, prices and thresholds. When something drifts, it says why.</p>
                 </div>
               </li>
               <li class="journey-step" data-step="2">
                 <button class="step-head" type="button" aria-expanded="false">
-                  <span class="step-index" aria-hidden="true">03</span>
-                  <span class="step-title">It decides, and your team holds the gate</span>
+                  <span class="step-index" aria-hidden="true">03<span class="step-of"> / 04</span></span>
+                  <span class="step-title">It acts inside limits your team sets</span>
                 </button>
                 <div class="step-body">
-                  <p>
-                    Inside limits agreed beforehand it acts on its own:
-                    a setting retuned, an order raised, a record filed.
-                    Outside them, or unsure, it goes to a person and waits.
-                  </p>
+                  <p>Outside them, or when unsure, it asks a person and waits.</p>
                 </div>
               </li>
               <li class="journey-step" data-step="3">
                 <button class="step-head" type="button" aria-expanded="false">
-                  <span class="step-index" aria-hidden="true">04</span>
+                  <span class="step-index" aria-hidden="true">04<span class="step-of"> / 04</span></span>
                   <span class="step-title">It runs inside your building</span>
                 </button>
                 <div class="step-body">
-                  <p>
-                    A server inside your network, not someone else's
-                    cloud. Data never leaves your firewall, and the system
-                    keeps running when the internet does not.
-                  </p>
+                  <p>On your own server, behind your firewall. It keeps working when the internet drops.</p>
                 </div>
               </li>
             </ol>
@@ -329,619 +308,172 @@
           </div>
         </section>
 
-        <!-- ========== Statement ========== -->
-        <section class="statement" id="statement">
-          <div class="container">
-            <h2 class="statement-text" data-split>
-              Most enterprise platforms are merely observation tools. Ours
-              are architecturally different: agents that monitor, reason and
-              act, across physical and digital operations alike.
-            </h2>
-          </div>
-        </section>
       </div>
       <!-- /scroll-track -->
 
       <!-- ========== Paper (light) ========== -->
       <div class="paper">
 
-
-        <!-- Deployments -->
-        <section class="deployments" id="flows" aria-label="The seven flows">
-          <div class="container">
-            <h2 class="section-heading" data-split>
-              Same seven flows. Different uniforms.
-            </h2>
-            <p class="section-intro" data-reveal>
-              Kopitiam or factory: the uniforms differ, the flows do not.
-            </p>
-            <ol class="flows" data-reveal>
-              <li><span class="flow-name">Sales</span><span class="flow-sub">opportunity, contact, quote</span></li>
-              <li><span class="flow-name">Quote to order</span><span class="flow-sub">the deal gets signed</span></li>
-              <li><span class="flow-name">Order to cash</span><span class="flow-sub">invoice, collection</span></li>
-              <li><span class="flow-name">Fulfilment</span><span class="flow-sub">plan, procure, make, store, deliver</span></li>
-              <li><span class="flow-name">Finance and investment</span><span class="flow-sub">where the money sleeps</span></li>
-              <li><span class="flow-name">Product lifecycle</span><span class="flow-sub">idea, production, sunset</span></li>
-              <li><span class="flow-name">R&amp;D and software</span><span class="flow-sub">the development cycle itself</span></li>
-            </ol>
-            <p class="section-note" data-reveal>
-              Bring us the flow that hurts:
-              <a href="/contact/">that is where a case study starts</a>.
-            </p>
-          </div>
-        </section>
-
-        <section class="deployments" id="products">
-          <div class="container">
-            <h2 class="section-heading" data-split>
-              Built for the places where a mistake costs real money.
-            </h2>
-            <p class="section-intro" data-reveal>
-              Some run in production today. The others are complete designs,
-              drawn for the kitchen, the clinic and the warehouse. And the
-              door is open for the problem that is none of these.
-            </p>
-
-            <div class="deploy-grid">
-              <article class="deploy-card" data-reveal>
-                <a class="card-cover" href="/chiller-plant/" aria-label="See the plant system"></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M3 21h18"></path>
-                    <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
-                    <path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"></path>
-                    <line x1="9" y1="7" x2="9" y2="7.01"></line>
-                    <line x1="9" y1="11" x2="9" y2="11.01"></line>
-                    <line x1="9" y1="15" x2="9" y2="15.01"></line>
-                    <line x1="15" y1="7" x2="15" y2="7.01"></line>
-                    <line x1="15" y1="11" x2="15" y2="11.01"></line>
-                    <line x1="15" y1="15" x2="15" y2="15.01"></line>
-                  </svg>
-                </div>
-                <h3>Commercial real estate and hotels</h3>
-                <p>
-                  Chiller plants tuned for energy savings in malls and premium
-                  hotels. The same approach turns complaints into drafted
-                  maintenance actions, with a manager's review as the only
-                  manual step.
-                </p>
-              </article>
-              <article class="deploy-card" data-reveal id="field">
-                <a
-                  class="card-cover"
-                  href="/field/"
-                  aria-label="See the field design"
-                ></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
-                    ></path>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-                  </svg>
-                </div>
-            
-                <h3>Agriculture and palm oil</h3>
-                <p>
-                  Water, soil, weather, plant health: the daily settings that
-                  decide an estate's yield, watched everywhere at once. Born
-                  from research mapping 100,000 forest canopies from the air.
-                </p>
-              </article>
-              <article class="deploy-card" data-reveal>
-                <a class="card-cover" href="/machinery/" aria-label="See the machinery design"></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
-                    ></path>
-                    <path d="M17 18h1"></path>
-                    <path d="M12 18h1"></path>
-                    <path d="M7 18h1"></path>
-                  </svg>
-                </div>
-                <h3>Factories and heavy industry</h3>
-                <p>
-                  Old machines, new instincts. Production equipment watched
-                  for mechanical degradation, with maintenance orchestrated
-                  before downtime turns catastrophic.
-                </p>
-              </article>
-              <article class="deploy-card" data-reveal>
-                <a class="card-cover" href="/records/" aria-label="See the records system"></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path>
-                    <path d="M3 8l9 5 9-5"></path>
-                    <line x1="12" y1="13" x2="12" y2="21"></line>
-                  </svg>
-                </div>
-                <h3>Trading and distribution</h3>
-                <p>
-                  Invoices, delivery orders, customs forms: paper someone
-                  retypes into your accounting or stock system. The records system
-                  reads, checks and files it instead.
-                </p>
-              </article>
-              <article class="deploy-card" data-reveal id="clinical">
-                <a
-                  class="card-cover"
-                  href="/clinical/"
-                  aria-label="See the clinical design"
-                ></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"></path>
-                  </svg>
-                </div>
-                <h3>Healthcare and clinics</h3>
-                <p>
-                  A doctor loses the first minutes of every consult to the
-                  file and the evening to writing it up. This design returns
-                  both, and records never leave the hospital.
-                </p>
-              </article>
-              <article class="deploy-card" data-reveal>
-                <a class="card-cover" href="/fnb/" aria-label="See the F&amp;B design"></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M7 3v7a2 2 0 0 0 2 2v9"></path>
-                    <path d="M11 3v7a2 2 0 0 1-2 2"></path>
-                    <path d="M17 3c1.5 2.5 1.5 6 0 8.5V21"></path>
-                  </svg>
-                </div>
-                <h3>Food and beverage</h3>
-                <p>
-                  Rain on a Saturday means thirty percent fewer walk-ins, and
-                  the ordering should know first. Stock from the weather, waste
-                  priced, menu costing live, reviews answered in your voice.
-                </p>
-              </article>
-              <article class="deploy-card" data-reveal>
-                <a class="card-cover" href="/logistics/" aria-label="See the logistics design"></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M1 7h11v9H1z"></path>
-                    <path d="M12 10h4l3 3v3h-7"></path>
-                    <circle cx="6" cy="18" r="1.6"></circle>
-                    <circle cx="16" cy="18" r="1.6"></circle>
-                  </svg>
-                </div>
-                <h3>Logistics</h3>
-                <p>
-                  The same lorries, more drops. Routes planned from the day's
-                  real orders, ETAs that are actually true, claims settled
-                  from photos, and the cold chain watched every degree.
-                </p>
-              </article>
-              <article class="deploy-card" data-reveal>
-                <a class="card-cover" href="/retail/" aria-label="See the retail design"></a>
-                <div class="deploy-icon" aria-hidden="true">
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M3 3h8l9 9-8 8-9-9z"></path>
-                    <circle cx="8" cy="8" r="1.4"></circle>
-                  </svg>
-                </div>
-                <h3>Retail</h3>
-                <p>
-                  The camera above the aisle already sees it. Shelf gaps
-                  raised within the hour, shrinkage patterned by when and
-                  where, and reorder points that move with the season.
-                </p>
-              </article>
+          <section class="products services" id="services">
+            <div class="container">
+              <h2 class="section-label">What we do</h2>
+              <ul class="card-grid">
+                <li>
+                  <a class="card" href="/pricing/#steps">
+                    <span class="card-media card-media-scene"><img src="assets/scenes/advise-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                    <span class="card-name">Advise</span>
+                    <span class="card-line">Where AI will save time or money in your operation, and where it won&rsquo;t.</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="card" href="#products">
+                    <span class="card-media card-media-scene"><img src="assets/scenes/build-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                    <span class="card-name">Build</span>
+                    <span class="card-line">Systems that work with your existing data, software and equipment, inside limits your team sets.</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="card" href="/pricing/#evaluation">
+                    <span class="card-media card-media-scene"><img src="assets/scenes/evaluate-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                    <span class="card-name">Evaluate</span>
+                    <span class="card-line">Testing for AI models, agents and whole workflows, including on AWS and Azure.</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="card" href="/talks/">
+                    <span class="card-media card-media-scene"><img src="assets/scenes/teach-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                    <span class="card-name">Train</span>
+                    <span class="card-line">Practical talks, workshops and coaching for your team.</span>
+                  </a>
+                </li>
+              </ul>
             </div>
-            <p class="deploy-cta" data-reveal>
-              <a class="btn btn-primary" data-magnetic href="/contact/?request=proposal"
-                >Bring us the problem</a
-              >
-            </p>
-            <p class="section-note section-note-wide" data-reveal>
-              What a client brings us is never published. Your brief stays
-              yours; the designs here are our own.
-            </p>
-          </div>
-        </section>
+          </section>
 
-        <section class="talks-promo" id="talks" aria-label="Talks and training">
-          <div class="container">
-            <h2 class="section-heading" data-split>
-              Not a system you need built, but a room you need taught?
-            </h2>
-            <p class="section-intro" data-reveal>
-              Conference talks, in-house training and hands-on workshops, for
-              associations, teams and events. Every session is rebuilt around
-              the room.
-            </p>
-            <p class="cta-actions" data-reveal>
-              <a class="btn btn-primary" data-magnetic href="/talks/"
-                >See the talks</a
-              >
-            </p>
-          </div>
+          <section class="products" id="products">
+            <div class="container">
+              <h2 class="section-label">Built for operations</h2>
 
-          <div class="container">
-            <div class="talk-teasers">
-              <article class="talk-teaser" data-reveal>
-                <span class="talk-teaser-index" aria-hidden="true">I</span>
-                <h3 class="talk-teaser-title">
-                  AI in everyday life: from chatting to autopilot
-                </h3>
-                <p class="talk-teaser-note">
-                  Where AI already sits in an ordinary day, and what it can
-                  honestly do for a household or a business. No technical
-                  background assumed.
-                </p>
-                <p class="talk-teaser-audience">For a general audience</p>
-              </article>
-              <article class="talk-teaser" data-reveal>
-                <span class="talk-teaser-index" aria-hidden="true">II</span>
-                <h3 class="talk-teaser-title">
-                  Engineering pragmatic AI systems
-                </h3>
-                <p class="talk-teaser-note">
-                  Local architectures, validation layers, and why most
-                  enterprise attempts stall long before production.
-                </p>
-                <p class="talk-teaser-audience">
-                  For engineers and technical teams
-                </p>
-              </article>
+              <div class="products-grid">
+                <ul class="card-grid card-grid-ops">
+                  <li>
+                    <a class="card" href="/records/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/records-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Records</span>
+                      <span class="card-line">Stop retyping invoices and delivery documents by hand.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="card" href="/machinery/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/machinery-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Machinery</span>
+                      <span class="card-line">Catch early signs of machine failure before costly downtime.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="card" href="/clinical/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/clinical-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Clinical</span>
+                      <span class="card-line">More time with patients, less time on notes.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="card" href="/field/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/field-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Field and estate</span>
+                      <span class="card-line">Spot soil, water and crop problems before they cut yields.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="card" href="/fnb/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/fnb-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Food and beverage</span>
+                      <span class="card-line">Forecast demand, order accurately and waste less food.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="card" href="/logistics/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/logistics-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Logistics</span>
+                      <span class="card-line">Fewer failed deliveries and safer cold-chain cargo.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="card" href="/retail/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/retail-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Retail</span>
+                      <span class="card-line">Spot empty shelves before they cost you a sale.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="card" href="/chiller-plant/">
+                      <span class="card-media card-media-scene"><img src="assets/scenes/chiller-card.jpg?v=2" alt="" width="1200" height="900" loading="lazy" decoding="async" /></span>
+                      <span class="card-name">Building systems</span>
+                      <span class="card-line">A more efficient chiller plant and a lower power bill.</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
             </div>
-          </div>
-        </section>
+          </section>
 
         <!-- About -->
-        <section class="about" id="about">
-          <div class="container">
-            <h2 class="section-heading" data-split>
-              Cambridge science. Enterprise-scale engineering.
-            </h2>
-            <div class="about-grid">
-              <div class="about-text">
-                <p class="lead" data-reveal>
-                  QuarkX founder <strong>Koay Xian Jing</strong> trained at
-                  <strong>Cambridge</strong>, where his published research
-                  mapped over 100,000 tropical tree crowns with deep learning.
-                </p>
-                <p data-reveal>
-                  Then enterprise scale: DPU offloading that doubled Storage
-                  Area Network IOPS at a global telecommunications giant, and
-                  agentic LLM workflows at a world-leading fintech that removed
-                  thousands of hours of manual work and earned CTO-level
-                  deployment approval.
-                </p>
-                <p data-reveal>
-                  He does not work alone. Where a system touches physical
-                  equipment, every control action is checked against the
-                  working rules of an engineering practice with more than
-                  twenty-five years in plant rooms.
-                </p>
-                <p data-reveal>
-                  QuarkX puts that profile, <strong>scientific depth</strong>
-                  and <strong>bare-metal engineering discipline</strong>, into
-                  autonomous systems for the physical world. Not prototypes:
-                  systems that run.
-                </p>
-              </div>
-              <aside class="about-sidebar" aria-label="Founder profile">
-                <div class="about-portrait-wrap" data-reveal>
-                  <img
-                    src="assets/founder.jpg"
-                    alt="Koay Xian Jing, founder of QuarkX"
-                    class="about-portrait"
-                    loading="lazy"
-                    decoding="async"
-                    width="280"
-                    height="373"
-                  />
-                  <div class="portrait-meta">
-                    <a class="portrait-name" href="https://www.linkedin.com/in/koay-xian-jing-118200155/"
-                      target="_blank" rel="noopener">Koay Xian Jing</a>
-                    <span class="portrait-role">Founder · AI Systems Architect</span>
-                  </div>
-                </div>
-              </aside>
+        <section class="about about-v2" id="about">
+          <div class="container about-v2-grid">
+            <figure class="about-v2-photo">
+              <img
+                src="assets/founder.jpg"
+                alt="Koay Xian Jing, founder of QuarkX"
+                loading="lazy"
+                decoding="async"
+                width="1086"
+                height="1447"
+              />
+            </figure>
+            <div class="about-v2-text">
+              <h2 class="section-heading">Founded by a scientist trained at Cambridge.</h2>
+              <p class="lead">QuarkX is founded and led by Koay Xian Jing, who holds an MA and BA in Natural Sciences from the University of Cambridge. Mr Koay previously worked in engineering at a global telecommunications company and a global fintech company, building software and workflows powered by large language models.</p>
+              <p>Complex problems rarely belong to one discipline. We bring in specialists from engineering, medicine, science and operations whenever a project needs them.</p>
+              <p class="about-v2-meta"><a href="https://www.linkedin.com/in/koay-xian-jing-118200155/" target="_blank" rel="noopener">Connect with Mr Koay on LinkedIn</a></p>
             </div>
-              <div
-                class="career-timeline"
-                role="list"
-                aria-label="Career progression"
-              >
-                <div class="timeline-item" role="listitem" data-reveal>
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-org">University of Cambridge</span>
-                    <span class="timeline-role"
-                      >Natural Sciences · Computational Chemistry &amp; ML</span
-                    >
-                  </div>
-                </div>
-                <div class="timeline-item" role="listitem" data-reveal>
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-org">Regional Digital Platforms Group</span>
-                    <span class="timeline-role"
-                      >Data Engineer · Digital Platforms</span
-                    >
-                  </div>
-                </div>
-                <div class="timeline-item" role="listitem" data-reveal>
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-org"
-                      >Global Telecommunications Giant</span
-                    >
-                    <span class="timeline-role">DPU Offloading Architecture</span>
-                  </div>
-                </div>
-                <div class="timeline-item" role="listitem" data-reveal>
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-org">Global Fintech Leader</span>
-                    <span class="timeline-role">Lead Engineer · Agentic Systems</span>
-                  </div>
-                </div>
-                <div
-                  class="timeline-item timeline-current"
-                  role="listitem"
-                  data-reveal
-                >
-                  <span class="timeline-dot" aria-hidden="true"></span>
-                  <div class="timeline-content">
-                    <span class="timeline-org">QuarkX Sdn. Bhd.</span>
-                    <span class="timeline-role">Founder · AI Systems Architect</span>
-                  </div>
-                </div>
-              </div>
           </div>
         </section>
-
-        <!-- Research -->
-        <section class="research" id="research">
-          <div class="container">
-            <h2 class="section-heading" data-split>
-              Peer-reviewed work that shapes how we engineer.
-            </h2>
-
-            <article class="paper-card" data-reveal>
-              <div class="paper-card-head">
-                <span class="paper-badge">Wiley Top Viewed Article</span>
-              </div>
-              <h3 class="paper-title">
-                Accurate delineation of individual tree crowns in tropical
-                forests from aerial RGB imagery using Mask R-CNN
-              </h3>
-              <p class="paper-authors">
-                Ball, J.G.C., Hickman, S.H.M., Jackson, T.D.,
-                <strong>Koay, X.J.</strong>, Hirst, J., Jay, W., Archer, M.,
-                Aubry-Kientz, M., Vincent, G., &amp; Coomes, D.A.
-              </p>
-              <p class="paper-journal">
-                Remote Sensing in Ecology and Conservation · Vol. 9, Issue 5
-              </p>
-              <div class="paper-actions">
-                <a
-                  href="https://doi.org/10.1002/rse2.332"
-                  target="_blank"
-                  rel="noopener"
-                  class="paper-link"
-                  data-magnetic
-                  >Read the paper <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a
-                >
-                <a
-                  href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&hl=en"
-                  target="_blank"
-                  rel="noopener"
-                  class="paper-link paper-link-secondary"
-                  data-magnetic
-                  >Google Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a
-                >
-              </div>
-            </article>
-          </div>
-        </section>
-
-
-
-
       </div>
       <!-- /paper -->
 
       <!-- ========== FAQ ========== -->
       <section class="faq" id="faq">
         <div class="container">
-          <h2 class="section-heading" data-split>
-            Asked by operators. Answered by engineers.
-          </h2>
+          <h2 class="section-heading">What operators ask us first.</h2>
 
-          <p class="section-note" data-reveal>
-            New to this?
-            <a href="/ai-malaysia/">What AI can honestly do for an operation here</a>,
-            and what it cannot.
-          </p>
+          <p class="section-note">Not sure what AI can do for your business? <a href="/ai-malaysia/">We explain what is possible</a>, what is practical and where the investment may not be worthwhile.</p>
           <div class="faq-list">
-            <details class="faq-item" data-reveal>
+            <details class="faq-item">
               <summary class="faq-question">
-                <span>What does QuarkX actually do?</span>
+                <span>Does it replace the systems we already run?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="faq-answer">
-                <p>
-                  Traditional AI stops at a dashboard recommendation and waits
-                  for a busy person to act. Our systems close the loop: they observe,
-                  reason, and act themselves, inside written limits your team
-                  sets.
-                </p>
+                <p>No. Our systems are designed to work with the software and equipment you already use. They can read information from your accounting software, cash registers, documents and building controls. They only make changes where you allow them to. There is no need to replace your existing systems.</p>
               </div>
             </details>
-            <details class="faq-item" data-reveal>
+            <details class="faq-item">
               <summary class="faq-question">
-                <span>What is an "agentic AI" system?</span>
+                <span>What if we stop working with you?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="faq-answer">
-                <p>
-                  A normal AI tool answers when asked. An agentic system is
-                  given a job and does it: watching, deciding, acting,
-                  checking. The difference between a weather forecast and a
-                  system that adjusts the climate itself.
-                </p>
+                <p>Your business remains in control. Your team can pause or reverse system actions without depending on us. We provide technical documentation with every project. Your operational data remains yours and can be exported in standard formats without our software. Ownership of the systems we build is agreed in writing before work begins.</p>
               </div>
             </details>
-            <details class="faq-item" data-reveal>
-              <summary class="faq-question">
-                <span>Can you share who your clients are?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Not by name: we default to strict NDAs. What we can say:
-                  our systems run live in commercial property in Malaysia,
-                  alongside systems engineering for a European technology company.
-                  The rest we discuss confidentially.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" data-reveal>
-              <summary class="faq-question">
-                <span>How do you handle data security and privacy?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Our systems run on-premise or inside your private cloud,
-                  never on someone else's servers. Operational data does not
-                  leave your controlled infrastructure.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" data-reveal>
-              <summary class="faq-question">
-                <span>What makes QuarkX different?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  A rare overlap: Cambridge computational modelling, low-level
-                  engineering on global telecommunications infrastructure, and
-                  production-scale agent orchestration at a world-leading
-                  fintech platform. The person who understands the physics
-                  also writes the code that touches your operation.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" data-reveal>
+            <details class="faq-item">
               <summary class="faq-question">
                 <span>How do we begin?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </summary>
               <div class="faq-answer">
-                <p>
-                  Drop us an email. We start with a frank technical
-                  conversation about whether this kind of system fits your
-                  problem: no commitment, no sales pitch.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" data-reveal>
-              <summary class="faq-question">
-                <span>What happens if you are unavailable?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Nothing depends on us being reachable. Systems run on your
-                  infrastructure, your team can pause or reverse any action
-                  without calling us, and documentation is delivered with the
-                  work rather than promised after it.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item" data-reveal>
-              <summary class="faq-question">
-                <span>Who owns what you build for us?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Nothing is built without a signed brief: we design against
-                  your brief, and the brief stays yours. Ownership and
-                  licensing are set out in writing before work starts. Two
-                  things never vary: your operational data is yours, and it is
-                  exported to open formats you can read without our software.
-                </p>
+                <p>Start with a free 15-minute conversation. If AI is not suitable for your problem, we will tell you. If there is a good opportunity, we can carry out an assessment over 1 to 2 weeks. The assessment fee is credited towards your pilot project.</p>
               </div>
             </details>
           </div>
@@ -951,18 +483,16 @@
       <!-- ========== Contact ========== -->
       <section class="contact" id="contact">
         <div class="container">
-          <h2 class="contact-headline" data-split>
-            If the stakes are real, let's talk.
+          <h2 class="contact-headline">
+            Tell us what you would like to fix.
           </h2>
-          <p class="contact-sub" data-reveal>
-            Most engagements start with an exploratory call. No brief needed.
-          </p>
-          <div class="contact-cta" data-reveal>
+          <p class="contact-sub">We reply within one business day, and you can stop after any stage.</p>
+          <div class="contact-cta">
             <a
               href="/contact/"
               class="btn btn-primary btn-lg"
               data-magnetic
-              >Start the conversation</a
+              >Book a free 15-minute call</a
             >
           </div>
         </div>
@@ -971,26 +501,17 @@
 
     <!-- ========== Footer ========== -->
     <footer class="site-footer" role="contentinfo">
-      <div class="container footer-inner">
-        <span class="footer-copy"
-          >&copy; 2026 QuarkX Sdn. Bhd. &middot; 202501056786 (1658192-K)
-          &middot; Kuala Lumpur</span
-        >
-        <span class="contact-social">
-          <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
-          <a
-            href="https://www.linkedin.com/company/112726381/"
-            target="_blank"
-            rel="noopener"
-            >LinkedIn <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a
-          >
-          <a
-            href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&hl=en"
-            target="_blank"
-            rel="noopener"
-            >Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a
-          >
-        </span>
+      <div class="container qx-footer">
+        <div class="qx-footer-top">
+          <a class="qx-footer-md" href="/assets/credentials/malaysia-digital-status-certificate.pdf" target="_blank" rel="noopener"><img class="md-white" src="/assets/credentials/malaysia-digital-white.png" alt="" width="110" height="56" decoding="async"><span class="qx-footer-md-text">Malaysia Digital (MD) status company<span class="sr-only"> (certificate, PDF, opens in new tab)</span></span></a>
+          <nav class="qx-footer-links" aria-label="Footer">
+            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://www.linkedin.com/company/112726381/" target="_blank" rel="noopener">LinkedIn <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+          </nav>
+        </div>
+        <p class="qx-footer-legal">&copy; 2026 QuarkX Sdn. Bhd. (202501056786 / 1658192-K), Kuala Lumpur, Malaysia</p>
       </div>
     </footer>
   </body>

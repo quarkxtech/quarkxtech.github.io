@@ -103,30 +103,24 @@ p {
 }
 
 /*
- * Kicker: the homepage recipe verbatim, including the short rule before the
- * text. The rule is what makes it read as a printed section mark rather than a
- * floating label. The rule inherits currentColor so the same class works on
- * the dark band, where the kicker brightens to coral.
+ * Kicker: a plain sentence-case label, used only where it names the thing
+ * (the product in a page hero). Sections are introduced by their headlines,
+ * not by a tracked capital eyebrow.
  */
 .kicker {
   display: flex;
+  font-family: var(--font-ui);
   align-items: center;
   gap: 0.7rem;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--coral-deep);
   margin: 0 0 var(--space-lg);
 }
 
 .kicker::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
-  flex-shrink: 0;
+  content: none;
 }
 
 /* ---------- 3. Header ---------- */
@@ -151,10 +145,10 @@ p {
 .page-header.is-solid {
   /* A floating material rather than an opaque bar; the soft shadow is the
      scroll edge, not a drawn divider. */
-  background: rgba(240, 231, 218, 0.55);
+  background: rgba(246, 247, 245, 0.7);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 1px 0 rgba(34, 26, 19, 0.06), 0 8px 24px rgba(34, 26, 19, 0.05);
+  box-shadow: 0 1px 0 rgba(20, 24, 27, 0.06), 0 8px 24px rgba(20, 24, 27, 0.05);
 }
 
 .page-header.is-hidden {
@@ -191,16 +185,18 @@ p {
 }
 
 /*
- * Navigation: the homepage nav verbatim, uppercase and letterspaced. The
+ * Navigation: the homepage nav verbatim, in sentence case. The
  * underline wipes through on hover exactly as it does there; the only
  * addition is that the current page keeps its underline, which the homepage
  * never needed because it was the only page.
  */
 .page-nav {
   display: flex;
+  align-items: center;
   gap: clamp(1.1rem, 2.4vw, 2.4rem);
   font-size: var(--text-sm);
   font-weight: 500;
+  font-family: var(--font-body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   flex-wrap: wrap;
@@ -243,6 +239,48 @@ p {
 
 .page-nav a[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+/* The one action in the bar, outlined rather than filled: the filled button
+   on each page is the primary action in its content. */
+.page-nav .nav-cta {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: background var(--ease) 180ms;
+}
+
+.page-nav .nav-cta::after {
+  content: none;
+}
+
+.page-nav .nav-cta:hover {
+  background: var(--maroon);
+  color: var(--paper-bright);
+}
+
+/* On the contact page itself the pill stays ink: the current page is shown
+   by the same hairline the other links use, set just under the pill. */
+.page-nav .nav-cta[aria-current="page"] {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--paper-bright);
+}
+
+.page-nav .nav-cta[aria-current="page"]::after {
+  content: "";
+  left: 1rem;
+  width: calc(100% - 2rem);
+  bottom: -0.45rem;
+  transform: scaleX(1);
+}
+
+.page-nav .nav-cta:focus-visible {
+  outline: 2px solid var(--copper-600);
+  outline-offset: 3px;
 }
 
 /* ---------- 4. Page hero ---------- */
@@ -349,10 +387,24 @@ p {
  * is therefore the only animated part of the page.
  */
 
+/*
+ * The system diagrams are drawn on a drafting grid, as they would be on the
+ * engineer's sheet: 24px squares, faint enough to read through.
+ */
 .loop {
   margin: var(--space-lg) 0 0;
-  padding: var(--space-lg) 0;
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--plate);
+  background-image:
+    linear-gradient(var(--ink-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius-tile);
 }
+
+
 
 .loop svg {
   width: 100%;
@@ -361,7 +413,7 @@ p {
 }
 
 .loop-node {
-  fill: var(--paper-raised);
+  fill: var(--plate);
   stroke: var(--ink-line-strong);
   stroke-width: 1;
 }
@@ -383,11 +435,17 @@ p {
    sub-labels need a real-world legible size; the desktop SVG scales up and
    keeps the smaller unit. */
 svg.loop-mobile .loop-sub {
-  font-size: 11px;
+  font-size: 13.5px;
 }
 
 svg.loop-mobile .loop-label {
-  font-size: 12.5px;
+  font-size: 14px;
+}
+
+/* The portrait drawing renders at about 0.9 of its viewBox, so these units
+   land at 12px or more on a 375px phone. */
+svg.loop-mobile .loop-return-label {
+  font-size: 13.5px;
 }
 
 .loop-edge {
@@ -409,7 +467,8 @@ svg.loop-mobile .loop-label {
   font-size: 10px;
   font-weight: 600;
   fill: var(--coral-deep);
-  letter-spacing: 0.05em;
+  font-size: 11px;
+  letter-spacing: 0;
 }
 
 @keyframes loop-flow {
@@ -433,93 +492,118 @@ svg.loop-mobile .loop-label {
   }
 }
 
-/* ---------- 8. Cards ---------- */
+/* ---------- 8. Cards: the fault log ---------- */
 /*
- * The homepage separates its cards with hairline left borders and lets serif
- * headings carry the weight: columns on paper, not boxes on a screen. Boxed
- * cards with filled backgrounds were the single loudest tell that these pages
- * came from a different site.
- */
-
-/*
- * Card grids declare their count. Auto-fit wrapped a four-card set as three
- * plus a stranded one at laptop widths; explicit counts keep the arrangement
- * symmetric at every size: four across, then two by two, then a column.
+ * Problem sets are set as a log, the form an operations team already keeps:
+ * a column head naming the page's own unit (a leak, a fault, a gap), one
+ * ruled line per entry, the entry on the left and what it looks like on the
+ * floor on the right. The first entry is the one that costs most and is set
+ * larger. No tiles, no equal cells.
  */
 .cards {
   display: grid;
-  gap: var(--space-md);
+  grid-template-columns: minmax(13rem, 2fr) 3fr;
   margin-top: var(--space-lg);
+  border-top: 2px solid var(--ink);
+  max-width: 62rem;
 }
 
-.cards-3 {
-  grid-template-columns: repeat(3, 1fr);
+.log-head {
+  display: contents;
 }
 
-.cards-4 {
-  grid-template-columns: repeat(4, 1fr);
+.log-head span:first-child,
+.card > h3 {
+  padding-right: var(--space-lg);
 }
 
-@media (max-width: 1100px) {
-  .cards-4 {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.log-head span {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-faint);
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--ink-line-strong);
 }
 
-@media (max-width: 720px) {
-  .cards-3,
-  .cards-4 {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* A card is a lighter tile on the cream, with no outline: the homepage's own
-   tile recipe, so the two worlds stay identical. */
 .card {
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: var(--radius-tile);
-  padding: var(--space-lg);
+  display: contents;
+}
+
+.card > * {
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--ink-line);
+  margin: 0;
 }
 
 .card h3 {
+  padding-right: var(--space-lg);
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: var(--text-xl);
-  line-height: 1.15;
-  margin-bottom: var(--space-sm);
-  max-width: 16ch;
-}
-
-/* Two reserved heading lines keep every card body in a row starting level,
-   whether its heading wraps or not. Single-column layouts skip this: with
-   nothing beside a card the reservation only leaves a hole. */
-@media (min-width: 721px) {
-  /* The heading track is sized by the tallest heading in the row, so bodies
-     start together however many lines a title takes. A reserved two lines
-     could not survive a four-line one. */
-  .cards-3,
-  .cards-4 {
-    grid-template-rows: auto 1fr;
-  }
-
-  .cards-3 .card,
-  .cards-4 .card {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 2;
-    align-content: start;
-  }
-
-  .cards-3 .card h3,
-  .cards-4 .card h3 {
-    min-height: 0;
-  }
+  font-weight: 650;
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .card p {
   font-size: var(--text-sm);
   color: var(--ink-sec);
-  margin-bottom: 0;
+  max-width: 52ch;
+}
+
+/* A card that holds more than a heading and one line stacks its extras in
+   the right-hand column. */
+.card > :nth-child(n + 3) {
+  grid-column: 2;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.card > :nth-child(2):not(:last-child) {
+  border-bottom: 0;
+}
+
+/* The costliest entry leads, larger. */
+.cards > .card:first-of-type h3 {
+  font-size: var(--text-xl);
+  padding-block: 1.4rem;
+}
+
+.cards > .card:first-of-type p {
+  font-size: var(--text-base);
+  color: var(--ink);
+  padding-block: 1.4rem;
+}
+
+@media (max-width: 720px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .log-head span:last-child {
+    display: none;
+  }
+
+  .card > * {
+    grid-column: 1;
+  }
+
+  .card h3 {
+    border-bottom: 0;
+    padding-bottom: 0.3rem;
+  }
+
+  .cards > .card:first-of-type h3 {
+    padding-bottom: 0.3rem;
+  }
+
+  .card p {
+    padding-top: 0;
+  }
+
+  .cards > .card:first-of-type p {
+    padding-top: 0;
+  }
 }
 
 /*
@@ -564,9 +648,8 @@ td {
 thead th {
   font-weight: 600;
   color: var(--ink-faint);
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  letter-spacing: 0;
 }
 
 tbody th {
@@ -616,8 +699,8 @@ tbody th {
 
 /* Inputs draw their borders and focus rings from the copper ramp, so the form
    reads as one set of controls in the same family as the buttons beside it. */
-/* Filled fields, no resting outline: the border is reserved for focus, when
-   it carries information. */
+/* Every field shows its edge at rest: the border clears 3:1 against the
+   paper, so the boundary is visible without hover or focus. */
 .field input,
 .field select,
 .field textarea {
@@ -625,8 +708,8 @@ tbody th {
   font: inherit;
   font-size: var(--text-base);
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid transparent;
+  background: #fffdf9;
+  border: 1px solid var(--ink-faint);
   border-radius: 8px;
   padding: 0.7rem 0.85rem;
   transition: border-color var(--ease) 180ms, box-shadow var(--ease) 180ms;
@@ -635,7 +718,7 @@ tbody th {
 .field input:hover,
 .field select:hover,
 .field textarea:hover {
-  border-color: var(--copper-200);
+  border-color: var(--ink-sec);
 }
 
 .field input:focus,
@@ -660,7 +743,8 @@ tbody th {
 /* ---------- 11. Dark band and CTA ---------- */
 
 .band {
-  background: var(--bg);
+  /* The same black as the footer beneath it, so the two read as one ground. */
+  background: var(--bg-deep);
   color: var(--cream);
   padding-block: clamp(2.6rem, 6vw, var(--space-2xl));
 }
@@ -702,7 +786,7 @@ tbody th {
 }
 
 .button::after {
-  content: "→";
+  content: none;
   font-weight: 400;
   transition: transform var(--ease) 180ms;
 }
@@ -753,6 +837,22 @@ tbody th {
   outline-color: var(--coral-deep);
 }
 
+/* Secondary action: an outlined pill in the current ink, so the one filled
+   pill on any screen is always "Book a free 60-minute call". */
+.button.button-quiet {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.button.button-quiet:hover {
+  background: var(--coral-soft);
+}
+
+.band .button.button-quiet:hover {
+  background: rgba(236, 240, 238, 0.12);
+}
+
 /* ---------- 12. Footer ---------- */
 
 .page-footer {
@@ -764,7 +864,7 @@ tbody th {
 
 .footer-legal {
   padding-top: var(--space-md);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
@@ -799,6 +899,8 @@ tbody th {
 
 .sr-only {
   position: absolute;
+  /* Hidden text keeps the body size so it never adds a stray size to the scale. */
+  font-size: 1rem;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -819,8 +921,8 @@ tbody th {
 /* The escalation node is drawn dashed: it is the path that exists because the
    system declined to guess, not part of the happy path. */
 .loop-node-review {
-  fill: none;
-  stroke: var(--coral-bdr);
+  fill: var(--gate-soft);
+  stroke: var(--gate);
   stroke-width: 1;
   stroke-dasharray: 4 4;
 }
@@ -880,9 +982,12 @@ tbody th {
   color: var(--coral);
 }
 
-/* The footer wordmark is a quiet link, not an emphasised one. */
+/* The footer wordmark is a quiet link, not an emphasised one. Links get a
+   tap-sized box on touch screens. */
 .footer-legal a {
   color: inherit;
+  display: inline-block;
+  padding-block: 0.8rem;
 }
 
 /*
@@ -917,6 +1022,7 @@ tbody th {
  * reveal-pending only when it runs and motion is allowed, so without
  * JavaScript everything is simply visible.
  */
+/* Retired: js/pages.js no longer adds these classes. */
 .reveal-pending {
   opacity: 0;
   transform: translateY(22px);
@@ -931,17 +1037,14 @@ tbody th {
 }
 
 /* Siblings arrive as a cascade, not a block. */
-.cards .card:nth-child(2),
 .page-hero [data-reveal]:nth-child(2) {
   transition-delay: 90ms;
 }
 
-.cards .card:nth-child(3),
 .page-hero [data-reveal]:nth-child(3) {
   transition-delay: 180ms;
 }
 
-.cards .card:nth-child(4),
 .page-hero [data-reveal]:nth-child(4) {
   transition-delay: 270ms;
 }
@@ -962,7 +1065,7 @@ tbody th {
   margin-top: var(--space-lg);
   padding: var(--space-md);
   border-radius: var(--radius-tile);
-  background: var(--copper-100);
+  background: var(--gate-soft);
 }
 
 .form-outcome p {
@@ -990,10 +1093,10 @@ tbody th {
  */
 .table-scroll {
   background:
-    linear-gradient(to right, var(--paper-bright) 30%, rgba(248, 243, 235, 0)),
-    linear-gradient(to left, var(--paper-bright) 30%, rgba(248, 243, 235, 0)) 100% 0,
-    radial-gradient(farthest-side at 0 50%, rgba(34, 26, 19, 0.16), transparent),
-    radial-gradient(farthest-side at 100% 50%, rgba(34, 26, 19, 0.16), transparent) 100% 0;
+    linear-gradient(to right, var(--paper-bright) 30%, rgba(246, 247, 245, 0)),
+    linear-gradient(to left, var(--paper-bright) 30%, rgba(246, 247, 245, 0)) 100% 0,
+    radial-gradient(farthest-side at 0 50%, rgba(20, 24, 27, 0.16), transparent),
+    radial-gradient(farthest-side at 100% 50%, rgba(20, 24, 27, 0.16), transparent) 100% 0;
   background-repeat: no-repeat;
   background-size:
     40px 100%,
@@ -1034,9 +1137,8 @@ tbody th {
   }
 
   .product-rail-label {
-    font-size: var(--text-xs);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+    letter-spacing: 0;
     color: var(--ink-faint);
     margin-bottom: 0.2rem;
   }
@@ -1107,19 +1209,6 @@ tbody th {
 @media (prefers-reduced-motion: reduce) {
   .to-top {
     transition: none;
-  }
-}
-
-/* On a phone the card owns the full width: the desktop heading measure would
-   strangle titles into three-word lines, and the desktop bottom padding turns
-   every tile bottom-heavy. */
-@media (max-width: 720px) {
-  .card {
-    padding: 1.35rem 1.25rem 1.5rem;
-  }
-
-  .card h3 {
-    max-width: none;
   }
 }
 
@@ -1205,7 +1294,7 @@ tbody th {
   justify-content: flex-start;
   gap: var(--space-lg);
   padding: calc(var(--header-h) + 1.25rem) var(--gutter) var(--space-lg);
-  background: rgba(240, 231, 218, 0.94);
+  background: rgba(246, 247, 245, 0.96);
   -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   opacity: 0;
@@ -1331,6 +1420,7 @@ tbody th {
 
   .loop {
     overflow: visible;
+    padding-inline: 12px;
   }
 
   .loop svg {
@@ -1346,9 +1436,8 @@ tbody th {
 
 .mobile-menu-label {
   display: block;
-  font-size: var(--text-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  letter-spacing: 0;
   color: var(--ink-faint);
   margin-bottom: 0.6rem;
 }
@@ -1384,7 +1473,7 @@ tbody th {
 .talk-photo img {
   width: 100%;
   height: auto;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-photo);
   display: block;
 }
 
@@ -1396,30 +1485,26 @@ tbody th {
 
 .agenda {
   margin: var(--space-lg) 0 0;
-  background: var(--paper-bright);
-  border: 1px solid var(--ink-line-strong);
-  border-radius: var(--radius-tile);
-  padding: calc(var(--space-lg) * 0.9) var(--space-lg);
+  max-width: 68ch;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--ink-line-strong);
 }
 
 .agenda-label {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--copper-600);
   margin: 0 0 var(--space-md);
 }
 
 .agenda-list {
   list-style: none;
-  counter-reset: agenda;
   margin: 0;
   padding: 0;
 }
 
 .agenda-list li {
-  counter-increment: agenda;
   display: flex;
   align-items: baseline;
   gap: var(--space-md);
@@ -1433,14 +1518,6 @@ tbody th {
   padding-bottom: 0;
 }
 
-.agenda-list li::before {
-  content: "0" counter(agenda);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--copper-500);
-  flex: 0 0 auto;
-}
 
 /* Required markers match the heading's count of three. */
 .field .req {
@@ -1472,10 +1549,9 @@ tbody th {
 
 .enquiry-block h3 {
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--copper-600);
   margin: 0 0 var(--space-xs);
 }
@@ -1585,10 +1661,9 @@ tbody th {
 
 .event-label {
   font-family: var(--font-ui);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--copper-600);
   margin: 0 0 var(--space-sm);
 }
@@ -1635,3 +1710,2418 @@ tbody th {
 #engineers {
   scroll-margin-top: var(--header-h);
 }
+
+/* ---------- Delivered outing ---------- */
+/*
+ * Once a date has passed, the notice becomes evidence. The photographs carry
+ * it: one wide shot of the room, the handover beside it, and two closer
+ * frames underneath, laid out like a picture page in a newspaper. The text
+ * sits in the last cell so the eye ends on the words, not the margin.
+ */
+.outing {
+  margin: 0;
+}
+
+.outing-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.5rem, 0.3rem + 0.6vw, 0.9rem);
+}
+
+.outing-shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-photo);
+  background: var(--paper-bright);
+}
+
+.outing-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.outing-shot:hover img {
+  transform: scale(1.03);
+}
+
+.outing-shot-room {
+  grid-column: 1 / 5;
+  aspect-ratio: 4 / 3;
+}
+
+.outing-shot-cert {
+  grid-column: 5 / 7;
+}
+
+.outing-shot-cert {
+  position: relative;
+}
+
+/* Out of flow, so the portrait takes the room shot's height instead of
+   pushing the row taller with its own. */
+.outing-shot-cert img {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 40%;
+}
+
+.outing-shot-speaker {
+  grid-column: 1 / 4;
+  aspect-ratio: 16 / 10;
+}
+
+.outing-shot-speaker img {
+  object-position: 25% 50%;
+}
+
+.outing-shot-audience {
+  grid-column: 4 / 7;
+  aspect-ratio: 16 / 10;
+}
+
+.outing-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--ink-line-strong);
+  max-width: 68ch;
+}
+
+.outing-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-sm);
+  max-width: 22ch;
+}
+
+.outing-title em {
+  font-weight: 400;
+  color: var(--copper-600);
+}
+
+.outing-when {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 var(--space-md);
+}
+
+/* The full title from the certificate, under the short one from the slide. */
+.outing-subtitle {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--copper-700);
+  margin: 0 0 var(--space-sm);
+  max-width: 34ch;
+}
+
+/* The words come first in the markup, so on a phone the reader learns what
+   the event was, then sees the certificate, then the photographs. On a wide
+   screen the photographs take the left-hand column again. */
+.outing-body {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.outing-gallery {
+  margin-top: var(--space-xl);
+}
+
+.outing-detail {
+  margin-top: var(--space-xl);
+  max-width: 68ch;
+}
+
+@media (min-width: 1000px) {
+  .outing {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .outing-gallery {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .outing-body {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* On a phone, two photographs are enough: the room and the handover. */
+@media (max-width: 600px) {
+  .outing-shot-extra {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .outing-shot-room,
+  .outing-shot-cert {
+    grid-column: 1 / -1;
+  }
+
+  .outing-shot-cert {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outing-shot img,
+  .outing-shot:hover img {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- Credentials ---------- */
+/*
+ * The Malaysia Digital status-company lockup (MDEC artwork, 717x447, used
+ * unaltered), so it always sits on a white plate at a fixed height and is
+ * never recoloured, cropped or shadowed.
+ */
+.md-plate {
+  display: inline-grid;
+  place-items: center;
+  background: var(--plate);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 4px 7px;
+  line-height: 0;
+  flex: none;
+}
+
+.md-plate img {
+  display: block;
+  height: 60px;
+  width: auto;
+}
+
+.md-plate-lg img {
+  height: 64px;
+}
+
+.footer-md {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cream-dim);
+  text-decoration: none;
+}
+
+.footer-legal a.footer-md {
+  /* Outranks .footer-legal a {display:inline-block}, so the caption keeps its
+     clear space beside the plate and shares its centre line. */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  color: var(--cream-dim);
+}
+
+.footer-md:hover span:not(.md-plate) {
+  text-decoration: underline;
+}
+
+.footer-legal {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* The legal line and the MD mark sit together on the left; the links keep
+   the right-hand end. */
+.footer-legal .footer-md + a {
+  margin-left: auto;
+}
+
+/* Beside the delivered record the certificate is a smaller sheet, so the
+   text column stays about as tall as the photographs. */
+.outing-body .cert-figure {
+  max-width: 200px;
+}
+
+/* The certificate caption runs under the sheet at the column's width, so it
+   never wraps into a narrow stack inside the card. */
+.cert-caption {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-sec);
+  line-height: 1.45;
+  margin: 0.6rem 0 0;
+  max-width: 48ch;
+}
+
+.cert-caption a {
+  color: var(--copper-700);
+}
+
+.footer-legal a:focus-visible,
+.contact-md:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.contact-md {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+  text-decoration: none;
+}
+
+.contact-md:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.contact-md:focus-visible {
+  outline-color: var(--copper-600);
+}
+
+/*
+ * A certificate, laid on the page like a document on a desk: a white sheet,
+ * a hairline edge and a soft shadow beneath. It is evidence, so it stays
+ * small and square to the page.
+ */
+.cert-figure {
+  margin: var(--space-lg) 0 0;
+  max-width: 200px;
+  background: var(--plate);
+  padding: 10px;
+  border: 1px solid var(--ink-line);
+  border-radius: 2px;
+  box-shadow: 0 18px 40px -24px rgba(83, 54, 37, 0.35);
+}
+
+.cert-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cert-figure > a {
+  display: block;
+}
+
+.cert-figure a:focus-visible {
+  outline: 2px solid var(--copper-600);
+  outline-offset: 3px;
+}
+
+.cert-figure figcaption {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-sec);
+  margin-top: 0.6rem;
+  line-height: 1.45;
+}
+
+.cert-figure figcaption a {
+  color: var(--copper-700);
+}
+
+/* The byline under the talks hero: who gives the sessions, in one line. */
+.hero-byline {
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-style: italic;
+  color: var(--ink-sec);
+  max-width: 60ch;
+}
+
+.hero-byline a {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--copper-700);
+  white-space: nowrap;
+}
+
+#iem,
+#everyday {
+  scroll-margin-top: var(--header-h);
+}
+
+@media (max-width: 620px) {
+  .cert-figure {
+    max-width: 160px;
+  }
+}
+
+/* ---------- Video facade ---------- */
+/*
+ * Only a poster and a link ship with the page. js/pages.js swaps in the
+ * privacy-enhanced YouTube player on click, so nothing from YouTube runs
+ * until a visitor asks for it.
+ */
+.section-tight {
+  padding-block: 0 clamp(1.5rem, 4vw, var(--space-xl));
+}
+
+/* The film spans the full content width, the same measure as the grid. */
+.video {
+  margin: 0;
+  max-width: none;
+}
+
+.video-facade,
+.video-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background: var(--bg);
+  border: 0;
+}
+
+.video-facade img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-bright);
+  transition: background var(--ease) 180ms, transform var(--ease) 180ms;
+}
+
+.video-play svg {
+  margin-left: 4px;
+}
+
+.video-facade:hover .video-play {
+  background: var(--maroon);
+  transform: scale(1.05);
+}
+
+.video-facade:focus-visible {
+  outline: 3px solid var(--coral-deep);
+  outline-offset: 4px;
+}
+
+.video figcaption {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+  margin-top: var(--space-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-play {
+    transition: none;
+  }
+  .video-facade:hover .video-play {
+    transform: none;
+  }
+}
+
+/* ---------- Proof: challenge, intervention, what was shown ---------- */
+.proof {
+  margin: 0;
+  max-width: 62rem;
+  border-top: 1px solid var(--ink-line-strong);
+}
+
+.proof-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: var(--space-lg);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.proof dt {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  padding-top: 0.2rem;
+}
+
+.proof dd {
+  margin: 0;
+  max-width: 62ch;
+}
+
+@media (max-width: 720px) {
+  .proof-row {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+}
+
+/* A link inside the dark band's body copy. */
+.band-link {
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-color: var(--coral-bdr);
+  text-underline-offset: 3px;
+}
+
+.band-link:hover {
+  text-decoration-color: var(--coral);
+}
+
+/* ---------- Pricing ---------- */
+/*
+ * The engagement is one sequence, so it is set as one: a numbered list with
+ * a hairline between steps, the price set large on the right. No cards.
+ */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 68rem;
+  border-top: 1px solid var(--ink-line-strong);
+  counter-reset: step;
+}
+
+.step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 3rem minmax(10rem, 16rem) 1fr;
+  gap: var(--space-md) var(--space-lg);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.step::before {
+  content: counter(step, decimal-leading-zero);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--copper-600);
+  padding-top: 0.55rem;
+}
+
+.step-name {
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  margin: 0 0 0.4rem;
+}
+
+.step-time {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+  margin: 0;
+}
+
+.step-price {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm);
+}
+
+.step-price small {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--ink-sec);
+  margin-top: 0.3rem;
+}
+
+.step-body p {
+  max-width: 62ch;
+}
+
+.step-body p:last-child {
+  margin-bottom: 0;
+}
+
+.step-option + .step-option {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--ink-line);
+}
+
+.step-option h4 {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+.milestones {
+  list-style: none;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  max-width: 40rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+}
+
+.milestones li {
+  border-top: 2px solid var(--copper-400);
+  padding-top: 0.45rem;
+  line-height: 1.35;
+}
+
+.milestones strong {
+  display: block;
+  font-size: var(--text-lg);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .step {
+    grid-template-columns: 2.2rem 1fr;
+  }
+  .step-body {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.price-list {
+  margin: 0;
+  border-top: 1px solid var(--ink-line-strong);
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.price-row dt {
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+
+.price-row dd {
+  margin: 0;
+}
+
+.price-row .price-detail {
+  grid-column: 1;
+  color: var(--ink-sec);
+  font-size: var(--text-base);
+}
+
+.price-row .price-amount {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  padding-top: 0.3rem;
+}
+
+.price-notes {
+  margin-top: var(--space-lg);
+  color: var(--ink-sec);
+}
+
+.price-notes p {
+  margin-bottom: var(--space-sm);
+}
+
+.talks-pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.talks-pricing-photo {
+  margin: 0;
+}
+
+.talks-pricing-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-photo);
+}
+
+.talks-pricing-photo figcaption {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+  margin-top: var(--space-xs);
+}
+
+@media (max-width: 860px) {
+  .talks-pricing {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 520px) {
+  .price-row {
+    grid-template-columns: 1fr;
+  }
+  .price-row .price-amount {
+    grid-column: 1;
+    grid-row: auto;
+    padding-top: 0;
+  }
+}
+
+/* A short pointer to prices, under a call to action. */
+.hero-note {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+  margin-top: var(--space-md);
+}
+
+.hero-note a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--coral-bdr);
+}
+
+/* ---------- Sector artefacts ---------- */
+/*
+ * Each sector page leads with the thing its system actually produces: a read
+ * document, a vibration trace, an estate map, a waste ledger, a cold-chain
+ * trace, a planogram. The artefact is the hero's picture, so each page looks
+ * like its own trade rather than like its neighbours.
+ */
+.hero-split .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: var(--space-xl) var(--space-2xl);
+  align-items: center;
+}
+
+.hero-split h1 {
+  font-size: var(--text-3xl);
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+@media (max-width: 960px) {
+  .hero-split .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.artefact {
+  margin: 0;
+  font-family: var(--font-ui);
+  background: #fffdf9;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--radius-photo);
+  padding: var(--space-lg);
+  box-shadow: 0 1px 0 rgba(20, 24, 27, 0.04);
+}
+
+.artefact svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-ui);
+}
+
+.artefact figcaption {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--ink-line);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-sec);
+}
+
+.artefact-gate {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Documents: a schematic sheet, text as bars, with the system's notes. */
+.artefact-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md) var(--space-lg);
+}
+
+.artefact-doc figcaption {
+  grid-column: 1 / -1;
+}
+
+.doc-sheet {
+  background: #fff;
+  border: 1px solid var(--ink-line-strong);
+  padding: 1rem;
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.doc-title {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doc-stamp {
+  font-weight: 600;
+  color: var(--coral-deep);
+  border: 1px solid var(--coral-deep);
+  border-radius: 2px;
+  padding: 0 0.35rem;
+}
+
+.doc-row,
+.doc-sec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: 2px;
+}
+
+.doc-sec {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.doc-key {
+  font-size: 0.78rem;
+  line-height: 1.2;
+  color: var(--ink-sec);
+  flex: 0 0 100%;
+}
+
+.doc-lines {
+  display: grid;
+  gap: 0.2rem;
+  border-block: 1px solid var(--ink-line);
+  padding-block: 0.3rem;
+}
+
+.ab {
+  display: block;
+  height: 0.5rem;
+  width: var(--w);
+  border-radius: 1px;
+  background: rgba(20, 24, 27, 0.28);
+}
+
+.doc-row.is-read {
+  background: rgba(20, 24, 27, 0.04);
+}
+
+.doc-row.is-flag {
+  background: var(--gate-soft);
+  outline: 1px solid var(--gate);
+}
+
+.doc-scrawl {
+  display: block;
+  width: 40%;
+  height: 0.9rem;
+  border-bottom: 1.5px solid rgba(20, 24, 27, 0.5);
+  border-radius: 0 0 40% 10%;
+}
+
+.doc-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: note;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--ink-sec);
+}
+
+.doc-notes li {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--ink-line-strong);
+}
+
+.doc-notes li.is-flag {
+  border-left-color: var(--copper-600);
+}
+
+.doc-notes strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .artefact {
+    padding: var(--space-md);
+  }
+
+  .artefact-doc {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Traces: a normal band, the line, and the moment the system acts. */
+.tr-band {
+  fill: rgba(20, 24, 27, 0.06);
+}
+
+.tr-band-l,
+.tr-axis-l {
+  font-size: 11px;
+  fill: var(--ink-sec);
+}
+
+.tr-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.tr-mark {
+  fill: var(--coral-deep);
+}
+
+.tr-lead {
+  fill: none;
+  stroke: var(--coral-deep);
+  stroke-width: 1;
+}
+
+.tr-note {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.tr-note-sub {
+  font-size: 11px;
+  fill: var(--ink-sec);
+}
+
+.tr-axis {
+  stroke: var(--ink-line-strong);
+}
+
+.tr-drops line {
+  stroke: var(--ink-line);
+  stroke-dasharray: 3 3;
+}
+
+/* Estate map. */
+.mp-block {
+  fill: #eef0e2;
+  stroke: #fffdf9;
+  stroke-width: 3;
+}
+
+.mp-block.is-flag {
+  fill: #f3e0cf;
+}
+
+.mp-block.is-water {
+  fill: #e6ece9;
+}
+
+.mp-road {
+  fill: none;
+  stroke: #fffdf9;
+  stroke-width: 6;
+}
+
+.mp-crowns circle {
+  fill: #7d8f5f;
+  fill-opacity: 0.55;
+  stroke: #56663f;
+  stroke-width: 0.8;
+}
+
+.mp-tag rect {
+  fill: var(--ink);
+}
+
+.mp-tag text {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #fffdf9;
+  text-anchor: middle;
+}
+
+/* Planogram. */
+.pl-bay {
+  fill: none;
+  stroke: var(--ink-line-strong);
+}
+
+.pl-shelf {
+  stroke: var(--ink-sec);
+  stroke-width: 2;
+}
+
+.pl-item {
+  fill: rgba(20, 24, 27, 0.18);
+}
+
+.pl-gap {
+  fill: none;
+  stroke: var(--coral-deep);
+  stroke-dasharray: 3 2;
+}
+
+.pl-hit {
+  fill: none;
+  stroke: var(--coral-deep);
+  stroke-width: 1.5;
+}
+
+/* Ledger. */
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.ledger caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--ink);
+  padding-bottom: 0.6rem;
+}
+
+.ledger th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-sec);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 0.35rem 0.5rem 0.35rem 0;
+}
+
+.ledger td {
+  padding: 0.5rem 0.5rem 0.5rem 0;
+  border-bottom: 1px solid var(--ink-line);
+  vertical-align: top;
+}
+
+.ledger tr.is-flag td {
+  background: var(--gate-soft);
+  color: var(--ink);
+  font-weight: 600;
+  padding-left: 0.4rem;
+}
+
+@media (max-width: 520px) {
+  .ledger th:last-child,
+  .ledger td:last-child:not([colspan]) {
+    display: none;
+  }
+}
+
+.ledger {
+  table-layout: fixed;
+  min-width: 0;
+}
+
+.ledger th:nth-child(1) { width: 15%; }
+.ledger th:nth-child(2) { width: 27%; }
+.ledger th:nth-child(4) { width: 20%; }
+
+.ledger td,
+.ledger th {
+  overflow-wrap: anywhere;
+}
+
+/* Real photographs as hero pictures (talks, contact). */
+.hero-photo {
+  margin: 0;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-photo);
+}
+
+.hero-photo-portrait {
+  max-width: 24rem;
+  justify-self: end;
+}
+
+.hero-photo figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+}
+
+@media (max-width: 960px) {
+  .hero-photo-portrait {
+    justify-self: start;
+    max-width: 16rem;
+  }
+}
+
+/* Pricing timeline. */
+.pt-rail {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.pt-step circle {
+  fill: var(--ink);
+}
+
+.pt-name {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.pt-time {
+  font-size: 12px;
+  fill: var(--ink-sec);
+  text-anchor: middle;
+}
+
+.pt-stops path {
+  stroke: var(--coral-deep);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.pt-stop-l {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--coral-deep);
+  text-anchor: middle;
+}
+
+@media (max-width: 520px) {
+  .ledger th:first-child,
+  .ledger td:first-child {
+    display: none;
+  }
+
+  .ledger th:nth-child(2) {
+    width: 40%;
+  }
+
+  /* On a phone the drawing shrinks its labels below 12px, and the step list
+     straight beneath says the same thing in readable type. */
+  .artefact-timeline {
+    display: none;
+  }
+}
+
+/* Reading measure. The grotesque sets more characters per em than the
+   serif did, so measures are fixed in rem: about 60 to 72 characters. */
+.step-body p,
+.proof dd,
+.section-lede,
+.page-hero .lede,
+.note,
+.band p {
+  max-width: 36rem;
+}
+
+/* ---------- 404: suggestion links ---------- */
+/* Full-width rows on a phone, each a 48px tap target. */
+.lost-links {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  border-top: 1px solid var(--ink-line);
+}
+
+.lost-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: var(--text-base);
+}
+
+@media (max-width: 720px) {
+  .lost-links {
+    flex-direction: column;
+  }
+
+  .lost-links li {
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .lost-links a {
+    display: flex;
+    width: 100%;
+  }
+}
+
+/* Our own poster: the video's YouTube thumbnail carries a hype headline that
+   doesn't match the site's voice, so the facade is set in the site's type. */
+.video-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background:
+    radial-gradient(120% 90% at 85% 20%, rgba(255, 255, 255, 0.08), transparent 60%),
+    #111518;
+  color: #f2f3f1;
+  text-align: left;
+}
+.video-poster-kicker {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  opacity: 0.7;
+}
+.video-poster-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 4vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.video-poster-sub {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  opacity: 0.8;
+  max-width: 36ch;
+}
+.video-poster ~ .video-play {
+  left: auto;
+  top: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+  margin: 0;
+  background: #f2f3f1;
+  color: #111518;
+}
+@media (max-width: 620px) {
+  .video-poster ~ .video-play {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* ---------- Footer (shared markup on every page) ----------
+   Two rows: the credential and the links on one line, the legal line beneath
+   a hairline. Everything aligns to the container edges. */
+.qx-footer {
+  display: grid;
+  gap: var(--space-md);
+}
+.qx-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-lg);
+}
+.qx-footer-md {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.qx-footer-md:hover .qx-footer-md-text { text-decoration: underline; text-underline-offset: 0.2em; }
+.qx-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.6rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+.qx-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  color: var(--cream-dim);
+  text-decoration: none;
+}
+.qx-footer-links a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 0.2em; }
+.qx-footer-legal {
+  margin: 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  max-width: none;
+}
+.qx-footer a:focus-visible { outline: 2px solid var(--coral-bright); outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 620px) {
+  .qx-footer-top { flex-direction: column; align-items: flex-start; }
+}
+
+/* No floating gadgets. */
+.to-top { display: none !important; }
+
+/* ---------- Hero scene ---------- */
+/*
+ * A small clay diorama in the hero, drawn by js/scenes/. The still image is
+ * always in the markup: it is the poster while three.js loads, and the whole
+ * picture for reduced motion or a browser without WebGL. The live canvas is
+ * transparent and fades in over it once its first frame is drawn, so the set
+ * stands on the page's own paper like the homepage diorama does.
+ */
+.hero-scene {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+.hero-scene img,
+.hero-scene canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-scene img {
+  object-fit: contain;
+  transition: opacity 0.9s ease 0.25s;
+}
+
+.hero-scene canvas {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.hero-scene.is-live canvas {
+  opacity: 1;
+}
+
+.hero-scene.is-live img {
+  opacity: 0;
+}
+
+@media (min-width: 961px) {
+  /* Let the set run slightly wider than its column, towards the page edge. */
+  .hero-split .hero-scene {
+    --bleed: min(8vw, 7.5rem);
+    width: calc(100% + var(--bleed));
+    margin-right: calc(-1 * var(--bleed));
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-split .hero-scene {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  /* On a phone the set runs edge to edge and tucks into the hero's spacing,
+     since the transparent canvas carries its own margin of paper. */
+  .hero-split .hero-scene {
+    width: 100vw;
+    max-width: none;
+    margin: calc(-1 * var(--space-md)) calc(50% - 50vw) calc(-1 * var(--space-lg));
+  }
+}
+
+/* The planogram card, moved out of the hero to sit with the decision note. */
+.gate-artefact {
+  margin-top: var(--space-lg);
+  max-width: 34rem;
+}
+
+/* Sub-page headlines speak at the homepage's calmer weight. */
+.page-hero h1 { font-weight: 500; }
+
+/* The sub-page menu matches the homepage: serif, spaced capitals. */
+.page-header .page-nav a { font-family: var(--font-body); }
+
+.page-hero h1 em { font-style: italic; color: var(--coral-deep); }
+
+/* ---------- Pricing columns ----------
+   Open typographic columns on the paper: the plan in the serif, the price set
+   large, one hairline, a sentence or two. No panels. */
+.plan-group-title {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--coral-deep);
+  margin: 0 0 var(--space-lg);
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl) clamp(1.5rem, 3vw, 3rem);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.plan-grid-2 .plan { grid-column: span 2; }
+.plan-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+.plan-price {
+  font-family: var(--font-display);
+  font-size: min(var(--text-2xl), 2.7vw);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0.7rem 0 0;
+}
+.plan-amount { display: block; white-space: nowrap; }
+/* "From" sits on its own small line above every price, so all the amounts
+   share one baseline; rows with no "From" keep an empty line of the same
+   height. */
+.plan-from {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: var(--ink-faint);
+  margin-bottom: 0.25rem;
+}
+.plan-meta {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink-faint);
+  margin: 0.55rem 0 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--ink-line-strong);
+}
+.plan-body {
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--ink-sec);
+  margin: 0.9rem 0 0;
+  max-width: 46ch;
+}
+.plan-footnote {
+  margin-top: var(--space-xl);
+  max-width: 72ch;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-sec);
+}
+.plan-footnote sup,
+.plan-mark {
+  color: var(--coral-deep);
+  font-weight: 600;
+}
+#evaluation, #talks, #run { scroll-margin-top: calc(var(--header-h) + 1rem); }
+@media (max-width: 1000px) {
+  .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan-grid-2 .plan { grid-column: span 1; }
+  .plan-price { font-size: var(--text-2xl); }
+}
+@media (max-width: 560px) {
+  .plan-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
+}
+#evaluation.section, #talks.section { padding-top: var(--space-xl); }
+#steps.section { padding-bottom: var(--space-lg); }
+
+/* ---------- Talks ---------- */
+.talks-hero-photo { margin: 0; }
+.talks-hero-photo img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 12px;
+}
+.talk-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+}
+.talk-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.talk-card-media { overflow: hidden; border-radius: 12px; aspect-ratio: 16 / 10; margin-bottom: 0.6rem; }
+.talk-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.talk-card-for { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--coral-deep); margin: 0; }
+.talk-card-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 500; line-height: 1.1; margin: 0; }
+.talk-card-body { font-family: var(--font-body); font-size: var(--text-base); line-height: 1.6; color: var(--ink-sec); margin: 0.3rem 0 0; max-width: 52ch; }
+.talk-card-delivered { font-family: var(--font-ui); font-size: var(--text-sm); color: var(--ink-faint); margin: 0.4rem 0 0; max-width: 52ch; }
+@media (max-width: 760px) { .talk-cards { grid-template-columns: 1fr; } }
+
+/* ---------- Diagram panels (the lab page still draws one) ---------- */
+.loop {
+  background-image: none;
+  background-color: #efe8dd;
+  border: 0;
+  border-radius: 12px;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.loop-node { fill: #fbf8f2; stroke: none; }
+.loop-node-review {
+  fill: rgba(217, 119, 87, 0.12);
+  stroke: var(--coral-deep);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.loop-edge { stroke: rgba(34, 26, 19, 0.28); }
+
+/* Artefact cards (ledgers, notes) sit as soft sheets on the paper. */
+.gate-artefact .artefact,
+.gate-artefact > figure {
+  background: #fbf8f2;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(34, 26, 19, 0.06), 0 12px 32px -18px rgba(34, 26, 19, 0.22);
+}
+
+/* ==========================================================================
+   Premium pass 2
+   ========================================================================== */
+
+/* ---------- Global type polish ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+
+/* The header runs to the content edges: logo on the left margin, the
+   contact pill on the right one. */
+@media (min-width: 721px) {
+  .page-header .container::after { content: none; }
+}
+
+/* The contact page shows its pill filled, and nothing more. */
+.page-nav .nav-cta[aria-current="page"]::after { content: none; }
+
+/* ---------- Problems: an open serif list ---------- */
+.cards:is(.cards-3, .cards-4) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 0;
+  border-top: 0;
+  max-width: none;
+  margin-top: var(--space-lg);
+}
+.cards:is(.cards-3, .cards-4) .log-head { display: none; }
+.cards:is(.cards-3, .cards-4) .card {
+  display: block;
+  padding: 1.35rem 0 1.75rem;
+  border-top: 1px solid var(--ink-line-strong);
+  background: none;
+  border-radius: 0;
+}
+.cards:is(.cards-3, .cards-4) .card > * {
+  padding: 0;
+  border: 0;
+  grid-column: auto;
+}
+.cards:is(.cards-3, .cards-4) .card h3,
+.cards:is(.cards-3, .cards-4) > .card:first-of-type h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+  padding: 0;
+  max-width: 32ch;
+}
+.cards:is(.cards-3, .cards-4) .card p,
+.cards:is(.cards-3, .cards-4) > .card:first-of-type p {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--ink-sec);
+  margin: 0;
+  padding: 0;
+  max-width: 54ch;
+}
+@media (min-width: 901px) {
+  .cards.cards-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .cards:is(.cards-3, .cards-4) { grid-template-columns: 1fr; }
+  .cards:is(.cards-3, .cards-4) .card { padding: 1.1rem 0 1.35rem; }
+}
+
+/* ---------- Sequence: three steps on a copper hairline ---------- */
+.sequence {
+  --seq-gap: clamp(1.5rem, 4vw, 4rem);
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--seq-gap);
+}
+.sequence-step {
+  position: relative;
+  padding-top: 2.4rem;
+}
+.sequence-step::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  left: 2.2rem;
+  right: calc(-1 * var(--seq-gap) + 0.4rem);
+  height: 1px;
+  background: var(--copper-400);
+  opacity: 0.8;
+}
+.sequence-step:last-child::before {
+  right: 0;
+  background: linear-gradient(to right, var(--copper-400), transparent);
+}
+.sequence-n {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2rem;
+  color: var(--coral-deep);
+}
+.sequence-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
+}
+.sequence-step p {
+  margin: 0;
+  color: var(--ink-sec);
+  max-width: 36ch;
+}
+@media (max-width: 720px) {
+  .sequence { grid-template-columns: 1fr; }
+  .sequence-step { padding: 0 0 1.9rem 2.6rem; }
+  .sequence-step::before {
+    top: 1.7rem;
+    bottom: 0.5rem;
+    left: 0.55rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .sequence-step:last-child { padding-bottom: 0; }
+  .sequence-step:last-child::before { display: none; }
+  .sequence-n { top: 0.15rem; }
+}
+
+.sequence-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--coral-deep);
+  margin: var(--space-2xl) 0 0;
+}
+.sequence-label + .sequence { margin-top: var(--space-md); }
+.sequence + .note { margin-top: var(--space-xl); }
+
+/* ---------- The note and the example, side by side ---------- */
+.gate-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-xl) clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--ink-line);
+}
+.gate-pair .note {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 36ch;
+  margin: 0;
+}
+.gate-pair .gate-lead {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 36ch;
+  margin: 0;
+}
+.gate-pair .gate-lead + .note {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--ink-sec);
+  margin-top: var(--space-md);
+}
+@media (min-width: 901px) {
+  .gate-pair:has(.artefact-slip) { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); }
+}
+.gate-pair .gate-artefact {
+  margin: 0;
+  max-width: none;
+}
+@media (max-width: 900px) {
+  .gate-pair { grid-template-columns: 1fr; }
+}
+
+/* ---------- FnB: the waste ledger as a till slip ---------- */
+.artefact-slip {
+  max-width: 30rem;
+  padding: clamp(1.4rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+}
+.slip-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  margin: 0 auto;
+}
+.slip-sub {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+  text-align: center;
+  margin: 0.35rem auto 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--ink-line-strong);
+  max-width: none;
+}
+.slip-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0 0;
+}
+.slip-lines li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 0;
+}
+.slip-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+.slip-lead {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 1.5px dotted var(--ink-line-strong);
+  transform: translateY(-0.28em);
+}
+.slip-item { white-space: nowrap; }
+.slip-where {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-sec);
+  white-space: nowrap;
+}
+.slip-why {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-faint);
+}
+.slip-lines li.is-flag {
+  margin-top: 0.5rem;
+  padding: 0.85rem 0.9rem;
+  background: var(--copper-50);
+  border-top: 1px dashed var(--copper-300);
+  border-bottom: 1px dashed var(--copper-300);
+}
+.slip-lines li.is-flag .slip-item { font-weight: 600; }
+.slip-lines li.is-flag .slip-where { color: var(--coral-deep); font-weight: 600; }
+.slip-lines li.is-flag .slip-lead { border-color: var(--copper-300); }
+.slip-lines li.is-flag .slip-why { color: var(--ink-sec); }
+
+/* ---------- Chiller: the pilot as prose ---------- */
+.proof-prose {
+  max-width: 64ch;
+  margin-top: var(--space-md);
+}
+.proof-prose p {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--ink-sec);
+  margin: 0 0 var(--space-md);
+}
+.proof-prose strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Chiller: the video poster is the plant itself ---------- */
+.video-facade { background: var(--paper); }
+.video-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: transform 1.2s var(--ease);
+}
+.video-facade:hover .video-still { transform: scale(1.02); }
+.video-label {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(0.9rem, 2.5vw, 1.6rem);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--ink);
+}
+.video-facade .video-play {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(248, 243, 235, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1.5px var(--copper-500);
+  color: var(--copper-600);
+}
+.video-facade .video-play svg { width: 22px; height: 22px; margin-left: 3px; }
+.video-facade:hover .video-play {
+  background: var(--copper-500);
+  color: var(--paper-bright);
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-still, .video-facade:hover .video-still { transition: none; transform: none; }
+}
+
+/* ---------- Talks: one warm grade, tighter crops ---------- */
+.talks-hero-photo,
+.talk-card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.talks-hero-photo::after,
+.talk-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(204, 140, 84, 0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.talks-hero-photo img,
+.talk-card-media img {
+  filter: sepia(0.28) saturate(0.85) contrast(1.05) brightness(1.06);
+}
+/* The hero file is already cropped to the speaker and the slide. */
+.talks-hero-photo img {
+  aspect-ratio: 5 / 4;
+  border-radius: 0;
+}
+@media (min-width: 761px) {
+  .talk-cards { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .talk-card:first-child .talk-card-media { aspect-ratio: 3 / 2; }
+  .talk-card:last-child .talk-card-media { aspect-ratio: 1 / 1; }
+}
+.talk-card:first-child .talk-card-media img {
+  transform: scale(1.7);
+  transform-origin: 63% 46%;
+}
+.talk-card:last-child .talk-card-media img {
+  object-position: 80% 50%;
+  transform: scale(1.15);
+  transform-origin: 72% 62%;
+}
+
+/* ---------- Contact: one set of controls ---------- */
+.field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2399562d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+.req {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--copper-500);
+  vertical-align: middle;
+}
+.field .req {
+  margin-left: 0.45rem;
+  transform: translateY(-0.12em);
+}
+.form-key {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-sec);
+  margin: 0 0 var(--space-md);
+}
+.enquiry-block h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 0.4rem;
+}
+
+/* ---------- FAQ: the homepage treatment, on paper ---------- */
+.faq-list {
+  margin-top: var(--space-lg);
+  border-top: 1px solid var(--ink-line-strong);
+  max-width: 60rem;
+}
+.faq-item { border-bottom: 1px solid var(--ink-line); }
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: 1.3rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.faq-question::-webkit-details-marker { display: none; }
+.faq-question::marker { content: ""; }
+.faq-question:hover { color: var(--coral-deep); }
+.faq-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: 50%;
+  transition: background 200ms ease, border-color 200ms ease, transform 450ms var(--ease);
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  transition: background 200ms ease;
+}
+.faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-item[open] .faq-icon {
+  background: var(--coral-deep);
+  border-color: var(--coral-deep);
+  transform: rotate(135deg);
+}
+.faq-item[open] .faq-icon::before,
+.faq-item[open] .faq-icon::after { background: var(--paper-bright); }
+.faq-answer { padding: 0 3.5rem 0.6rem 0; }
+.faq-answer p {
+  max-width: 62ch;
+  color: var(--ink-sec);
+  margin: 0 0 1rem;
+}
+@media (max-width: 720px) {
+  .faq-question { font-size: var(--text-lg); }
+  .faq-answer { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon { transition: none; }
+}
+
+/* Footer: MDEC's official reverse-white mark on the dark ground, no plate. */
+.qx-footer .md-white { display: block; height: 56px; width: auto; }
+
+/* One plain sentence under the lede, in the serif, where the bold-label
+   chips used to be. */
+.hero-note {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--ink-line);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink-sec);
+  text-wrap: wrap;
+}
+
+/* Records: the delivery order drawn as paper, set in the serif, with the one
+   line that does not match the order picked out in copper. */
+.artefact-doc:has(.dorder) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.dorder {
+  background: var(--paper-bright);
+  border: 1px solid var(--ink-line);
+  box-shadow: 0 1px 0 var(--ink-line), 0 14px 30px -22px rgba(34, 26, 19, 0.45);
+  padding: 1.2rem 1.3rem 1rem;
+  font-family: var(--font-body);
+  color: var(--ink);
+  transform: rotate(-0.6deg);
+}
+.dorder-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+.dorder-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.dorder-no {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--ink-sec);
+  white-space: nowrap;
+}
+.dorder-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.6rem;
+  margin: 0.65rem 0 0.4rem;
+  font-size: var(--text-sm);
+}
+.dorder-meta div { display: flex; gap: 0.45rem; }
+.dorder-meta dt { color: var(--ink-faint); font-style: italic; }
+.dorder-meta dd { margin: 0; }
+.dorder-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: dline;
+  font-size: var(--text-sm);
+}
+.dorder-lines li {
+  counter-increment: dline;
+  display: grid;
+  grid-template-columns: 1.2rem minmax(0, 1fr) auto;
+  column-gap: 0.4rem;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ink-line);
+}
+.dorder-lines li::before {
+  content: counter(dline);
+  color: var(--ink-faint);
+  font-size: 0.85em;
+}
+.dorder-qty { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dorder-lines li.is-flag { color: var(--copper-700); }
+.dorder-lines li.is-flag .dorder-qty {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--copper-500);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.dorder-flag {
+  grid-column: 2 / -1;
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--copper-600);
+  margin-top: 0.15rem;
+}
+.dorder-sign {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.8rem;
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+  font-style: italic;
+}
+.dorder-sign-key { white-space: nowrap; }
+.dorder-scrawl { color: var(--ink-sec); flex: 0 1 auto; min-width: 0; width: 96px; height: auto; }
+@media (max-width: 520px) {
+  .artefact-doc:has(.dorder) { grid-template-columns: 1fr; }
+  .dorder { transform: none; }
+}
+
+/* ---------- Round 1 refinements ---------- */
+
+/* One type scale for every page: the headline at the homepage's size, the
+   section heads a clear step below it, both at the same calm weight. */
+.page-hero h1,
+.hero-split h1 {
+  font-size: clamp(3.1rem, 2rem + 5vw, 6.6rem);
+  font-weight: 500;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+.section-heading,
+.band h2 {
+  font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+}
+
+/* Sector heroes: the set takes the larger share and runs off the right edge. */
+.page-hero.hero-split { overflow-x: clip; }
+@media (min-width: 961px) {
+  .hero-split .container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .hero-split h1 { max-width: 13ch; }
+  .hero-split .hero-scene {
+    --bleed: calc(max((100vw - var(--max-width)) / 2, 0px) + var(--gutter));
+    width: calc(100% + var(--bleed));
+    margin-right: calc(-1 * var(--bleed));
+    margin-top: 1.4rem;
+  }
+}
+
+/* The signature plate: the page's own set, shown large across the page,
+   with the three steps written on it as copper notes. */
+.signature {
+  position: relative;
+  margin: var(--space-md) 0 0;
+}
+.signature-scene.hero-scene {
+  width: 100%;
+  aspect-ratio: 16 / 8.2;
+}
+.signature-scene img { object-fit: cover; }
+.signature-steps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  max-width: var(--max-width);
+}
+.signature-step { position: relative; }
+.signature-step .sequence-n {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--text-xl);
+  letter-spacing: 0;
+  color: var(--coral-deep);
+  line-height: 1;
+  margin-bottom: 0.55rem;
+}
+.signature-step .sequence-n { position: static; }
+.signature-step .sequence-title { margin-bottom: 0.4rem; }
+.signature-step p {
+  margin: 0;
+  color: var(--ink-sec);
+  max-width: 30ch;
+}
+@media (min-width: 961px) {
+  .signature-steps {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: clamp(1.6rem, 3vw, 2.6rem);
+    pointer-events: none;
+  }
+  .signature-step {
+    width: min(19rem, 26vw);
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--copper-400);
+  }
+  .signature-step::after {
+    content: "";
+    position: absolute;
+    top: -3.5px;
+    right: -3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral-deep);
+  }
+}
+@media (max-width: 960px) {
+  .signature-scene.hero-scene {
+    aspect-ratio: 4 / 3;
+  }
+  .signature-steps {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+  .signature-step {
+    padding-left: 2.6rem;
+  }
+  .signature-steps .signature-step .sequence-n {
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+  }
+}
+
+/* Example plates: a hairline frame on the paper, no white card, no shadow,
+   and the notes in the reading serif. */
+.artefact,
+.gate-artefact .artefact,
+.gate-artefact > figure {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: 4px;
+  font-family: var(--font-body);
+}
+.dorder {
+  background: transparent;
+  box-shadow: none;
+  border-color: var(--ink-line-strong);
+  transform: none;
+}
+.artefact figcaption,
+.artefact-gate,
+.doc-notes {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+.artefact svg { font-family: var(--font-body); }
+.tr-band {
+  fill: none;
+  stroke: var(--copper-400);
+  stroke-width: 1;
+  stroke-dasharray: 360 56 360 56;
+}
+.tr-band-l { fill: var(--copper-700); font-style: italic; }
+.doc-sheet { background: transparent; }
+.doc-row.is-read { background: transparent; }
+
+/* AI in Malaysia: the eight trades shown as their own clay sets, each one a
+   link to its page. The sets stand straight on the paper. */
+.trade-grid {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-lg);
+}
+.trade {
+  display: grid;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: inherit;
+}
+.trade img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 0.4rem;
+  transition: transform 900ms var(--ease);
+}
+.trade:hover img { transform: scale(1.025); }
+.trade-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xl);
+  line-height: 1.15;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 250ms ease;
+}
+.trade:hover .trade-name,
+.trade:focus-visible .trade-name { text-decoration-color: var(--coral-deep); }
+.trade-line {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--ink-sec);
+  max-width: 30ch;
+}
+@media (max-width: 1000px) { .trade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .trade-grid { gap: var(--space-lg) var(--space-md); }
+  .trade-name { font-size: var(--text-lg); }
+  .trade-line { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .trade img, .trade:hover img { transition: none; transform: none; } }
+
+/* ---------- Pricing: three groups, three layouts ----------
+   The build path reads as one sequence along a copper hairline, with the
+   prices set large. Consulting and talks follow smaller, in two columns. */
+.plan-from,
+.plan-meta {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-sec);
+}
+.plan-start {
+  color: var(--coral-deep);
+}
+.plan-path {
+  position: relative;
+  padding-top: 1.6rem;
+}
+.plan-path .plan {
+  position: relative;
+}
+.plan-path .plan::before {
+  content: "";
+  position: absolute;
+  top: -1.6rem;
+  left: 0;
+  right: calc(-1 * clamp(1.5rem, 3vw, 3rem));
+  height: 1px;
+  background: var(--copper-400);
+}
+.plan-path .plan:last-child::before { right: 0; }
+.plan-path .plan::after {
+  content: "";
+  position: absolute;
+  top: calc(-1.6rem - 3.5px);
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral-deep);
+}
+.plan-path .plan-price {
+  font-size: clamp(2.4rem, 3.7vw, 3.5rem);
+  letter-spacing: -0.02em;
+}
+.plan-note {
+  margin: 0.8rem 0 0;
+  max-width: 46ch;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-sec);
+}
+#evaluation .plan-price,
+#talks .plan-price {
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2rem);
+}
+.plan-grid-quad {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 6rem);
+}
+.plan-grid-quad .plan-body { max-width: 40ch; }
+@media (max-width: 1000px) {
+  .plan-path .plan-price { font-size: clamp(2.4rem, 7vw, 3.2rem); }
+}
+@media (max-width: 560px) {
+  .plan-grid-quad { grid-template-columns: 1fr; }
+  .plan-path { padding-top: 0; padding-left: 1.6rem; }
+  .plan-path .plan::before { top: 0.4rem; bottom: calc(-1 * var(--space-lg)); left: -1.6rem; right: auto; width: 1px; height: auto; }
+  .plan-path .plan:last-child::before { bottom: 0; }
+  .plan-path .plan::after { top: 0.4rem; left: calc(-1.6rem - 3px); }
+}
+@media (min-width: 561px) and (max-width: 1000px) {
+  .plan-path .plan:nth-child(2n)::before { right: 0; }
+}
+
+/* Talks: the grade is baked into the files (one warm balance, lifted blacks,
+   a little less colour), so no filter or tint on top. One 4:3 crop for every
+   photograph, and two equal columns for the two talks. */
+.talks-hero-photo::after,
+.talk-card-media::after { content: none; }
+.talks-hero-photo img,
+.talk-card-media img,
+.talk-card:first-child .talk-card-media img,
+.talk-card:last-child .talk-card-media img {
+  filter: none;
+  transform: none;
+  object-position: 50% 50%;
+}
+.talks-hero-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+.talk-card-media,
+.talk-card:first-child .talk-card-media,
+.talk-card:last-child .talk-card-media { aspect-ratio: 4 / 3; }
+@media (min-width: 761px) {
+  .talk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.talk-card-delivered { font-family: var(--font-body); font-style: italic; }
+.plan-footnote { font-family: var(--font-body); }

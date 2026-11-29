@@ -9,10 +9,14 @@
  *
  * Responsibilities:
  *   - smooth scroll and anchor navigation
- *   - boot loader and hero intro
  *   - header, mobile menu and FAQ behaviour
  *   - the journey scrub that drives the diorama and the step list
- *   - text reveals, magnetic buttons and the copy-to-clipboard fallback
+ *   - magnetic buttons and the copy-to-clipboard fallback
+ *
+ * The hero is plain HTML and CSS: it paints before this module or any CDN
+ * script arrives, and nothing here hides it. The WebGL diorama is the page's
+ * one piece of signature motion, and its module (three.js and its passes) is
+ * fetched only after the page has loaded and the browser is idle.
  *
  * Every animated path is gated on prefers-reduced-motion; in reduced mode the
  * page falls back to native scrolling with content shown in its final state.
@@ -21,7 +25,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { createExperience } from "./experience.js?v=3";
 
 document.documentElement.classList.add("js");
 document.documentElement.classList.remove("preload");
@@ -30,6 +33,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reduced) document.documentElement.classList.add("reduced-motion");
+
+/* The headline rises in, line by line. It is visible before this module runs,
+   so a slow or blocked CDN never hides it; the motion is a flourish, not a gate. */
+if (!reduced) {
+  gsap.from(".hl-line > span", { yPercent: 112, duration: 1.3, stagger: 0.12, ease: "power4.out", delay: 0.1 });
+}
 
 /* ---------- smooth scroll ---------- */
 
@@ -79,116 +88,55 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 /* ---------- WebGL ---------- */
 
 const canvas = document.getElementById("gl");
+const glStage = document.getElementById("gl-stage");
 let xp = null;
-try {
-  xp = createExperience(canvas);
-} catch (err) {
-  console.warn("WebGL unavailable:", err);
-}
-if (!xp) {
-  document.getElementById("gl-stage").style.display = "none";
-} else {
+// Last values the scroll wanted, replayed onto the diorama once it arrives.
+let pendingProgress = 0;
+let pendingPaused = false;
+
+/**
+ * Fetches and starts the WebGL diorama off the critical path.
+ *
+ * @returns {Promise<void>}
+ */
+async function bootExperience() {
+  try {
+    const { createExperience } = await import("./experience.js?v=7");
+    xp = createExperience(canvas);
+  } catch (err) {
+    console.warn("WebGL unavailable:", err);
+    xp = null;
+  }
+  if (!xp) {
+    glStage.style.display = "none";
+    return;
+  }
   xp.setReduced(reduced);
+  xp.setProgress(pendingProgress);
+  xp.setPaused(pendingPaused);
   gsap.ticker.add((time) => xp.update(time));
+  glStage.classList.add("is-ready");
 }
 
-/* ---------- loader ---------- */
-
-const loader = document.getElementById("loader");
-const loaderFill = document.getElementById("loader-fill");
-let bootDone = false;
-
-// The loader is a first impression, not a toll gate. A visitor arriving at an
-// anchor (a nav tab from a sub-page) or one who has already seen the boot this
-// session goes straight to the page.
-const quickBoot =
-  window.location.hash !== "" ||
-  (() => {
-    try {
-      return sessionStorage.getItem("qx-visited") === "1";
-    } catch (e) {
-      return false;
-    }
-  })();
-try {
-  sessionStorage.setItem("qx-visited", "1");
-} catch (e) {
-  /* private mode: every visit boots like the first */
-}
-
-/**
- * Completes the loading bar, hides the loader and starts the hero intro.
- *
- * Safe to call more than once: the first call wins, so the timeout cap and the
- * font promise can race freely.
- *
- * @returns {void}
- */
-function finishBoot() {
-  if (bootDone) return;
-  bootDone = true;
-  loaderFill.style.width = "100%";
-  // Let the bar visibly reach 100% before the loader fades out.
-  setTimeout(
-    () => {
-      loader.classList.add("is-done");
-      introTimeline();
-    },
-    quickBoot ? 0 : 200,
-  );
-}
-
-// Indeterminate progress: there is nothing meaningful to measure, so the bar
-// creeps to 92% and waits for the real signal to close it out.
-(function fakeProgress() {
-  let p = 0;
-  const tick = () => {
-    if (bootDone) return;
-    p = Math.min(p + Math.random() * 18, 92);
-    loaderFill.style.width = p + "%";
-    if (p < 92) setTimeout(tick, 140);
-  };
-  tick();
+(function scheduleExperience() {
+  const idle = (fn) =>
+    "requestIdleCallback" in window
+      ? window.requestIdleCallback(fn, { timeout: 1500 })
+      : setTimeout(fn, 200);
+  if (document.readyState === "complete") idle(bootExperience);
+  else window.addEventListener("load", () => idle(bootExperience), { once: true });
 })();
-
-if (quickBoot) {
-  finishBoot();
-} else {
-  Promise.all([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    new Promise((r) => setTimeout(r, 450)),
-  ]).then(finishBoot);
-  setTimeout(finishBoot, 2000); // hard cap: never trap the visitor behind the loader
-}
-
-/**
- * Plays the hero headline and supporting copy in.
- *
- * @returns {void}
- */
-function introTimeline() {
-  if (reduced) return;
-  const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-  tl.to(".hl-line > span", { y: 0, duration: 1.3, stagger: 0.12 }, 0.1).to(
-    ".hero [data-reveal], .hero-foot [data-reveal]",
-    { opacity: 1, y: 0, duration: 1.1, stagger: 0.08 },
-    0.55
-  );
-}
 
 /* ---------- header ---------- */
 
 const header = document.getElementById("site-header");
 const darkStart = document.querySelector(".faq");
-let lastY = 0;
 
-// Hide on the way down, reveal on the way up. The thresholds are asymmetric so
-// a small upward correction brings the header back but scroll jitter does not.
+// The header stays put: the navigation is visible through the pinned journey
+// and everywhere else, so no section ever strands the visitor without it.
 function onScrollHeader() {
   const y = window.scrollY;
   header.classList.toggle("is-scrolled", y > 30);
-  if (y > 500 && y > lastY + 6) header.classList.add("is-hidden");
-  else if (y < lastY - 4) header.classList.remove("is-hidden");
   // The dark finale (FAQ through footer) runs to the end of the document, so
   // the header material follows whichever ground its band is floating over.
   if (darkStart) {
@@ -197,7 +145,6 @@ function onScrollHeader() {
       darkStart.getBoundingClientRect().top <= header.offsetHeight,
     );
   }
-  lastY = y;
 }
 window.addEventListener("scroll", onScrollHeader, { passive: true });
 
@@ -245,7 +192,6 @@ document.addEventListener("keydown", (e) => {
 const steps = Array.from(document.querySelectorAll(".journey-step"));
 const stepHeads = Array.from(document.querySelectorAll(".step-head"));
 const journeyEl = document.querySelector(".journey");
-const journeyStage = document.getElementById("journey-stage");
 let activeStep = -1;
 
 /**
@@ -290,13 +236,12 @@ ScrollTrigger.create({
   scrub: true,
   onUpdate(self) {
     const p = self.progress;
+    pendingProgress = p;
     if (xp) xp.setProgress(p);
     setActiveStep(stepForProgress(p));
-    // Fade the stage UI out before the statement scrolls in, so the two
-    // sections never overlap.
-    const fade = p > 0.92 ? Math.max(0, 1 - (p - 0.92) / 0.06) : 1;
-    journeyStage.style.opacity = fade;
-    journeyStage.style.pointerEvents = fade < 0.4 ? "none" : "";
+    // The last step's text stays on screen until the stage unpins and the
+    // paper pushes it up: the paper follows in flow, so the two never
+    // overlap, and no frame of the pinned run is left without copy.
   },
 });
 
@@ -307,17 +252,21 @@ ScrollTrigger.create({
   start: "top bottom",
   end: "top top",
   onLeaveBack() {
+    pendingProgress = 0;
     if (xp) xp.setProgress(0);
   },
 });
 
 // Pause rendering once the GL stage is fully covered by opaque sections.
-const paperEl = document.querySelector(".paper");
+// The lead sheet (products) sits between hero and journey, so the canvas only
+// pauses once the main paper below the journey covers it.
+const paperEl = document.querySelector(".paper:not(.paper-lead)");
 ScrollTrigger.create({
   trigger: paperEl,
   start: "top top",
   end: "max",
   onToggle(self) {
+    pendingPaused = self.isActive;
     if (xp) xp.setPaused(self.isActive);
   },
 });
@@ -334,77 +283,10 @@ stepHeads.forEach((head, i) => {
   });
 });
 
-/* ---------- split text ---------- */
+/* ---------- reveals ---------- */
 
-// Each word gets its own overflow-hidden box so it can slide up from behind the
-// line above it, which a single translate on the whole block cannot do.
-document.querySelectorAll("[data-split]").forEach((el) => {
-  const words = el.textContent.trim().split(/\s+/);
-  el.innerHTML = words
-    .map((w) => `<span class="split-word"><span>${w}</span></span>`)
-    .join(" ");
-});
-
-if (!reduced) {
-  document.querySelectorAll("[data-split]").forEach((el) => {
-    gsap.to(el.querySelectorAll(".split-word > span"), {
-      y: 0,
-      duration: 1.05,
-      ease: "power4.out",
-      stagger: 0.028,
-      scrollTrigger: {
-        trigger: el,
-        start: "top 82%",
-        once: true,
-      },
-    });
-  });
-
-  // Statement: words brighten one by one as you scroll, scrubbed rather than
-  // timed, so reading pace and scroll pace stay together.
-  const statementWords = document.querySelectorAll(
-    ".statement-text .split-word > span"
-  );
-  if (statementWords.length) {
-    gsap.fromTo(
-      statementWords,
-      { color: "#cdbda7" },
-      {
-        color: "#221a13",
-        stagger: 0.5,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".statement-text",
-          start: "top 78%",
-          end: "bottom 45%",
-          scrub: true,
-        },
-      }
-    );
-  }
-
-  /* ---------- generic reveals (outside hero) ---------- */
-
-  // The hero is excluded because its reveals belong to the intro timeline.
-  const revealEls = Array.from(
-    document.querySelectorAll("[data-reveal]")
-  ).filter((el) => !el.closest(".hero"));
-  ScrollTrigger.batch(revealEls, {
-    start: "top 88%",
-    once: true,
-    onEnter(batch) {
-      gsap.to(batch, {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "power3.out",
-        stagger: 0.09,
-      });
-    },
-  });
-} else {
-  gsap.set("[data-reveal]", { opacity: 1, y: 0 });
-}
+// Sections arrive as they are: the diorama is the page's one moving piece,
+// so no headline or paragraph is held back for a fade.
 
 /* ---------- FAQ ---------- */
 
@@ -464,8 +346,7 @@ if (!reduced && window.matchMedia("(pointer: fine)").matches) {
       });
     });
     el.addEventListener("pointerleave", () => {
-      // Elastic return so the button overshoots home rather than easing to it.
-      gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)" });
+      gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: "power3.out" });
     });
   });
 }
@@ -506,7 +387,7 @@ ScrollTrigger.refresh();
 
 /* ---------- back to top ---------- */
 
-// The journey is sixteen screens deep; the way back up should be one press.
+// The journey alone is over three screens deep; the way back up should be one press.
 (function backToTop() {
   const button = document.createElement("button");
   button.className = "to-top";

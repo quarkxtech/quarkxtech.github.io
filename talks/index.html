@@ -9,7 +9,7 @@
       content="Talks, training and workshops for conferences, associations and in-house teams. Two sessions: one for a general audience, one for engineers."
     />
     <link rel="canonical" href="https://www.quarkx.tech/talks/" />
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.quarkx.tech/talks/" />
     <meta property="og:title" content="Talks and training | QuarkX" />
     <meta
@@ -27,16 +27,17 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/tokens.css?v=11" />
-    <link rel="stylesheet" href="../css/pages.css?v=52" />
+    <link rel="stylesheet" href="../css/tokens.css?v=16" />
+    <link rel="stylesheet" href="../css/pages.css?v=82" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": "https://www.quarkx.tech/#founder",
         "name": "Koay Xian Jing",
         "jobTitle": "Founder and AI Systems Architect",
         "url": "https://www.quarkx.tech/talks/",
-        "worksFor": { "@type": "Organization", "name": "QuarkX", "url": "https://www.quarkx.tech/" },
+        "worksFor": { "@type": "Organization", "name": "QuarkX Sdn. Bhd.", "url": "https://www.quarkx.tech/" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Cambridge" },
         "knowsAbout": [
           "Applied artificial intelligence",
@@ -52,16 +53,19 @@
       {
         "@context": "https://schema.org",
         "@type": "Event",
-        "name": "Beyond the Hype: Engineering Pragmatic AI Systems, Local Architectures, and Automated Operational Pipelines",
-        "startDate": "2026-10-03T09:00:00+08:00",
-        "endDate": "2026-10-03T11:00:00+08:00",
+        "name": "Beyond the Hype: Engineering Pragmatic AI Systems, Local Architectures & Automated Operational Pipelines",
+        "startDate": "2026-11-28",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "description": "A technical session on moving from generic AI models to enterprise-grade operational systems: data ingestion pipelines, on-premise deployment, automated validation layers, and the integration friction of legacy environments under security and compliance constraints. Two CPD hours.",
-        "url": "https://www.myiem.org.my/events/eventregistration.aspx?id=30829",
+        "image": [
+          "https://www.quarkx.tech/assets/talk-iem-certificate.jpg",
+          "https://www.quarkx.tech/assets/credentials/cert-iem-2026.jpg"
+        ],
+        "description": "A technical session on moving from generic AI models to operational systems that hold up: data ingestion pipelines, on-premise deployment, automated validation layers, and the integration friction of legacy environments under security and compliance constraints. 2.0 BEM-approved CPD hours.",
+        "url": "https://www.quarkx.tech/talks/#iem",
         "location": {
           "@type": "Place",
-          "name": "Auditorium Malakoff, Wisma IEM",
+          "name": "Wisma IEM",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Petaling Jaya",
@@ -69,20 +73,32 @@
             "addressCountry": "MY"
           }
         },
-        "performer": {
-          "@type": "Person",
-          "name": "Koay Xian Jing",
-          "jobTitle": "Founder and Principal AI Architect",
-          "worksFor": { "@type": "Organization", "name": "QuarkX Sdn. Bhd.", "url": "https://www.quarkx.tech/" }
-        },
+        "performer": { "@id": "https://www.quarkx.tech/#founder" },
         "organizer": {
           "@type": "Organization",
-          "name": "The Institution of Engineers, Malaysia",
+          "name": "Information & Communications Technology Special Interest Group (ICTSIG), The Institution of Engineers, Malaysia",
           "url": "https://www.myiem.org.my/"
         }
       }
     </script>
-      <script defer src="../js/pages.js?v=11"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Three levels of AI in work and life",
+        "inLanguage": "zh",
+        "startDate": "2026-07-25",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "url": "https://www.quarkx.tech/talks/#everyday",
+        "sameAs": "https://cloba.org/5685.html",
+        "image": "https://www.quarkx.tech/assets/credentials/cert-chungling-2026.jpg",
+        "location": { "@type": "Place", "name": "Chung Ling Alumni Association, Central Malaysia" },
+        "performer": { "@id": "https://www.quarkx.tech/#founder" },
+        "organizer": { "@type": "Organization", "name": "Chung Ling Alumni Association, Central Malaysia" }
+      }
+    </script>
+      <script defer src="../js/pages.js?v=17"></script>
     <!-- Privacy-first analytics: cookieless, so no consent banner is needed.
          Counts the visit and nothing else; fails silently if blocked. -->
     <script
@@ -120,12 +136,12 @@
           <img src="../assets/quarkx-lockup-light.svg" alt="QuarkX" width="132" height="33" />
         </a>
         <nav class="page-nav" aria-label="Primary">
-          <a href="/#products">Products</a>
-          <a href="/#expertise">Expertise</a>
+          <a href="/#products">Systems</a>
+          <a href="/#expertise">How it works</a>
           <a href="/#about">About</a>
           <a href="/talks/" aria-current="page">Talks</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/#contact">Contact</a>
+          <a href="/pricing/">Pricing</a>
+          <a class="nav-cta" href="/contact/">Contact</a>
         </nav>
         <button
           class="menu-toggle"
@@ -147,11 +163,11 @@
       aria-hidden="true"
     >
       <nav class="mobile-menu-nav">
-        <a href="/#products" class="mobile-link">Products</a>
-        <a href="/#expertise" class="mobile-link">Expertise</a>
+        <a href="/#products" class="mobile-link">Systems</a>
+        <a href="/#expertise" class="mobile-link">How it works</a>
         <a href="/#about" class="mobile-link">About</a>
-        <a href="/talks/" class="mobile-link">Talks</a>
-        <a href="/#faq" class="mobile-link">FAQ</a>
+        <a href="/talks/" class="mobile-link" aria-current="page">Talks</a>
+        <a href="/pricing/" class="mobile-link">Pricing</a>
         <a href="/contact/" class="mobile-link">Contact</a>
       </nav>
       <div class="mobile-menu-systems">
@@ -175,240 +191,77 @@
 
 
     <main id="main">
-      <section class="page-hero">
+      <section class="page-hero hero-split talks-hero">
         <div class="container">
-          <p class="kicker" data-reveal>Talks and training</p>
-          <h1 data-reveal>Talks, training, workshops.</h1>
-          <p class="lede" data-reveal>
-            For conferences, associations and in-house teams: talks that show
-            real systems, training your people can use the next morning, and
-            workshops built around your own operation.
-          </p>
-          <div class="hero-meta" data-reveal>
-            <span><strong>Format.</strong> 45-minute session, 15-minute Q&amp;A; longer for training</span>
-            <span><strong>In person</strong>, Malaysia and the region</span>
-            <span><strong>English or Mandarin</strong>, whichever the room speaks</span>
-            <span><strong>Rebuilt</strong> around each audience and room</span>
+          <div class="hero-text">
+            <p class="kicker">AI talks and training</p>
+            <h1>Plain talks on where AI <em>helps</em> and where it fails.</h1>
+            <p class="lede">Practical AI talks for conferences, associations and business teams. What AI can do, how real systems work and where they fail, in English or Mandarin.</p>
+            <p class="cta-actions"><a class="button button-ink" href="/contact/?request=talk">Enquire about a session</a></p>
           </div>
-          <p class="cta-actions" data-reveal>
-            <a class="button" href="/contact/?request=talk">Book a session</a>
-          </p>
-        </div>
-      </section>
-
-      <section class="section section-first">
-        <div class="container">
-          <div class="event" data-reveal>
-            <p class="event-label">Next outing</p>
-            <p class="event-when">
-              <time datetime="2026-10-03T09:00+08:00">Saturday 3 October 2026</time>,
-              nine to eleven in the morning
-            </p>
-            <p class="event-where">
-              The Institution of Engineers Malaysia is hosting the engineers'
-              session in the Malakoff Auditorium at Wisma IEM, Petaling Jaya, under the
-              full title <em>Beyond the Hype: Engineering Pragmatic AI Systems,
-              Local Architectures, and Automated Operational Pipelines</em>. It
-              is convened by the Special Interest Group on Information and
-              Communications Technology, and carries two CPD hours approved by
-              the Board of Engineers Malaysia.
-            </p>
-            <p class="cta-actions">
-              <a
-                class="button"
-                href="https://www.myiem.org.my/events/eventregistration.aspx?id=30829"
-                target="_blank"
-                rel="noopener"
-                >Register with IEM</a
-              >
-            </p>
-            <p class="event-note">
-              Registration closes 30 September 2026, reference IEM26/HQ/418/T.
-              Booking and fees are handled by IEM, not by us.
-              <a href="#engineers">What the session covers</a> is set out below.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <p class="kicker" data-reveal>For general audiences and associations</p>
-          <h2 data-reveal class="section-heading">AI in everyday life: from chatting to autopilot</h2>
-          <p class="section-lede" data-reveal>
-            A general-audience talk on where AI already sits in everyday life,
-            and what it can honestly do for a household or a business today.
-          </p>
-
-          <figure class="talk-photo" data-reveal>
+          <figure class="talks-hero-photo">
             <img
-              src="../assets/talk-chungling.jpg"
-              alt="Koay Xian Jing presenting AI in everyday life to the Chung Ling alumni community, 2026"
-              width="1600"
-              height="1200"
-              loading="lazy"
+              src="../assets/talk-hero-graded.jpg"
+              alt="Koay Xian Jing presenting AI in Everyday Life to the Chung Ling Alumni Association"
+              width="960"
+              height="720"
+              decoding="async"
             />
           </figure>
-          <p>
-            Nobody in the room could tell a real photograph from a generated
-            one. Yet everyone in it had already used AI a dozen
-            times that day, unlocking a phone, rerouting around traffic,
-            without once calling it AI. The talk starts from that gap.
-          </p>
-          <div class="agenda" data-reveal>
-            <p class="agenda-label">The talk covers</p>
-            <ol class="agenda-list">
-              <li>The AI you already use every day, without calling it AI</li>
-              <li>Three levels of using it: ask, build a tool, autopilot</li>
-              <li>Your expertise plus AI, from the kopitiam to the factory</li>
-              <li>AI at home: health, family photos, a child's homework</li>
-              <li>When AI is confidently wrong, and how to check it</li>
-              <li>What does not need AI at all</li>
-            </ol>
-          </div>
-          <div class="spec" data-reveal>
-            <div class="spec-row">
-              <div class="spec-key">Audience</div>
-              <div class="spec-val">Business owners, professionals and a general audience; no technical background assumed</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Format</div>
-              <div class="spec-val">In-person talk with live audience participation</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Level</div>
-              <div class="spec-val">General. If you have only ever heard of ChatGPT, that is enough</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Language</div>
-              <div class="spec-val">English or Mandarin. The Chung Ling session was delivered in Mandarin</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Status</div>
-              <div class="spec-val">Delivered to the Chung Ling alumni community on
-                <time datetime="2026-07-25">25 July 2026</time>, in their own hall
-                (<a href="https://cloba.org/5685.html" target="_blank" rel="noopener">listing</a>)</div>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section class="section" id="engineers">
+      <section class="section section-first" id="iem" aria-labelledby="talks-title">
         <div class="container">
-          <p class="kicker" data-reveal>For engineers and technical teams</p>
-          <h2 data-reveal class="section-heading section-heading-wide">
-            Engineering pragmatic AI systems, local architectures, and automated operational
-            pipelines
-          </h2>
-          <p class="section-lede" data-reveal>
-            For engineers, technical directors and operations heads who need
-            the practical realities rather than the marketing.
-          </p>
-          <p>
-            Most enterprise failures do not come from the models. They come
-            from integration friction: connecting messy operational data safely
-            into legacy databases, holding the line on privacy, and proving the
-            numbers are right.
-          </p>
-          <div class="agenda" data-reveal>
-            <p class="agenda-label">The session covers</p>
-            <ol class="agenda-list">
-              <li>Connecting messy operational data safely into legacy systems</li>
-              <li>Running models on-premise instead of renting someone else's cloud</li>
-              <li>The validation layers that decide whether a system may act</li>
-              <li>Keeping security, compliance and explainable decisions intact</li>
-            </ol>
-          </div>
-          <div class="spec" data-reveal>
-            <div class="spec-row">
-              <div class="spec-key">Audience</div>
-              <div class="spec-val">Professional engineers, technical directors, project managers, operations heads</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Format</div>
-              <div class="spec-val">In-person technical session. 45-minute presentation followed by 15 minutes of questions</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Level</div>
-              <div class="spec-val">Technical, but no machine learning background assumed</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Built for</div>
-              <div class="spec-val">Professional bodies, engineering departments and in-house technical teams</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <p class="kicker" data-reveal>Speaker</p>
-          <h2 data-reveal class="section-heading">Koay Xian Jing</h2>
-          <p class="section-lede" data-reveal>
-            Founder and Principal AI Architect, QuarkX Sdn. Bhd.
-          </p>
-          <div class="spec" data-reveal>
-            <div class="spec-row">
-              <div class="spec-key">Education</div>
-              <div class="spec-val">MA and BA (Hons) in Natural Sciences, University of Cambridge. Research focused on computer vision for ecological remote sensing.</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Research</div>
-              <div class="spec-val">
-                Co-author of a top-viewed Wiley paper delineating more than
-                100,000 tropical tree crowns from aerial imagery, in Remote
-                Sensing in Ecology and Conservation.
+          <h2 class="plan-group-title" id="talks-title">Two talks, each shaped for the room</h2>
+          <div class="talk-cards">
+            <article class="talk-card" id="engineers">
+              <div class="talk-card-media">
+                <img src="../assets/talk-iem-room-graded.jpg" alt="Engineers at Wisma IEM watching the slide Once it's plugged in" width="1080" height="810" loading="lazy" decoding="async" />
               </div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Industry</div>
-              <div class="spec-val">
-                Enterprise software and automation at global technology firms,
-                from low-level storage acceleration to organisation-wide
-                agentic workflows.
+              <p class="talk-card-for">For engineers and technical teams</p>
+              <h3 class="talk-card-title">Beyond the Hype</h3>
+              <p class="talk-card-body">Where AI can make a real difference in engineering and business operations. Explore how to connect AI to existing systems, work with operational data, run models on your own premises and build safeguards that keep people in control.</p>
+              <p class="talk-card-delivered">Delivered at The Institution of Engineers Malaysia, Wisma IEM, on 28 November 2026. Approved for two BEM CPD hours.</p>
+            </article>
+            <article class="talk-card" id="everyday">
+              <div class="talk-card-media">
+                <img src="../assets/talk-room-graded.jpg" alt="The Chung Ling alumni audience at AI in Everyday Life" width="1600" height="1200" loading="lazy" decoding="async" />
               </div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-key">Now</div>
-              <div class="spec-val">
-                Building autonomous systems for physical infrastructure and
-                operational records, deployed on-premise.
-              </div>
-            </div>
+              <p class="talk-card-for">For general audiences</p>
+              <h3 class="talk-card-title">AI in Everyday Life</h3>
+              <p class="talk-card-body">AI is already part of everyday life, often without us noticing. Learn about three levels of using AI, how it can help with daily tasks and how to recognise when it gives convincing but incorrect answers. No technical background required.</p>
+              <p class="talk-card-delivered">Delivered in Mandarin to the Chung Ling Alumni Association, Central Malaysia, on 25 July 2026.</p>
+            </article>
           </div>
+          <p class="plan-footnote">Talks from RM 3,000. Workshops from RM 6,000. <a href="/pricing/#talks">View all formats and prices</a>.</p>
         </div>
       </section>
 
       <section class="band">
         <div class="container">
-          <p class="kicker" data-reveal>Invitations</p>
-          <h2 data-reveal>Looking for a speaker who will show the failure modes?</h2>
-          <p>
-            Tell us the audience and the room, and the material gets rebuilt
-            around them.
-          </p>
-          <p class="cta-actions" data-reveal>
+          <h2>Tell us about the room.</h2>
+          <p>Send us your audience, language and session length, and we will shape the talk around them.</p>
+          <p class="cta-actions">
             <a class="button" href="/contact/?request=talk">Book a session</a>
           </p>
-          <p class="cta-fallback">
-            Or email
-            <a href="mailto:contact@quarkx.tech?subject=Speaking%20invitation"
-              >contact@quarkx.tech</a
-            >. We usually confirm within a few days.
-          </p>
+          <p class="cta-fallback">You can also email <a href="mailto:contact@quarkx.tech?subject=Speaking%20invitation">contact@quarkx.tech</a> directly.</p>
         </div>
       </section>
     </main>
 
-    <footer class="page-footer">
-      <div class="container">
-        <div class="footer-legal">
-          <span
-            >&copy; 2026 QuarkX Sdn. Bhd. &middot; 202501056786 (1658192-K)
-            &middot; Kuala Lumpur</span
-          >
-          <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+    <footer class="page-footer" role="contentinfo">
+      <div class="container qx-footer">
+        <div class="qx-footer-top">
+          <a class="qx-footer-md" href="/assets/credentials/malaysia-digital-status-certificate.pdf" target="_blank" rel="noopener"><img class="md-white" src="/assets/credentials/malaysia-digital-white.png" alt="" width="110" height="56" decoding="async"><span class="qx-footer-md-text">Malaysia Digital (MD) status company<span class="sr-only"> (certificate, PDF, opens in new tab)</span></span></a>
+          <nav class="qx-footer-links" aria-label="Footer">
+            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://www.linkedin.com/company/112726381/" target="_blank" rel="noopener">LinkedIn <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+          </nav>
         </div>
+        <p class="qx-footer-legal">&copy; 2026 QuarkX Sdn. Bhd. (202501056786 / 1658192-K), Kuala Lumpur, Malaysia</p>
       </div>
     </footer>
   </body>

@@ -11,10 +11,10 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { PALETTE, PLAZA } from "../world.js";
-import { clayMat, shadowed } from "../materials.js";
-import { box, crateStack } from "../primitives.js";
-import { buildFigures, buildWindowStrips } from "../scenery.js";
+import { PALETTE, PLAZA } from "../world.js?v=6";
+import { clayMat, shadowed } from "../materials.js?v=6";
+import { box, crateStack } from "../primitives.js?v=6";
+import { buildFigures, buildWindowStrips } from "../scenery.js?v=6";
 
 /**
  * Builds the district grid and adds it to the scene.
@@ -22,7 +22,7 @@ import { buildFigures, buildWindowStrips } from "../scenery.js";
  * @param {THREE.Scene} scene Scene to populate.
  * @param {THREE.Curve<THREE.Vector3>} curve Ground path, used to keep the road clear.
  * @param {() => number} rng Deterministic random source.
- * @param {ReturnType<import("../registry.js").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("../registry.js?v=6").createRegistry>} registry Swap registry
  *   the model kit later reads to replace stand-ins with loaded models.
  * @returns {{update: (elapsed: number) => void}} Per-frame updater for the turbines.
  */
@@ -218,11 +218,114 @@ export function buildDistrict(scene, curve, rng, registry) {
     rng
   );
 
+  const pulses = buildReadPulses(scene, placements, towers, distToPath);
+
   return {
-    update(t) {
+    /**
+     * @param {number} t Seconds since start.
+     * @param {number} progress Journey progress, 0 to 1.
+     * @param {THREE.Vector3} headPos Signal head in world space.
+     * @param {number} loopT Clock for decorative loops (frozen under reduced motion).
+     */
+    update(t, progress = 0, headPos = null, loopT = t) {
       turbines.forEach((tb) => {
         tb.rotor.rotation.z = t * tb.speed + tb.phase;
       });
+      if (headPos) pulses.update(loopT, progress, headPos);
+    },
+  };
+}
+
+/** Journey progress after which the district stops reading into the signal. */
+const READ_END = 0.36;
+
+/**
+ * Step 01's copper moment: small pulses lifting off the rooftops near the
+ * road and arcing into the signal as it passes, the town's own data being
+ * read. One Points cloud; every particle knows its rooftop and its phase,
+ * and the shader flies it to wherever the head is this frame.
+ *
+ * @param {THREE.Scene} scene Scene to add the cloud to.
+ * @param {Array<object>} placements Block placements (x, z, h).
+ * @param {Array<object>} towers Tower placements (x, z, h).
+ * @param {(x: number, z: number) => number} distToPath Distance to the road.
+ * @returns {{update: (t: number, progress: number, headPos: THREE.Vector3) => void}}
+ */
+function buildReadPulses(scene, placements, towers, distToPath) {
+  // Rooftops a short walk from the road; the deterministic stride keeps the
+  // main rng sequence untouched.
+  const roofs = [...towers.map((tw) => ({ ...tw, h: tw.h * 0.9 })), ...placements]
+    .filter((b) => b.h > 1.8)
+    .filter((b) => {
+      const d = distToPath(b.x, b.z);
+      return d > 4.5 && d < 17;
+    });
+  const PER = 4;
+  const count = roofs.length * PER;
+  const pos = new Float32Array(count * 3);
+  const seed = new Float32Array(count);
+  roofs.forEach((b, i) => {
+    for (let k = 0; k < PER; k++) {
+      const j = i * PER + k;
+      pos[j * 3] = b.x;
+      pos[j * 3 + 1] = b.h + 0.3;
+      pos[j * 3 + 2] = b.z;
+      // Golden-ratio spacing: well spread phases with no rng draw.
+      seed[j] = ((i * 0.618034 + k / PER) % 1 + 1) % 1;
+    }
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uTime: { value: 0 },
+      uHead: { value: new THREE.Vector3() },
+      uOn: { value: 0 },
+    },
+    vertexShader: /* glsl */ `
+      attribute float aSeed;
+      uniform float uTime;
+      uniform vec3 uHead;
+      uniform float uOn;
+      varying float vA;
+      void main() {
+        vec3 src = position;
+        vec3 dst = uHead + vec3(0.0, 0.45, 0.0);
+        float reach = 1.0 - smoothstep(14.0, 28.0, distance(src.xz, dst.xz));
+        float c = fract(aSeed + uTime * 0.32);
+        float e = c * c * (3.0 - 2.0 * c);
+        vec3 p = mix(src, dst, e);
+        // Lift off the roof first, then fall into the signal.
+        p.y += sin(c * 3.14159) * (2.2 + distance(src.xz, dst.xz) * 0.12);
+        vA = reach * uOn * smoothstep(0.0, 0.12, c) * (1.0 - smoothstep(0.82, 1.0, c));
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_PointSize = (5.5 + 3.0 * (1.0 - c)) * (150.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      varying float vA;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        float core = smoothstep(0.5, 0.22, d);
+        vec3 col = mix(vec3(0.85, 0.47, 0.34), vec3(1.0, 0.6, 0.42), core);
+        gl_FragColor = vec4(col, core * vA);
+      }
+    `,
+  });
+  const cloud = new THREE.Points(geo, mat);
+  cloud.renderOrder = 6;
+  cloud.frustumCulled = false;
+  cloud.userData.noAO = true;
+  scene.add(cloud);
+  return {
+    update(t, progress, headPos) {
+      mat.uniforms.uTime.value = t;
+      mat.uniforms.uHead.value.copy(headPos);
+      mat.uniforms.uOn.value = 1 - THREE.MathUtils.smoothstep(progress, READ_END - 0.05, READ_END + 0.02);
     },
   };
 }

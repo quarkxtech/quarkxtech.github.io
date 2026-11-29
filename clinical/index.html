@@ -27,9 +27,18 @@
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Libre+Franklin:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/tokens.css?v=11" />
-    <link rel="stylesheet" href="../css/pages.css?v=52" />
-    <script defer src="../js/pages.js?v=11"></script>
+    <link rel="stylesheet" href="../css/tokens.css?v=16" />
+    <link rel="stylesheet" href="../css/pages.css?v=82" />
+    <script defer src="../js/pages.js?v=17"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="../js/scenes/hero-scene.js?v=7"></script>
     <!-- Privacy-first analytics: cookieless, so no consent banner is needed.
          Counts the visit and nothing else; fails silently if blocked. -->
     <script
@@ -45,11 +54,7 @@
         "serviceType": "Clinical documentation and workflow automation",
         "url": "https://www.quarkx.tech/clinical/",
         "description": "The consult given back to the doctor. A brief from internal records before the patient sits down, the conversation transcribed, specialists' findings aggregated into one conclusion. Records never leave the hospital.",
-        "provider": {
-          "@type": "Organization",
-          "name": "QuarkX",
-          "url": "https://www.quarkx.tech/"
-        },
+        "provider": { "@id": "https://www.quarkx.tech/#organization" },
         "areaServed": [
           "Malaysia",
           "Southeast Asia"
@@ -90,12 +95,12 @@
           <img src="../assets/quarkx-lockup-light.svg" alt="QuarkX" width="132" height="33" />
         </a>
         <nav class="page-nav" aria-label="Primary">
-          <a href="/#products">Products</a>
-          <a href="/#expertise">Expertise</a>
+          <a href="/#products">Systems</a>
+          <a href="/#expertise">How it works</a>
           <a href="/#about">About</a>
           <a href="/talks/">Talks</a>
-          <a href="/#faq">FAQ</a>
-          <a href="/contact/">Contact</a>
+          <a href="/pricing/">Pricing</a>
+          <a class="nav-cta" href="/contact/">Contact</a>
         </nav>
         <button
           class="menu-toggle"
@@ -117,11 +122,11 @@
       aria-hidden="true"
     >
       <nav class="mobile-menu-nav">
-        <a href="/#products" class="mobile-link">Products</a>
-        <a href="/#expertise" class="mobile-link">Expertise</a>
+        <a href="/#products" class="mobile-link">Systems</a>
+        <a href="/#expertise" class="mobile-link">How it works</a>
         <a href="/#about" class="mobile-link">About</a>
         <a href="/talks/" class="mobile-link">Talks</a>
-        <a href="/#faq" class="mobile-link">FAQ</a>
+        <a href="/pricing/" class="mobile-link">Pricing</a>
         <a href="/contact/" class="mobile-link">Contact</a>
       </nav>
       <div class="mobile-menu-systems">
@@ -157,203 +162,113 @@
     </nav>
 
     <main id="main">
-      <section class="page-hero">
+      <section class="page-hero hero-split">
         <div class="container">
-          <p class="kicker" data-reveal>Clinical workflows</p>
-          <h1 data-reveal>The consult, given back.</h1>
-          <p class="lede" data-reveal>
-            A doctor loses the first minutes of every consult to the file and the evening to writing it up. This design returns both, without a single record leaving the hospital.
-          </p>
-          <div class="hero-meta" data-reveal>
-            <span><strong>On-premise.</strong> Records stay in the hospital</span>
-            <span><strong>Gated.</strong> Nothing filed or sent without a doctor's approval</span>
+          <div class="hero-text">
+          <p class="kicker">Clinical documentation and workflows</p>
+          <h1>Consultation notes, ready to <em>review</em>.</h1>
+          <p class="lede">Doctors lose consultation time to records and evenings to notes. Our system prepares patient histories and drafts notes for the doctor to approve, and records never leave the hospital.</p>
+          <p class="hero-note">Records stay in the hospital, and nothing is filed without a doctor.</p>
+          </div>
+          <figure class="hero-scene" data-scene="clinical" data-scene-start="6.4">
+            <img src="../assets/scenes/clinical-still.png?v=1" alt="" width="1200" height="900" decoding="async" />
+            <figcaption class="sr-only">A clay model of a consult room. A doctor and a patient sit either side of the desk, the screen glows copper while the note drafts, a sheet slides onto the desk and the doctor signs it.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-heading">Where a doctor&rsquo;s day goes.</h2>
+          <div class="cards cards-4">
+            <p class="log-head"><span>Where the time goes</span><span>What happens in the clinic</span></p>
+            <div class="card">
+              <h3>Reading records takes time away from patients</h3>
+              <p>A patient&rsquo;s medical history may already be in the hospital system, but doctors still need time to find and review it. This can take up the first ten minutes of an appointment while the patient waits.</p>
+            </div>
+            <div class="card">
+              <h3>Documentation takes up the evening</h3>
+              <p>Doctors often complete their notes after seeing patients. They rely on memory to document what happened during the consultation, usually when they are already tired and the day&rsquo;s appointments are over.</p>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <p class="kicker" data-reveal>The problem</p>
-          <h2 data-reveal class="section-heading">Where the clinical day goes.</h2>
-          <div class="cards cards-3">
-            <div class="card" data-reveal>
-              <h3>The file eats the consult</h3>
-              <p>The history is in the system, but reading it takes the first ten minutes of every appointment, in front of the patient.</p>
-            </div>
-            <div class="card" data-reveal>
-              <h3>The evening eats the notes</h3>
-              <p>Documentation is written after the fact, from memory, when the doctor is most tired and the queue is done.</p>
-            </div>
-            <div class="card" data-reveal>
-              <h3>The specialists never meet</h3>
-              <p>Findings sit in separate letters. The case conference that should join them waits for a room and a date.</p>
-            </div>
-          </div>
+          <h2 class="section-heading">From the consult room to a signed note.</h2>
         </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <p class="kicker" data-reveal>The design</p>
-          <h2 data-reveal class="section-heading">One record, working for the doctor.</h2>
-          <div class="loop" data-reveal role="img" aria-label="The clinical system architecture">
-            <svg class="loop-desktop" viewBox="0 0 760 470" aria-hidden="true">
-              <defs>
-                <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(34,26,19,0.45)" />
-                </marker>
-                <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b8512e" />
-                </marker>
-              </defs>
-              <rect class="loop-node" x="40" y="14" width="140" height="44" />
-              <text class="loop-label" x="110" y="32" text-anchor="middle">The file</text>
-              <text class="loop-sub" x="110" y="46" text-anchor="middle">history, results, letters</text>
-              <rect class="loop-node" x="40" y="70" width="140" height="44" />
-              <text class="loop-label" x="110" y="88" text-anchor="middle">The consult</text>
-              <text class="loop-sub" x="110" y="102" text-anchor="middle">recorded live</text>
-              <rect class="loop-node" x="40" y="126" width="140" height="44" />
-              <text class="loop-label" x="110" y="144" text-anchor="middle">The specialists</text>
-              <text class="loop-sub" x="110" y="158" text-anchor="middle">findings, entered once</text>
-              <rect class="loop-node" x="220" y="70" width="140" height="44" />
-              <text class="loop-label" x="290" y="88" text-anchor="middle">Understanding</text>
-              <text class="loop-sub" x="290" y="102" text-anchor="middle">speech and records structured</text>
-              <rect class="loop-node" x="400" y="70" width="140" height="44" />
-              <text class="loop-label" x="470" y="88" text-anchor="middle">Validation</text>
-              <text class="loop-sub" x="470" y="102" text-anchor="middle">against the patient record</text>
-              <rect class="loop-node loop-node-review" x="580" y="70" width="170" height="44" />
-              <text class="loop-label" x="665" y="88" text-anchor="middle">The clinician decides</text>
-              <text class="loop-sub" x="665" y="102" text-anchor="middle">whenever it is unsure</text>
-              <path class="loop-edge" d="M 180 36 H 200 V 84 H 216" marker-end="url(#ar)" />
-              <path class="loop-edge" d="M 180 92 H 216" marker-end="url(#ar)" />
-              <path class="loop-edge" d="M 180 148 H 200 V 100 H 216" marker-end="url(#ar)" />
-              <path class="loop-edge" d="M 360 92 H 396" marker-end="url(#ar)" />
-              <path class="loop-return" d="M 540 92 H 576" marker-end="url(#arc)" />
-              <rect class="loop-hub" x="40" y="186" width="710" height="60" />
-              <text class="loop-label" x="395" y="212" text-anchor="middle">The case record</text>
-              <text class="loop-sub" x="395" y="228" text-anchor="middle">every consult, finding and decision, inside the hospital</text>
-              <path class="loop-edge" d="M 470 114 V 182" marker-end="url(#ar)" />
-              <path class="loop-return" d="M 665 114 V 182" marker-end="url(#arc)" />
-              <rect class="loop-node" x="40" y="300" width="130" height="54" />
-              <text class="loop-label" x="105" y="322" text-anchor="middle">Pre-consult brief</text>
-              <text class="loop-sub" x="105" y="338" text-anchor="middle">one page, before they sit</text>
-              <path class="loop-edge" d="M 105 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="185" y="300" width="130" height="54" />
-              <text class="loop-label" x="250" y="322" text-anchor="middle">Structured notes</text>
-              <text class="loop-sub" x="250" y="338" text-anchor="middle">done by the time they leave</text>
-              <path class="loop-edge" d="M 250 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="330" y="300" width="130" height="54" />
-              <text class="loop-label" x="395" y="322" text-anchor="middle">Diagnostics</text>
-              <text class="loop-sub" x="395" y="338" text-anchor="middle">suggested, doctor orders</text>
-              <path class="loop-edge" d="M 395 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="475" y="300" width="130" height="54" />
-              <text class="loop-label" x="540" y="322" text-anchor="middle">Case conference</text>
-              <text class="loop-sub" x="540" y="338" text-anchor="middle">findings aggregated</text>
-              <path class="loop-edge" d="M 540 246 V 296" marker-end="url(#ar)" />
-              <rect class="loop-node" x="620" y="300" width="130" height="54" />
-              <text class="loop-label" x="685" y="322" text-anchor="middle">One conclusion</text>
-              <text class="loop-sub" x="685" y="338" text-anchor="middle">filed and shared</text>
-              <path class="loop-edge" d="M 685 246 V 296" marker-end="url(#ar)" />
-              <path class="loop-return" d="M 685 354 V 402 H 14 V 216 H 34" marker-end="url(#arc)" />
-              <text class="loop-return-label" x="395" y="432" text-anchor="middle">
-                OUTCOMES RETURN TO THE RECORD: THE NEXT CONSULT STARTS BETTER
-              </text>
-            </svg>
-            <svg class="loop-mobile" viewBox="0 0 340 824" aria-hidden="true">
-              <defs>
-                <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(34,26,19,0.45)" />
-                </marker>
-                <marker id="arcm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="#b8512e" />
-                </marker>
-              </defs>
-              <rect class="loop-node" x="16" y="10" width="280" height="48" />
-              <text class="loop-label" x="156" y="30" text-anchor="middle">The file</text>
-              <text class="loop-sub" x="156" y="45" text-anchor="middle">history, results, letters</text>
-              <rect class="loop-node" x="16" y="74" width="280" height="48" />
-              <text class="loop-label" x="156" y="94" text-anchor="middle">The consult</text>
-              <text class="loop-sub" x="156" y="109" text-anchor="middle">recorded live</text>
-              <rect class="loop-node" x="16" y="138" width="280" height="48" />
-              <text class="loop-label" x="156" y="158" text-anchor="middle">The specialists</text>
-              <text class="loop-sub" x="156" y="173" text-anchor="middle">findings, entered once</text>
-              <rect class="loop-node" x="16" y="202" width="280" height="48" />
-              <text class="loop-label" x="156" y="222" text-anchor="middle">Understanding</text>
-              <text class="loop-sub" x="156" y="237" text-anchor="middle">speech and records structured</text>
-              <rect class="loop-node" x="16" y="266" width="280" height="48" />
-              <text class="loop-label" x="156" y="286" text-anchor="middle">Validation</text>
-              <text class="loop-sub" x="156" y="301" text-anchor="middle">against the patient record</text>
-              <rect class="loop-node loop-node-review" x="16" y="330" width="280" height="48" />
-              <text class="loop-label" x="156" y="350" text-anchor="middle">The clinician decides</text>
-              <text class="loop-sub" x="156" y="365" text-anchor="middle">whenever it is unsure</text>
-              <rect class="loop-hub" x="16" y="394" width="280" height="60" />
-              <text class="loop-label" x="156" y="420" text-anchor="middle">The case record</text>
-              <text class="loop-sub" x="156" y="436" text-anchor="middle">every consult, finding and decision</text>
-              <rect class="loop-node" x="16" y="470" width="280" height="48" />
-              <text class="loop-label" x="156" y="490" text-anchor="middle">Pre-consult brief</text>
-              <text class="loop-sub" x="156" y="505" text-anchor="middle">one page, before they sit</text>
-              <rect class="loop-node" x="16" y="534" width="280" height="48" />
-              <text class="loop-label" x="156" y="554" text-anchor="middle">Structured notes</text>
-              <text class="loop-sub" x="156" y="569" text-anchor="middle">done by the time they leave</text>
-              <rect class="loop-node" x="16" y="598" width="280" height="48" />
-              <text class="loop-label" x="156" y="618" text-anchor="middle">Diagnostics</text>
-              <text class="loop-sub" x="156" y="633" text-anchor="middle">suggested, doctor orders</text>
-              <rect class="loop-node" x="16" y="662" width="280" height="48" />
-              <text class="loop-label" x="156" y="682" text-anchor="middle">Case conference</text>
-              <text class="loop-sub" x="156" y="697" text-anchor="middle">findings aggregated</text>
-              <rect class="loop-node" x="16" y="726" width="280" height="48" />
-              <text class="loop-label" x="156" y="746" text-anchor="middle">One conclusion</text>
-              <text class="loop-sub" x="156" y="761" text-anchor="middle">filed and shared</text>
-              <path class="loop-edge" d="M 156 60 V 71" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 124 V 135" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 188 V 199" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 252 V 263" marker-end="url(#arm)" />
-              <path class="loop-return" d="M 156 316 V 327" marker-end="url(#arcm)" />
-              <path class="loop-return" d="M 156 380 V 391" marker-end="url(#arcm)" />
-              <path class="loop-edge" d="M 156 456 V 467" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 520 V 531" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 584 V 595" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 648 V 659" marker-end="url(#arm)" />
-              <path class="loop-edge" d="M 156 712 V 723" marker-end="url(#arm)" />
-              <path class="loop-return" d="M 296 750 H 322 V 424 H 300" marker-end="url(#arcm)" />
-              <text class="loop-return-label" x="170" y="796" text-anchor="middle">OUTCOMES RETURN TO THE RECORD:</text>
-              <text class="loop-return-label" x="170" y="812" text-anchor="middle">THE NEXT CONSULT STARTS BETTER</text>
-            </svg>
+        <figure class="signature">
+          <div class="hero-scene signature-scene" data-scene-turn="0.95" data-scene-elevation="0.72" data-scene-distance="0.7" data-scene="clinical" data-scene-start="9.4" data-scene-zoom="0.92" data-scene-shift="-0.16" data-scene-zoom-narrow="1.22" aria-hidden="true">
+            <img src="../assets/scenes/clinical-still.png?v=1" alt="" width="1200" height="900" loading="lazy" decoding="async" />
           </div>
-          <p class="note" data-reveal>
-            Every step is gated by the clinician: nothing is filed, sent or concluded without a doctor approving it.
-          </p>
+          <ol class="signature-steps">
+            <li class="signature-step">
+              <span class="sequence-n">01</span>
+              <h3 class="sequence-title">Gathers the record</h3>
+              <p>History, results and letters are pulled together before the patient sits down, and the consultation is captured as it happens.</p>
+            </li>
+            <li class="signature-step">
+              <span class="sequence-n">02</span>
+              <h3 class="sequence-title">Checks the draft against the file</h3>
+              <p>The note is set in the hospital&rsquo;s own template and checked against the patient record.</p>
+            </li>
+            <li class="signature-step">
+              <span class="sequence-n">03</span>
+              <h3 class="sequence-title">The doctor signs it</h3>
+              <p>Nothing is filed, ordered or sent until the responsible clinician has read and approved it.</p>
+            </li>
+          </ol>
+        </figure>
+        <div class="container">
+          <div class="gate-pair">
+            <div class="gate-pair-text">
+            <p class="note">Doctors remain in control throughout the process. The system can prepare and organise information, but nothing is finalised, filed or sent without approval from the responsible clinician.</p>
+            </div>
+            <div class="gate-artefact">
+              <figure class="artefact artefact-doc">
+                <div class="doc-sheet" aria-hidden="true">
+                  <p class="doc-title">Example: Consultation note preparation</p>
+                  <div class="doc-sec"><span class="doc-key">Presenting complaint</span><span class="ab" style="--w:88%"></span><span class="ab" style="--w:64%"></span></div>
+                  <div class="doc-sec"><span class="doc-key">Findings</span><span class="ab" style="--w:92%"></span><span class="ab" style="--w:78%"></span><span class="ab" style="--w:40%"></span></div>
+                  <div class="doc-sec"><span class="doc-key">Assessment</span><span class="ab" style="--w:70%"></span></div>
+                  <div class="doc-sec"><span class="doc-key">Plan</span><span class="ab" style="--w:84%"></span><span class="ab" style="--w:52%"></span></div>
+                </div>
+                <ol class="doc-notes">
+                  <li>Draft notes based on the consultation, using the hospital&rsquo;s own template.</li>
+                  <li>Relevant medical history from previous visits prepared before the patient arrives.</li>
+                  <li>Referral letters prepared alongside the consultation note.</li>
+                  <li class="is-flag">Nothing is finalised until the doctor reviews and signs it.</li>
+                </ol>
+                <figcaption>The draft consultation note the doctor reviews before the patient leaves.</figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="band">
         <div class="container">
-          <p class="kicker" data-reveal>Next step</p>
-          <h2 data-reveal>Bring us the clinic.</h2>
-          <p data-reveal>
-            If your doctors spend evenings on notes and mornings on files, this design was drawn for your operation.
-          </p>
-          <p class="cta-actions" data-reveal>
-            <a class="button" href="/contact/?request=proposal&amp;interest=clinical">Bring us the problem</a>
-          </p>
-          <p class="cta-fallback" data-reveal>
-            Or email
-            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
-            directly.
-          </p>
+          <h2>Show us one week of clinic paperwork.</h2>
+          <p>We review your existing documentation process to understand where your team&rsquo;s time goes and where automation may help. Every clinical note remains subject to a doctor&rsquo;s review and approval.</p>
+          <p class="cta-actions"><a class="button" href="/contact/?request=proposal&amp;interest=clinical">Book a free 15-minute call</a></p>
+          <p class="cta-fallback">Or email <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a> directly.</p>
         </div>
       </section>
     </main>
 
-    <footer class="page-footer">
-      <div class="container">
-        <div class="footer-legal">
-          <span
-            >&copy; 2026 QuarkX Sdn. Bhd. &middot; 202501056786 (1658192-K)
-            &middot; Kuala Lumpur</span
-          >
-          <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+    <footer class="page-footer" role="contentinfo">
+      <div class="container qx-footer">
+        <div class="qx-footer-top">
+          <a class="qx-footer-md" href="/assets/credentials/malaysia-digital-status-certificate.pdf" target="_blank" rel="noopener"><img class="md-white" src="/assets/credentials/malaysia-digital-white.png" alt="" width="110" height="56" decoding="async"><span class="qx-footer-md-text">Malaysia Digital (MD) status company<span class="sr-only"> (certificate, PDF, opens in new tab)</span></span></a>
+          <nav class="qx-footer-links" aria-label="Footer">
+            <a href="mailto:contact@quarkx.tech">contact@quarkx.tech</a>
+            <a href="/#faq">FAQ</a>
+            <a href="https://www.linkedin.com/company/112726381/" target="_blank" rel="noopener">LinkedIn <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+            <a href="https://scholar.google.com/citations?user=8O_4VIoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar <svg class="ext" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3.2 8.8 8.8 3.2M4.4 3.2h4.4v4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">(opens in new tab)</span></a>
+          </nav>
         </div>
+        <p class="qx-footer-legal">&copy; 2026 QuarkX Sdn. Bhd. (202501056786 / 1658192-K), Kuala Lumpur, Malaysia</p>
       </div>
     </footer>
   </body>
