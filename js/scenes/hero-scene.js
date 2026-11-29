@@ -15,7 +15,7 @@
  */
 
 /** Cache-bust for the scene modules, bumped together with this file. */
-const SCENE_VERSION = 6;
+const SCENE_VERSION = 8;
 
 function webglAvailable() {
   try {

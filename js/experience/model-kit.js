@@ -18,8 +18,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { PALETTE, PLAZA, CORE_POS } from "./world.js?v=6";
-import { clayMat } from "./materials.js?v=6";
+import { PALETTE, PLAZA, CORE_POS } from "./world.js?v=8";
+import { clayMat } from "./materials.js?v=8";
 
 /**
  * Rewrites every material on a loaded model into the clay palette.
@@ -97,7 +97,7 @@ export function fitToHeight(obj, targetH, maxFoot = Infinity) {
  * Loads the model kits and swaps them in over the primitive stand-ins.
  *
  * @param {THREE.Scene} scene Scene holding the primitives to replace.
- * @param {ReturnType<import("./registry.js?v=6").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("./registry.js?v=8").createRegistry>} registry Swap registry
  *   populated by the zone builders.
  * @returns {Promise<void>} Resolves once every kit is placed; rejects if a kit
  *   fails to load, leaving the primitives in place.

@@ -9,16 +9,16 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "./world.js?v=6";
-import { clayMat, shadowed } from "./materials.js?v=6";
-import { box } from "./primitives.js?v=6";
+import { PALETTE } from "./world.js?v=8";
+import { clayMat, shadowed } from "./materials.js?v=8";
+import { box } from "./primitives.js?v=8";
 
 /**
  * Builds the traffic on the signal road and adds it to the scene.
  *
  * @param {THREE.Scene} scene Scene to populate.
  * @param {THREE.Curve<THREE.Vector3>} curve Road the trucks follow.
- * @param {ReturnType<import("./registry.js?v=6").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("./registry.js?v=8").createRegistry>} registry Swap registry
  *   the model kit later reads to replace the primitive bodies.
  * @returns {{update: (elapsed: number) => void}} Per-frame updater.
  */

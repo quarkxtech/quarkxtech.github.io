@@ -12,11 +12,11 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "../world.js?v=6";
-import { clayMat } from "../materials.js?v=6";
-import { box } from "../primitives.js?v=6";
-import { buildFigures } from "../scenery.js?v=6";
-import { glowTexture } from "../signal.js?v=6";
+import { PALETTE } from "../world.js?v=8";
+import { clayMat } from "../materials.js?v=8";
+import { box } from "../primitives.js?v=8";
+import { buildFigures } from "../scenery.js?v=8";
+import { glowTexture } from "../signal.js?v=8";
 
 /** World anchor of the building's centre; the road runs just west of it. */
 const PIVOT = new THREE.Vector3(10.2, 0, -235.5);

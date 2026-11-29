@@ -9,7 +9,7 @@
  */
 
 import * as THREE from "three";
-import { CORE_POS, MOBILE_BREAKPOINT } from "./world.js?v=6";
+import { CORE_POS, MOBILE_BREAKPOINT } from "./world.js?v=8";
 
 /**
  * The camera stops short of the very end of the curve so the station is seen

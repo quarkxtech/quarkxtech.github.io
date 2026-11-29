@@ -11,10 +11,10 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { PALETTE, PLAZA } from "../world.js?v=6";
-import { clayMat, shadowed } from "../materials.js?v=6";
-import { box, crateStack } from "../primitives.js?v=6";
-import { buildFigures, buildWindowStrips } from "../scenery.js?v=6";
+import { PALETTE, PLAZA } from "../world.js?v=8";
+import { clayMat, shadowed } from "../materials.js?v=8";
+import { box, crateStack } from "../primitives.js?v=8";
+import { buildFigures, buildWindowStrips } from "../scenery.js?v=8";
 
 /**
  * Builds the district grid and adds it to the scene.
@@ -22,7 +22,7 @@ import { buildFigures, buildWindowStrips } from "../scenery.js?v=6";
  * @param {THREE.Scene} scene Scene to populate.
  * @param {THREE.Curve<THREE.Vector3>} curve Ground path, used to keep the road clear.
  * @param {() => number} rng Deterministic random source.
- * @param {ReturnType<import("../registry.js?v=6").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("../registry.js?v=8").createRegistry>} registry Swap registry
  *   the model kit later reads to replace stand-ins with loaded models.
  * @returns {{update: (elapsed: number) => void}} Per-frame updater for the turbines.
  */

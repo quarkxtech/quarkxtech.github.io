@@ -28,11 +28,11 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { TiltShiftShader } from "../experience/tilt-shift.js?v=6";
-import { recolorClay, fitToHeight } from "../experience/model-kit.js?v=2";
-import { PALETTE } from "../experience/world.js?v=6";
-import { clayMat, shadowed } from "../experience/materials.js?v=6";
-import { box } from "../experience/primitives.js?v=6";
+import { TiltShiftShader } from "../experience/tilt-shift.js?v=8";
+import { recolorClay, fitToHeight } from "../experience/model-kit.js?v=8";
+import { PALETTE } from "../experience/world.js?v=8";
+import { clayMat, shadowed } from "../experience/materials.js?v=8";
+import { box } from "../experience/primitives.js?v=8";
 
 export { THREE, PALETTE, clayMat, shadowed, box, fitToHeight, recolorClay };
 
@@ -158,7 +158,8 @@ export async function createMiniStage(container, opts) {
   if (ds.sceneTurn) view.azimuth += Number(ds.sceneTurn);
   if (ds.sceneElevation) view.elevation *= Number(ds.sceneElevation);
   if (ds.sceneDistance) view.distance *= Number(ds.sceneDistance);
-  const maxDpr = opts.maxDpr ?? 2;
+  // ?capturedpr lets the still and card renderer go above 2x; visitors never pass it.
+  const maxDpr = Number(new URLSearchParams(location.search).get("capturedpr")) || (opts.maxDpr ?? 2);
 
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -248,7 +249,11 @@ export async function createMiniStage(container, opts) {
   };
   const tilt = new ShaderPass(TiltShiftShader);
   tilt.uniforms.uFocusY.value = opts.tilt?.focusY ?? 0.5;
-  tilt.uniforms.uAmount.value = opts.tilt?.amount ?? 0.9;
+  // Scene files ask for a full-strength band (1.0). At hero size that read as
+  // blur rather than miniature, so it is scaled to the homepage's strength,
+  // and the close-up view gets less again because it is seen large.
+  const closeUp = container.classList?.contains("signature-scene");
+  tilt.uniforms.uAmount.value = (opts.tilt?.amount ?? 0.9) * (closeUp ? 0.3 : 0.45);
   tilt.enabled = !flags.has("notilt");
   composer.addPass(tilt);
   composer.addPass(new ShaderPass(PremultipliedOutputShader));

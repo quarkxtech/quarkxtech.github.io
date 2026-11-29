@@ -13,18 +13,18 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { PALETTE, CORE_POS } from "../world.js?v=6";
-import { clayMat, shadowed } from "../materials.js?v=6";
-import { box } from "../primitives.js?v=6";
-import { buildFigures } from "../scenery.js?v=6";
-import { buildEdgeRoom } from "./edge-room.js?v=6";
+import { PALETTE, CORE_POS } from "../world.js?v=8";
+import { clayMat, shadowed } from "../materials.js?v=8";
+import { box } from "../primitives.js?v=8";
+import { buildFigures } from "../scenery.js?v=8";
+import { buildEdgeRoom } from "./edge-room.js?v=8";
 
 /**
  * Builds the edge station and adds it to the scene.
  *
  * @param {THREE.Scene} scene Scene to populate.
  * @param {() => number} rng Deterministic random source.
- * @param {ReturnType<import("../registry.js?v=6").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("../registry.js?v=8").createRegistry>} registry Swap registry
  *   the model kit later reads to place the loaded models.
  * @returns {{update: (elapsed: number) => void}} Per-frame updater for the dish.
  */

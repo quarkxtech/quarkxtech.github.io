@@ -206,10 +206,11 @@ test("no published file uses retired vocabulary", () => {
 });
 
 /**
- * Page-shape contract. Every product page is a hero, a problem, a design and
- * a next step: nothing else. Sections have been resurrected once by
- * concurrent edits; this makes the shape a build failure instead of a
- * discovery.
+ * Page-shape contract. Every product page is a hero with its own 3D scene,
+ * one problem list, one three-step sequence, one close-up scene and one
+ * closing band. The box-and-arrow flowchart and tables were retired in the
+ * November 2026 redesign; this makes their return a build failure instead
+ * of a discovery. The chiller page alone also carries its video and pilot.
  */
 const PRODUCT_DIRS = [
   "chiller-plant",
@@ -222,18 +223,22 @@ const PRODUCT_DIRS = [
   "retail",
 ];
 
-const ALLOWED_KICKERS = new Set(["The problem", "The design", "Next step"]);
-
-test("every product page is problem, design, next step", () => {
+test("every product page keeps the redesigned shape", () => {
   const violations = [];
+  const count = (html, re) => (html.match(re) || []).length;
   for (const dir of PRODUCT_DIRS) {
     const html = fs.readFileSync(path.join(REPO_ROOT, dir, "index.html"), "utf8");
-    const kickers = [...html.matchAll(/<p class="kicker"[^>]*>([^<]+)<\/p>/g)].map((m) => m[1]);
-    const body = kickers.slice(1); // the first kicker is the page's own name
-    const extras = body.filter((k) => !ALLOWED_KICKERS.has(k));
-    if (extras.length) violations.push(`${dir}: extra sections [${extras.join(", ")}]`);
-    if (!body.includes("The problem")) violations.push(`${dir}: missing problem`);
-    if (!body.includes("Next step")) violations.push(`${dir}: missing next step`);
+    const main = (html.match(/<main[\s\S]*<\/main>/) || [""])[0];
+    if (count(main, /<section class="page-hero/g) !== 1) violations.push(`${dir}: hero`);
+    if (count(main, /class="hero-scene"/g) !== 1) violations.push(`${dir}: hero scene`);
+    if (count(main, /class="hero-scene signature-scene"/g) !== 1) violations.push(`${dir}: close-up scene`);
+    if (count(main, /class="cards cards-\d"/g) !== 1) violations.push(`${dir}: problem list`);
+    if (count(main, /class="sequence-title"/g) !== 3) violations.push(`${dir}: three steps`);
+    if (count(main, /<section class="band"/g) !== 1) violations.push(`${dir}: closing band`);
+    if (/class="loop\b|<table\b/.test(main)) violations.push(`${dir}: flowchart or table is back`);
+    const sections = count(main, /<section\b/g);
+    const allowed = dir === "chiller-plant" ? 6 : 4;
+    if (sections > allowed) violations.push(`${dir}: ${sections} sections, expected at most ${allowed}`);
   }
   expect(violations).toEqual([]);
 });

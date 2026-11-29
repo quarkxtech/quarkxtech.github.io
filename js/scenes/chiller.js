@@ -22,7 +22,7 @@ import {
   shadowed,
   box,
   createMiniStage,
-} from "./mini-stage.js?v=1";
+} from "./mini-stage.js?v=8";
 
 /** Seconds per loop. */
 const LOOP = 12;

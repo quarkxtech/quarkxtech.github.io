@@ -17,8 +17,8 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
-import { TiltShiftShader } from "./tilt-shift.js?v=6";
-import { GradeShader } from "./grade.js?v=7";
+import { TiltShiftShader } from "./tilt-shift.js?v=8";
+import { GradeShader } from "./grade.js?v=8";
 
 /** Frames sampled before deciding whether this machine can afford the AO pass. */
 const ADAPTIVE_WINDOW = 240;
@@ -29,7 +29,7 @@ const SLOW_FRAME_MS = 26;
 /**
  * Builds the post chain for a stage and returns its frame and resize hooks.
  *
- * @param {ReturnType<import("./stage.js?v=7").createStage>} stage Stage to render.
+ * @param {ReturnType<import("./stage.js?v=8").createStage>} stage Stage to render.
  * @returns {{render: () => void, resize: () => void}} Post chain handle.
  */
 export function createPostChain(stage) {

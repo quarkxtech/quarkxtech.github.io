@@ -23,8 +23,8 @@ import {
   fitToHeight,
   loadKit,
   createMiniStage,
-} from "./mini-stage.js?v=1";
-import { gableShed } from "../experience/primitives.js?v=6";
+} from "./mini-stage.js?v=8";
+import { gableShed } from "../experience/primitives.js?v=8";
 
 /** Seconds per loop. */
 const LOOP = 12;

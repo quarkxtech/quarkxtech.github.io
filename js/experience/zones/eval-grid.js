@@ -12,10 +12,10 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { PALETTE } from "../world.js?v=6";
-import { clayMat } from "../materials.js?v=6";
-import { buildFigures } from "../scenery.js?v=6";
-import { glowTexture } from "../signal.js?v=6";
+import { PALETTE } from "../world.js?v=8";
+import { clayMat } from "../materials.js?v=8";
+import { buildFigures } from "../scenery.js?v=8";
+import { glowTexture } from "../signal.js?v=8";
 
 /** Pale sage a tile settles to once the signal has passed it: within limits. */
 const SAGE_TILE = 0xe3e2c4;

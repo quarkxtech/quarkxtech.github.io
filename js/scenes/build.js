@@ -13,7 +13,7 @@
  * from the shared clay primitives, all on the shared mini stage.
  */
 
-import { createMiniStage } from "./mini-stage.js?v=1";
+import { createMiniStage } from "./mini-stage.js?v=8";
 import {
   THREE,
   PALETTE,
@@ -26,7 +26,7 @@ import {
   wallRun,
   halo,
   loadStaff,
-} from "./furniture-kit.js?v=1";
+} from "./furniture-kit.js?v=8";
 
 /** Seconds per loop. */
 const LOOP = 12;

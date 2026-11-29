@@ -101,7 +101,7 @@ let pendingPaused = false;
  */
 async function bootExperience() {
   try {
-    const { createExperience } = await import("./experience.js?v=7");
+    const { createExperience } = await import("./experience.js?v=8");
     xp = createExperience(canvas);
   } catch (err) {
     console.warn("WebGL unavailable:", err);

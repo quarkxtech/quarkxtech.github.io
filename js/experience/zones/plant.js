@@ -10,24 +10,24 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "../world.js?v=6";
-import { clayMat, shadowed } from "../materials.js?v=6";
-import { buildHvacPlant } from "./hvac-plant.js?v=6";
+import { PALETTE } from "../world.js?v=8";
+import { clayMat, shadowed } from "../materials.js?v=8";
+import { buildHvacPlant } from "./hvac-plant.js?v=8";
 import {
   gableShed,
   crateStack,
   cabinetRows,
   tankMachine,
   chimneyFactory,
-} from "../primitives.js?v=6";
-import { buildFigures, buildSteam } from "../scenery.js?v=6";
+} from "../primitives.js?v=8";
+import { buildFigures, buildSteam } from "../scenery.js?v=8";
 
 /**
  * Builds the plant works and adds it to the scene.
  *
  * @param {THREE.Scene} scene Scene to populate.
  * @param {() => number} rng Deterministic random source.
- * @param {ReturnType<import("../registry.js?v=6").createRegistry>} registry Swap registry
+ * @param {ReturnType<import("../registry.js?v=8").createRegistry>} registry Swap registry
  *   the model kit later reads to replace stand-ins with loaded models.
  * @returns {{update: (elapsed: number) => void}} Per-frame updater for the steam.
  */

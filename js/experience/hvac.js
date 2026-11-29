@@ -15,9 +15,9 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "./world.js?v=6";
-import { clayMat, shadowed } from "./materials.js?v=6";
-import { box } from "./primitives.js?v=6";
+import { PALETTE } from "./world.js?v=8";
+import { clayMat, shadowed } from "./materials.js?v=8";
+import { box } from "./primitives.js?v=8";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 /*

@@ -15,8 +15,8 @@
 
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { PALETTE } from "./world.js?v=6";
-import { clayMat } from "./materials.js?v=6";
+import { PALETTE } from "./world.js?v=8";
+import { clayMat } from "./materials.js?v=8";
 
 /**
  * Adds the ground plane, painted with soft tonal blotches.

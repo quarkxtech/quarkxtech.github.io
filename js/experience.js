@@ -18,19 +18,19 @@
  */
 
 import * as THREE from "three";
-import { createStage } from "./experience/stage.js?v=7";
-import { createPostChain } from "./experience/post.js?v=7";
-import { createCameraRig } from "./experience/camera-rig.js?v=7";
-import { createRegistry } from "./experience/registry.js?v=6";
-import { createPathCurve } from "./experience/world.js?v=6";
-import { buildGround } from "./experience/scenery.js?v=6";
-import { buildSignal, buildDots } from "./experience/signal.js?v=6";
-import { buildTrucks } from "./experience/traffic.js?v=6";
-import { enhanceWithModels } from "./experience/model-kit.js?v=6";
-import { buildDistrict } from "./experience/zones/district.js?v=6";
-import { buildPlant } from "./experience/zones/plant.js?v=6";
-import { buildEvalGrid } from "./experience/zones/eval-grid.js?v=6";
-import { buildStation } from "./experience/zones/station.js?v=6";
+import { createStage } from "./experience/stage.js?v=8";
+import { createPostChain } from "./experience/post.js?v=8";
+import { createCameraRig } from "./experience/camera-rig.js?v=8";
+import { createRegistry } from "./experience/registry.js?v=8";
+import { createPathCurve } from "./experience/world.js?v=8";
+import { buildGround } from "./experience/scenery.js?v=8";
+import { buildSignal, buildDots } from "./experience/signal.js?v=8";
+import { buildTrucks } from "./experience/traffic.js?v=8";
+import { enhanceWithModels } from "./experience/model-kit.js?v=8";
+import { buildDistrict } from "./experience/zones/district.js?v=8";
+import { buildPlant } from "./experience/zones/plant.js?v=8";
+import { buildEvalGrid } from "./experience/zones/eval-grid.js?v=8";
+import { buildStation } from "./experience/zones/station.js?v=8";
 
 /** How much of the gap to scroll target each frame closes; lower is heavier. */
 const PROGRESS_LERP = 0.055;

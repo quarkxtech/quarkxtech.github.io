@@ -11,7 +11,7 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "./world.js?v=6";
+import { PALETTE } from "./world.js?v=8";
 
 /**
  * Builds a flat ribbon strip that follows a curve on the ground plane.

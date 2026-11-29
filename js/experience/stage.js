@@ -15,7 +15,7 @@
 
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { PALETTE, MOBILE_BREAKPOINT } from "./world.js?v=6";
+import { PALETTE, MOBILE_BREAKPOINT } from "./world.js?v=8";
 
 /**
  * Creates the render stage: renderer, scene, camera and lights.
@@ -43,9 +43,10 @@ export function createStage(canvas) {
   });
 
   const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
-  // The clay look gains nothing above roughly 1.6x, so cap the pixel ratio and
+  // Render at full retina sharpness on desktop (a frame costs ~3ms on an M1);
+  // phones stay a little lower to protect battery and heat. Cap the pixel ratio and
   // spend the budget on the post chain instead.
-  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.6);
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2);
   renderer.setPixelRatio(dpr);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

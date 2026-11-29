@@ -14,11 +14,11 @@
  */
 
 import * as THREE from "three";
-import { PALETTE } from "../world.js?v=6";
-import { clayMat, shadowed } from "../materials.js?v=6";
-import { box } from "../primitives.js?v=6";
-import { chillerUnit, towerBank, pumpUnit, bake } from "../hvac.js?v=6";
-import { glowTexture } from "../signal.js?v=6";
+import { PALETTE } from "../world.js?v=8";
+import { clayMat, shadowed } from "../materials.js?v=8";
+import { box } from "../primitives.js?v=8";
+import { chillerUnit, towerBank, pumpUnit, bake } from "../hvac.js?v=8";
+import { glowTexture } from "../signal.js?v=8";
 
 /** World anchor and facing of the plant pad; local +z faces the camera. */
 const PIVOT = new THREE.Vector3(37.5, 0, -111);

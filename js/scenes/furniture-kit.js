@@ -13,7 +13,7 @@
  * every indoor set stands on the paper the same way Retail does.
  */
 
-import { THREE, PALETTE, clayMat, shadowed, box, loadKit } from "./mini-stage.js?v=1";
+import { THREE, PALETTE, clayMat, shadowed, box, loadKit } from "./mini-stage.js?v=8";
 
 export const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 export const ramp = (t, a, b) => ease((t - a) / (b - a));

@@ -13,7 +13,7 @@
  * mini stage, so it shades exactly like the homepage diorama and Retail.
  */
 
-import { createMiniStage } from "./mini-stage.js?v=1";
+import { createMiniStage } from "./mini-stage.js?v=8";
 import {
   THREE,
   PALETTE,
@@ -24,7 +24,7 @@ import {
   wallRun,
   halo,
   loadStaff,
-} from "./furniture-kit.js?v=1";
+} from "./furniture-kit.js?v=8";
 
 /** Seconds per loop. */
 const LOOP = 12;
